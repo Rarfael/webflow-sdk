@@ -1,12 +1,14 @@
 
 const envlocal = __dirname + '/../../../.env.local'
-require('dotenv').config({ quiet: true, path: [envlocal] })
+require('../../utility').loadEnvLocal(envlocal)
 
 const Path = require('node:path')
 const Fs = require('node:fs')
 
 const { test, describe, afterEach } = require('node:test')
 const assert = require('node:assert')
+const { createLiveTransport } = require('../../live-runner')
+const { runLiveEntity } = require('../../live-entity')
 
 
 const { WebflowSDK, BaseFeature, stdutil, config } = require('../../..')
@@ -36,9 +38,13 @@ describe('ItemEntity', async () => {
   })
 
 
-  test('basic', async () => {
+  test('basic', async (t) => {
 
+    
     const setup = basicSetup()
+    if (setup.live) {
+      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":[{"active":true,"name":"cmsLocaleId","req":false,"type":"`$STRING`","index$":0},{"active":true,"name":"fieldData","req":false,"type":"`$OBJECT`","index$":1},{"active":true,"name":"id","req":false,"type":"`$STRING`","index$":2},{"active":true,"name":"lastPublished","req":false,"type":"`$STRING`","index$":3},{"active":true,"name":"lastUpdated","req":false,"type":"`$STRING`","index$":4}],"id":{"field":"id","name":"id"},"name":"item","op":{"list":{"input":"data","name":"list","points":[{"active":true,"args":{"params":[{"active":true,"kind":"param","name":"collection_id","orig":"collection_id","reqd":true,"type":"`$STRING`","index$":0}]},"contract":{"id":"GET /collections/{collection_id}/items","json":"{\"operationId\":\"listItems\",\"parameters\":[{\"in\":\"path\",\"name\":\"collection_id\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"items\":{\"items\":{\"properties\":{\"cmsLocaleId\":{\"type\":\"string\"},\"fieldData\":{\"type\":\"object\"},\"id\":{\"type\":\"string\"},\"lastPublished\":{\"type\":\"string\"},\"lastUpdated\":{\"type\":\"string\"}},\"type\":\"object\"},\"type\":\"array\"}},\"type\":\"object\"}}},\"description\":\"Items\"}},\"security\":[{\"bearerAuth\":[]}],\"securitySchemes\":{\"bearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}","source":"openapi3","version":1},"kind":"http","method":"GET","orig":"/collections/{collection_id}/items","segments":[{"lit":"collections"},{"var":"collection_id"},{"lit":"items"}],"select":{"exist":["collection_id"]},"transform":{"req":"`reqdata`","res":"`body.items`"},"index$":0}],"key$":"list"},"load":{"input":"data","name":"load","points":[{"active":true,"args":{"params":[{"active":true,"kind":"param","name":"collection_id","orig":"collection_id","reqd":true,"type":"`$STRING`","index$":0},{"active":true,"kind":"param","name":"id","orig":"item_id","reqd":true,"type":"`$STRING`","index$":1}]},"contract":{"id":"GET /collections/{collection_id}/items/{item_id}","json":"{\"operationId\":\"getItem\",\"parameters\":[{\"in\":\"path\",\"name\":\"collection_id\",\"required\":true,\"schema\":{\"type\":\"string\"}},{\"in\":\"path\",\"name\":\"item_id\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"cmsLocaleId\":{\"type\":\"string\"},\"fieldData\":{\"type\":\"object\"},\"id\":{\"type\":\"string\"},\"lastPublished\":{\"type\":\"string\"},\"lastUpdated\":{\"type\":\"string\"}},\"type\":\"object\"}}},\"description\":\"The requested item\"}},\"security\":[{\"bearerAuth\":[]}],\"securitySchemes\":{\"bearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}","source":"openapi3","version":1},"kind":"http","method":"GET","orig":"/collections/{collection_id}/items/{item_id}","rename":{"param":{"item_id":"id"}},"segments":[{"lit":"collections"},{"var":"collection_id"},{"lit":"items"},{"var":"id"}],"select":{"exist":["collection_id","id"]},"transform":{"req":"`reqdata`","res":"`body.fieldData`"},"index$":0}],"key$":"load"}},"relations":{"ancestors":[["collection"]]},"key$":"item","name__orig":"item","Name":"Item","name_":"item","name-":"item","NAME":"ITEM","index$":1}, {"active":true,"entity":"item","key$":"BasicItemFlow","kind":"basic","name":"BasicItemFlow","param":{},"step":[{"active":true,"data":{},"input":{},"match":{"collection_id":"collection01"},"op":"list","spec":[],"valid":[{"apply":"ItemExists","def":{"ref":"item_ref01"}}],"index$":0},{"active":true,"data":{},"input":{"ref":"item_ref01","srcdatavar":"item_ref01_data","suffix":"_dt0"},"match":{"collection_id":"collection01","id":"item01"},"op":"load","spec":[],"valid":[{"apply":"TextFieldMark","def":{"mark":"Mark01-item_ref01"}}],"index$":1}]}, 'Item')
+    }
     const client = setup.client
     const struct = setup.struct
 
@@ -107,7 +113,14 @@ function basicSetup(extra) {
 
   idmap = env['WEBFLOW_TEST_ITEM_ENTID']
 
-  if ('TRUE' === env.WEBFLOW_TEST_LIVE) {
+  const live = 'TRUE' === env.WEBFLOW_TEST_LIVE
+  const transport = createLiveTransport()
+  if (live) {
+    const rawIds = process.env['WEBFLOW_TEST_ITEM_ENTID']
+    idmap = rawIds && rawIds.trim() ? JSON.parse(rawIds) : {}
+    if (!idmap || Array.isArray(idmap) || typeof idmap !== 'object') {
+      throw new Error('Live ENTID must be a JSON object')
+    }
     client = new WebflowSDK(merge([
       // FIRST, so the generated fields below win: sdk-test-control.json's
       // test.client.options adds to the live client, it does not redirect it.
@@ -119,7 +132,8 @@ function basicSetup(extra) {
       // the last entry is undefined, and basicSetup is normally called with no
       // argument at all - so a bare 'extra' silently discarded the apikey and
       // server values above and handed the SDK undefined.
-      extra || {}
+      extra || {},
+      { system: { fetch: transport.fetch } }
     ]))
   }
 
@@ -131,6 +145,8 @@ function basicSetup(extra) {
     struct,
     data: entityData,
     explain: 'TRUE' === env.WEBFLOW_TEST_EXPLAIN,
+    live,
+    transport,
     now: Date.now(),
   }
 

@@ -49,6 +49,12 @@ main: kit: entity: collection: {
               }
             ]
           }
+          contract: {
+            id: "GET /sites/{site_id}/collections"
+            json: "{\"operationId\":\"listCollections\",\"parameters\":[{\"in\":\"path\",\"name\":\"site_id\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"collections\":{\"items\":{\"properties\":{\"createdOn\":{\"type\":\"string\"},\"displayName\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"slug\":{\"type\":\"string\"}},\"type\":\"object\"},\"type\":\"array\"}},\"type\":\"object\"}}},\"description\":\"Collections\"}},\"security\":[{\"bearerAuth\":[]}],\"securitySchemes\":{\"bearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}"
+            source: "openapi3"
+            version: 1
+          }
           method: "GET"
           orig: "/sites/{site_id}/collections"
           segments: [
@@ -88,6 +94,12 @@ main: kit: entity: collection: {
                 type: "`$STRING`"
               }
             ]
+          }
+          contract: {
+            id: "GET /collections/{collection_id}"
+            json: "{\"operationId\":\"getCollection\",\"parameters\":[{\"in\":\"path\",\"name\":\"collection_id\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"createdOn\":{\"type\":\"string\"},\"displayName\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"slug\":{\"type\":\"string\"}},\"type\":\"object\"}}},\"description\":\"The requested collection\"}},\"security\":[{\"bearerAuth\":[]}],\"securitySchemes\":{\"bearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}"
+            source: "openapi3"
+            version: 1
           }
           method: "GET"
           orig: "/collections/{collection_id}"

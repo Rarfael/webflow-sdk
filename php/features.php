@@ -4,7 +4,14 @@ declare(strict_types=1);
 // Webflow SDK feature factory
 
 require_once __DIR__ . '/feature/BaseFeature.php';
+require_once __DIR__ . '/feature/DebugFeature.php';
+require_once __DIR__ . '/feature/IdempotencyFeature.php';
+require_once __DIR__ . '/feature/MetricsFeature.php';
+require_once __DIR__ . '/feature/PagingFeature.php';
+require_once __DIR__ . '/feature/RatelimitFeature.php';
+require_once __DIR__ . '/feature/RetryFeature.php';
 require_once __DIR__ . '/feature/TestFeature.php';
+require_once __DIR__ . '/feature/TimeoutFeature.php';
 
 
 class WebflowFeatures
@@ -14,8 +21,22 @@ class WebflowFeatures
         switch ($name) {
             case "base":
                 return new WebflowBaseFeature();
+            case "debug":
+                return new WebflowDebugFeature();
+            case "idempotency":
+                return new WebflowIdempotencyFeature();
+            case "metrics":
+                return new WebflowMetricsFeature();
+            case "paging":
+                return new WebflowPagingFeature();
+            case "ratelimit":
+                return new WebflowRatelimitFeature();
+            case "retry":
+                return new WebflowRetryFeature();
             case "test":
                 return new WebflowTestFeature();
+            case "timeout":
+                return new WebflowTimeoutFeature();
             default:
                 return new WebflowBaseFeature();
         }
@@ -31,7 +52,14 @@ class WebflowFeatures
     {
         switch ($name) {
             case "base":
+            case "debug":
+            case "idempotency":
+            case "metrics":
+            case "paging":
+            case "ratelimit":
+            case "retry":
             case "test":
+            case "timeout":
                 return true;
             default:
                 return false;

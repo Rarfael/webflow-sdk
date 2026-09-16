@@ -1,12 +1,26 @@
 # Webflow SDK feature factory
 
 from webflow_sdk.feature.base_feature import WebflowBaseFeature
+from webflow_sdk.feature.debug_feature import WebflowDebugFeature
+from webflow_sdk.feature.idempotency_feature import WebflowIdempotencyFeature
+from webflow_sdk.feature.metrics_feature import WebflowMetricsFeature
+from webflow_sdk.feature.paging_feature import WebflowPagingFeature
+from webflow_sdk.feature.ratelimit_feature import WebflowRatelimitFeature
+from webflow_sdk.feature.retry_feature import WebflowRetryFeature
 from webflow_sdk.feature.test_feature import WebflowTestFeature
+from webflow_sdk.feature.timeout_feature import WebflowTimeoutFeature
 
 
 _FEATURES = {
     "base": lambda: WebflowBaseFeature(),
+    "debug": lambda: WebflowDebugFeature(),
+    "idempotency": lambda: WebflowIdempotencyFeature(),
+    "metrics": lambda: WebflowMetricsFeature(),
+    "paging": lambda: WebflowPagingFeature(),
+    "ratelimit": lambda: WebflowRatelimitFeature(),
+    "retry": lambda: WebflowRetryFeature(),
     "test": lambda: WebflowTestFeature(),
+    "timeout": lambda: WebflowTimeoutFeature(),
 }
 
 
