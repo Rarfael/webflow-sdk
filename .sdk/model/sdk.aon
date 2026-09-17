@@ -7,7 +7,7 @@
 # SDK Details.
 name: 'webflow'
 origin: 'voxgig-sdk'
-def: 'webflow-sites-collections-items-only.json'
+def: 'webflow-data-v2-openapi.yaml'
 
 
 # API Information
