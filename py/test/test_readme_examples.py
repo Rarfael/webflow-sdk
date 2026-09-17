@@ -76,9 +76,27 @@ _CLIENT_VARS = ("client", "sdk")
 
 # The API's capitalised semantic entities -> lowercase fixture key.
 _ENTITIES = {
+    "Analyze": "analyze",
+    "Asset": "asset",
+    "AssetFolder": "asset_folder",
     "Collection": "collection",
+    "Comment": "comment",
+    "Component": "component",
+    "CustomCode": "custom_code",
+    "CustomFont": "custom_font",
+    "Form": "form",
+    "Inventory": "inventory",
     "Item": "item",
+    "Meta": "meta",
+    "Order": "order",
+    "Page": "page",
+    "Product": "product",
+    "ProductsSkus": "products__skus",
+    "Setting": "setting",
     "Site": "site",
+    "SiteActivity": "site_activity",
+    "Webhook": "webhook",
+    "WorkspceAuditLog": "workspce_audit_log",
 }
 
 # The three documents held to the gate, tagged by human label.

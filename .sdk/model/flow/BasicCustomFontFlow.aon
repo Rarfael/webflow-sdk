@@ -1,0 +1,118 @@
+# BasicCustomFontFlow
+
+main: kit: flow: BasicCustomFontFlow:
+{
+  entity: "custom_font",
+  kind: "basic",
+  name: "BasicCustomFontFlow",
+  step: [
+    {
+      input: {
+        ref: "custom_font_ref01"
+      }
+
+      match: {
+        site_id: "site01"
+      }
+
+      op: "create"
+    }
+
+    {
+      match: {
+        site_id: "site01"
+      }
+
+      op: "list",
+      valid: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "custom_font_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      data: {
+        site_id: "site01"
+      }
+
+      input: {
+        ref: "custom_font_ref01",
+        srcdatavar: "custom_font_ref01_data",
+        suffix: "_up0",
+        textfield: "fileHash"
+      }
+
+      op: "update",
+      spec: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-custom_font_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      input: {
+        ref: "custom_font_ref01",
+        srcdatavar: "custom_font_ref01_data",
+        suffix: "_dt0"
+      }
+
+      match: {
+        id: "custom_font01",
+        site_id: "site01"
+      }
+
+      op: "load",
+      valid: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-custom_font_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      input: {
+        ref: "custom_font_ref01",
+        suffix: "_rm0"
+      }
+
+      match: {
+        id: "custom_font01",
+        site_id: "site01"
+      }
+
+      op: "remove"
+    }
+
+    {
+      input: {
+        suffix: "_rt0"
+      }
+
+      match: {
+        site_id: "site01"
+      }
+
+      op: "list",
+      valid: [
+        {
+          apply: "ItemNotExists",
+          def: {
+            ref: "custom_font_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicCustomFontFlow"
+}

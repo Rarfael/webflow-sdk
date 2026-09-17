@@ -19,17 +19,15 @@ make build
 export WEBFLOW_APIKEY=sk_live_xxx
 
 # 4. Each command line is ONE boru expression, run against the API:
-./webflow-cli list collection
-./webflow-cli load 1 collection            # {id:1} shorthand
-./webflow-cli load '{id:1}' collection       # explicit match map
-./webflow-cli list item
+./webflow-cli list analyze
+./webflow-cli list asset
 
 # 5. Override the API base URL for a single call
-WEBFLOW_BASE=https://api.example.com ./webflow-cli list collection
+WEBFLOW_BASE=https://api.example.com ./webflow-cli list analyze
 
 # 6. No arguments -> interactive REPL
 ./webflow-cli
-webflow> list collection
+webflow> list analyze
 webflow> /quit
 ```
 
@@ -55,7 +53,7 @@ webflow> /quit
    arguments to open the REPL):
 
    ```sh
-   ./dist/*/webflow-cli list collection
+   ./dist/*/webflow-cli list analyze
    ```
 
 4. **Go interactive.** Run the binary with no arguments to open the REPL, then
@@ -68,21 +66,11 @@ That is the whole loop: *build → set key → evaluate boru expressions*.
 ### List the records of an entity
 
 ```sh
-./webflow-cli list collection
+./webflow-cli list analyze
 ```
 
 `list <entity>` returns the first page of records. `<entity>` is a bareword —
 it is auto-quoted as an boru atom, so no quotes are needed.
-
-### Load a single record
-
-```sh
-./webflow-cli load 1 collection          # scalar shorthand for {id:1}
-./webflow-cli load '{id:1}' collection     # explicit match map
-```
-
-The query is either a **scalar** (`1`, treated as `{id:1}`) or a **match map**
-(`{id:1}`, `{slug:"acme"}`). Quote the map so your shell passes it through intact.
 
 ### Authenticate and choose an environment
 
@@ -91,7 +79,7 @@ Configuration is read from the environment — nothing is written to disk:
 ```sh
 export WEBFLOW_APIKEY=sk_live_xxx            # API key
 export WEBFLOW_BASE=https://api.example.com  # optional: override the API base URL
-./webflow-cli list collection
+./webflow-cli list analyze
 ```
 
 Both are injectable by a secrets vault, so the key never has to be typed inline.
@@ -103,7 +91,7 @@ evaluated as its own boru expression:
 
 ```text
 $ ./webflow-cli
-webflow> list collection
+webflow> list analyze
 webflow> /help
 webflow> /quit
 ```
@@ -118,7 +106,7 @@ make build-all   # linux/darwin/windows x amd64/arm64, under dist/<os>-<arch>/
 ### Discover the available entities
 
 `/help` in the REPL prints the full entity list, or see [Entities](#entities)
-below — this SDK exposes 3 entities.
+below — this SDK exposes 21 entities.
 
 ## Reference
 
@@ -130,8 +118,9 @@ The CLI registers these boru words, each bound to the SDK:
 |----------|-----------------------------------------------|--------------------------------|
 | `list`   | `list <entity>` · `list <query> <entity>`     | First page of records          |
 | `load`   | `load <entity>` · `load <query> <entity>`     | A single record                |
+| `update` | `update <query> <entity>`                     | Update a record, return it     |
 
-- `<entity>` is a bareword, auto-quoted as an boru atom (e.g. `collection`).
+- `<entity>` is a bareword, auto-quoted as an boru atom (e.g. `analyze`).
 - `<query>` is either a **Map** (`{id:1}`) or a **Scalar** (`1`, treated as
   `{id:1}`). A scalar is always wrapped as `{id:<value>}`.
 
@@ -172,9 +161,9 @@ Meta-commands use the `/` prefix (everything else on a line is evaluated as boru
 
 ### Entities
 
-The 3 entities this SDK exposes (any is valid as `<entity>`):
+The 21 entities this SDK exposes (any is valid as `<entity>`):
 
-collection item site
+analyze asset asset_folder collection comment component custom_code custom_font form inventory item meta order page product products__skus setting site site_activity webhook workspce_audit_log
 
 ## Explanation
 

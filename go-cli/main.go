@@ -20,7 +20,7 @@ import (
 const prompt = "webflow"
 
 // entitiesHelp is the space-separated entity list shown by /help.
-const entitiesHelp = "collection item site"
+const entitiesHelp = "analyze asset asset_folder collection comment component custom_code custom_font form inventory item meta order page product products__skus setting site site_activity webhook workspce_audit_log"
 
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))

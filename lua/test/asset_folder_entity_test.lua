@@ -1,0 +1,189 @@
+-- AssetFolder entity test
+
+local json = require("dkjson")
+local vs = require("utility.struct.struct")
+local sdk = require("webflow_sdk")
+local helpers = require("core.helpers")
+local runner = require("test.runner")
+
+local _test_dir = debug.getinfo(1, "S").source:match("^@(.+/)")  or "./"
+
+describe("AssetFolderEntity", function()
+  it("should create instance", function()
+    local testsdk = sdk.test(nil, nil)
+    local ent = testsdk:AssetFolder(nil)
+    assert.is_not_nil(ent)
+  end)
+
+  -- Feature #4: the entity stream(action, ...) method runs the op pipeline and
+  -- returns an iterator over result items. With the streaming feature active it
+  -- yields the feature's incremental output; otherwise it falls back to the
+  -- materialised list so stream always yields.
+  it("should stream", function()
+    local seed = {
+      entity = {
+        ["asset_folder"] = {
+          s1 = { id = "s1" },
+          s2 = { id = "s2" },
+          s3 = { id = "s3" },
+        },
+      },
+    }
+
+    -- Fallback: streaming inactive -> yields the materialised list items.
+    local base = sdk.test(seed, nil)
+    local seen = {}
+    for item in base:AssetFolder(nil):stream("list", nil, nil) do
+      table.insert(seen, item)
+    end
+    assert.are.equal(3, #seen)
+
+    -- Inbound: streaming active -> yields each item from the feature.
+    local config = require("config_shared")()
+    if type(config.feature) == "table" and config.feature.streaming ~= nil then
+      local streamsdk = sdk.test(seed, { feature = { streaming = { active = true } } })
+      local got = {}
+      for item in streamsdk:AssetFolder(nil):stream("list", nil, nil) do
+        if vs.islist(item) then
+          for _, sub in ipairs(item) do
+            table.insert(got, sub)
+          end
+        else
+          table.insert(got, item)
+        end
+      end
+      assert.are.equal(3, #got)
+    end
+  end)
+
+  it("should run basic flow", function()
+    local setup = asset_folder_basic_setup(nil)
+    -- Per-op sdk-test-control.json skip.
+    local _live = setup.live or false
+    for _, _op in ipairs({"create", "list", "load"}) do
+      local _should_skip, _reason = runner.is_control_skipped("entityOp", "asset_folder." .. _op, _live and "live" or "unit")
+      if _should_skip then
+        pending(_reason or "skipped via sdk-test-control.json")
+        return
+      end
+    end
+    -- The basic flow consumes synthetic IDs from the fixture. In live mode
+    -- without an *_ENTID env override, those IDs hit the live API and 4xx.
+    if setup.synthetic_only then
+      pending("live entity test uses synthetic IDs from fixture — set WEBFLOW_TEST_ASSET_FOLDER_ENTID JSON to run live")
+      return
+    end
+    local client = setup.client
+
+    -- CREATE
+    local asset_folder_ref01_ent = client:AssetFolder(nil)
+    local asset_folder_ref01_data = helpers.to_map(vs.getprop(
+      vs.getpath(setup.data, "new.asset_folder"), "asset_folder_ref01"))
+    asset_folder_ref01_data["site_id"] = setup.idmap["site01"]
+
+    local asset_folder_ref01_data_result, err = asset_folder_ref01_ent:create(asset_folder_ref01_data, nil)
+    assert.is_nil(err)
+    asset_folder_ref01_data = helpers.to_map(type(asset_folder_ref01_data_result) == 'table' and asset_folder_ref01_data_result.data_get and asset_folder_ref01_data_result:data_get() or asset_folder_ref01_data_result)
+    assert.is_not_nil(asset_folder_ref01_data)
+    assert.is_not_nil(asset_folder_ref01_data["id"])
+
+    -- LIST
+    local asset_folder_ref01_match = {
+      ["site_id"] = setup.idmap["site01"],
+    }
+
+    local asset_folder_ref01_list_result, err = asset_folder_ref01_ent:list(asset_folder_ref01_match, nil)
+    assert.is_nil(err)
+    assert.is_table(asset_folder_ref01_list_result)
+
+    local found_item = vs.select(
+      runner.entity_list_to_data(asset_folder_ref01_list_result),
+      { id = asset_folder_ref01_data["id"] })
+    assert.is_false(vs.isempty(found_item))
+
+    -- LOAD
+    local asset_folder_ref01_match_dt0 = {
+      id = asset_folder_ref01_data["id"],
+    }
+    local asset_folder_ref01_data_dt0_loaded, err = asset_folder_ref01_ent:load(asset_folder_ref01_match_dt0, nil)
+    assert.is_nil(err)
+    local asset_folder_ref01_data_dt0_load_result = helpers.to_map(type(asset_folder_ref01_data_dt0_loaded) == 'table' and asset_folder_ref01_data_dt0_loaded.data_get and asset_folder_ref01_data_dt0_loaded:data_get() or asset_folder_ref01_data_dt0_loaded)
+    assert.is_not_nil(asset_folder_ref01_data_dt0_load_result)
+    assert.are.equal(asset_folder_ref01_data_dt0_load_result["id"], asset_folder_ref01_data["id"])
+
+  end)
+end)
+
+function asset_folder_basic_setup(extra)
+  runner.load_env_local()
+
+  local entity_data_file = _test_dir .. "../../.sdk/test/entity/asset_folder/AssetFolderTestData.json"
+  local f = io.open(entity_data_file, "r")
+  if f == nil then
+    error("failed to read asset_folder test data: " .. entity_data_file)
+  end
+  local entity_data_source = f:read("*a")
+  f:close()
+
+  local entity_data = json.decode(entity_data_source)
+
+  local options = {}
+  options["entity"] = entity_data["existing"]
+
+  local client = sdk.test(options, extra)
+
+  -- Generate idmap via transform.
+  local idmap = vs.transform(
+    { "asset_folder01", "asset_folder02", "asset_folder03", "site01", "site02", "site03" },
+    {
+      ["`$PACK`"] = { "", {
+        ["`$KEY`"] = "`$COPY`",
+        ["`$VAL`"] = { "`$FORMAT`", "upper", "`$COPY`" },
+      }},
+    }
+  )
+
+  -- Detect ENTID env override before envOverride consumes it. When live
+  -- mode is on without a real override, the basic test runs against synthetic
+  -- IDs from the fixture and 4xx's. Surface this so the test can skip.
+  local entid_env_raw = os.getenv("WEBFLOW_TEST_ASSET_FOLDER_ENTID")
+  local idmap_overridden = entid_env_raw ~= nil and entid_env_raw:match("^%s*{") ~= nil
+
+  local env = runner.env_override({
+    ["WEBFLOW_TEST_ASSET_FOLDER_ENTID"] = idmap,
+    ["WEBFLOW_TEST_LIVE"] = "FALSE",
+    ["WEBFLOW_TEST_EXPLAIN"] = "FALSE",
+    ["WEBFLOW_APIKEY"] = "",
+  })
+
+  local idmap_resolved = helpers.to_map(
+    env["WEBFLOW_TEST_ASSET_FOLDER_ENTID"])
+  if idmap_resolved == nil then
+    idmap_resolved = helpers.to_map(idmap)
+  end
+
+  if env["WEBFLOW_TEST_LIVE"] == "TRUE" then
+    local merged_opts = vs.merge({
+      -- FIRST, so the generated fields below win: sdk-test-control.json's
+      -- test.client.options adds to the live client, it does not redirect it.
+      runner.live_client_options(),
+      {
+        apikey = env["WEBFLOW_APIKEY"],
+      },
+      extra or {},
+    })
+    client = sdk.new(helpers.to_map(merged_opts))
+  end
+
+  local live = env["WEBFLOW_TEST_LIVE"] == "TRUE"
+  return {
+    client = client,
+    data = entity_data,
+    idmap = idmap_resolved,
+    env = env,
+    explain = env["WEBFLOW_TEST_EXPLAIN"] == "TRUE",
+    live = live,
+    synthetic_only = live and not idmap_overridden,
+    now = os.time() * 1000,
+  }
+end

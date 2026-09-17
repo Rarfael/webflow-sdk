@@ -341,6 +341,60 @@ class WebflowSDK
     }
 
 
+    private $_analyze = null;
+
+    // Canonical facade: $client->Analyze()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->analyze()
+    // resolves here too.
+    public function Analyze($data = null)
+    {
+        require_once __DIR__ . '/entity/analyze_entity.php';
+        if ($data === null) {
+            if ($this->_analyze === null) {
+                $this->_analyze = new AnalyzeEntity($this, null);
+            }
+            return $this->_analyze;
+        }
+        return new AnalyzeEntity($this, $data);
+    }
+
+
+    private $_asset = null;
+
+    // Canonical facade: $client->Asset()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->asset()
+    // resolves here too.
+    public function Asset($data = null)
+    {
+        require_once __DIR__ . '/entity/asset_entity.php';
+        if ($data === null) {
+            if ($this->_asset === null) {
+                $this->_asset = new AssetEntity($this, null);
+            }
+            return $this->_asset;
+        }
+        return new AssetEntity($this, $data);
+    }
+
+
+    private $_asset_folder = null;
+
+    // Canonical facade: $client->AssetFolder()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->asset_folder()
+    // resolves here too.
+    public function AssetFolder($data = null)
+    {
+        require_once __DIR__ . '/entity/asset_folder_entity.php';
+        if ($data === null) {
+            if ($this->_asset_folder === null) {
+                $this->_asset_folder = new AssetFolderEntity($this, null);
+            }
+            return $this->_asset_folder;
+        }
+        return new AssetFolderEntity($this, $data);
+    }
+
+
     private $_collection = null;
 
     // Canonical facade: $client->Collection()->list() / ->load(["id" => ...]).
@@ -356,6 +410,114 @@ class WebflowSDK
             return $this->_collection;
         }
         return new CollectionEntity($this, $data);
+    }
+
+
+    private $_comment = null;
+
+    // Canonical facade: $client->Comment()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->comment()
+    // resolves here too.
+    public function Comment($data = null)
+    {
+        require_once __DIR__ . '/entity/comment_entity.php';
+        if ($data === null) {
+            if ($this->_comment === null) {
+                $this->_comment = new CommentEntity($this, null);
+            }
+            return $this->_comment;
+        }
+        return new CommentEntity($this, $data);
+    }
+
+
+    private $_component = null;
+
+    // Canonical facade: $client->Component()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->component()
+    // resolves here too.
+    public function Component($data = null)
+    {
+        require_once __DIR__ . '/entity/component_entity.php';
+        if ($data === null) {
+            if ($this->_component === null) {
+                $this->_component = new ComponentEntity($this, null);
+            }
+            return $this->_component;
+        }
+        return new ComponentEntity($this, $data);
+    }
+
+
+    private $_custom_code = null;
+
+    // Canonical facade: $client->CustomCode()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->custom_code()
+    // resolves here too.
+    public function CustomCode($data = null)
+    {
+        require_once __DIR__ . '/entity/custom_code_entity.php';
+        if ($data === null) {
+            if ($this->_custom_code === null) {
+                $this->_custom_code = new CustomCodeEntity($this, null);
+            }
+            return $this->_custom_code;
+        }
+        return new CustomCodeEntity($this, $data);
+    }
+
+
+    private $_custom_font = null;
+
+    // Canonical facade: $client->CustomFont()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->custom_font()
+    // resolves here too.
+    public function CustomFont($data = null)
+    {
+        require_once __DIR__ . '/entity/custom_font_entity.php';
+        if ($data === null) {
+            if ($this->_custom_font === null) {
+                $this->_custom_font = new CustomFontEntity($this, null);
+            }
+            return $this->_custom_font;
+        }
+        return new CustomFontEntity($this, $data);
+    }
+
+
+    private $_form = null;
+
+    // Canonical facade: $client->Form()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->form()
+    // resolves here too.
+    public function Form($data = null)
+    {
+        require_once __DIR__ . '/entity/form_entity.php';
+        if ($data === null) {
+            if ($this->_form === null) {
+                $this->_form = new FormEntity($this, null);
+            }
+            return $this->_form;
+        }
+        return new FormEntity($this, $data);
+    }
+
+
+    private $_inventory = null;
+
+    // Canonical facade: $client->Inventory()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->inventory()
+    // resolves here too.
+    public function Inventory($data = null)
+    {
+        require_once __DIR__ . '/entity/inventory_entity.php';
+        if ($data === null) {
+            if ($this->_inventory === null) {
+                $this->_inventory = new InventoryEntity($this, null);
+            }
+            return $this->_inventory;
+        }
+        return new InventoryEntity($this, $data);
     }
 
 
@@ -377,6 +539,114 @@ class WebflowSDK
     }
 
 
+    private $_meta = null;
+
+    // Canonical facade: $client->Meta()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->meta()
+    // resolves here too.
+    public function Meta($data = null)
+    {
+        require_once __DIR__ . '/entity/meta_entity.php';
+        if ($data === null) {
+            if ($this->_meta === null) {
+                $this->_meta = new MetaEntity($this, null);
+            }
+            return $this->_meta;
+        }
+        return new MetaEntity($this, $data);
+    }
+
+
+    private $_order = null;
+
+    // Canonical facade: $client->Order()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->order()
+    // resolves here too.
+    public function Order($data = null)
+    {
+        require_once __DIR__ . '/entity/order_entity.php';
+        if ($data === null) {
+            if ($this->_order === null) {
+                $this->_order = new OrderEntity($this, null);
+            }
+            return $this->_order;
+        }
+        return new OrderEntity($this, $data);
+    }
+
+
+    private $_page = null;
+
+    // Canonical facade: $client->Page()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->page()
+    // resolves here too.
+    public function Page($data = null)
+    {
+        require_once __DIR__ . '/entity/page_entity.php';
+        if ($data === null) {
+            if ($this->_page === null) {
+                $this->_page = new PageEntity($this, null);
+            }
+            return $this->_page;
+        }
+        return new PageEntity($this, $data);
+    }
+
+
+    private $_product = null;
+
+    // Canonical facade: $client->Product()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->product()
+    // resolves here too.
+    public function Product($data = null)
+    {
+        require_once __DIR__ . '/entity/product_entity.php';
+        if ($data === null) {
+            if ($this->_product === null) {
+                $this->_product = new ProductEntity($this, null);
+            }
+            return $this->_product;
+        }
+        return new ProductEntity($this, $data);
+    }
+
+
+    private $_products__skus = null;
+
+    // Canonical facade: $client->ProductsSkus()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->products__skus()
+    // resolves here too.
+    public function ProductsSkus($data = null)
+    {
+        require_once __DIR__ . '/entity/products__skus_entity.php';
+        if ($data === null) {
+            if ($this->_products__skus === null) {
+                $this->_products__skus = new ProductsSkusEntity($this, null);
+            }
+            return $this->_products__skus;
+        }
+        return new ProductsSkusEntity($this, $data);
+    }
+
+
+    private $_setting = null;
+
+    // Canonical facade: $client->Setting()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->setting()
+    // resolves here too.
+    public function Setting($data = null)
+    {
+        require_once __DIR__ . '/entity/setting_entity.php';
+        if ($data === null) {
+            if ($this->_setting === null) {
+                $this->_setting = new SettingEntity($this, null);
+            }
+            return $this->_setting;
+        }
+        return new SettingEntity($this, $data);
+    }
+
+
     private $_site = null;
 
     // Canonical facade: $client->Site()->list() / ->load(["id" => ...]).
@@ -392,6 +662,60 @@ class WebflowSDK
             return $this->_site;
         }
         return new SiteEntity($this, $data);
+    }
+
+
+    private $_site_activity = null;
+
+    // Canonical facade: $client->SiteActivity()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->site_activity()
+    // resolves here too.
+    public function SiteActivity($data = null)
+    {
+        require_once __DIR__ . '/entity/site_activity_entity.php';
+        if ($data === null) {
+            if ($this->_site_activity === null) {
+                $this->_site_activity = new SiteActivityEntity($this, null);
+            }
+            return $this->_site_activity;
+        }
+        return new SiteActivityEntity($this, $data);
+    }
+
+
+    private $_webhook = null;
+
+    // Canonical facade: $client->Webhook()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->webhook()
+    // resolves here too.
+    public function Webhook($data = null)
+    {
+        require_once __DIR__ . '/entity/webhook_entity.php';
+        if ($data === null) {
+            if ($this->_webhook === null) {
+                $this->_webhook = new WebhookEntity($this, null);
+            }
+            return $this->_webhook;
+        }
+        return new WebhookEntity($this, $data);
+    }
+
+
+    private $_workspce_audit_log = null;
+
+    // Canonical facade: $client->WorkspceAuditLog()->list() / ->load(["id" => ...]).
+    // PHP method names are case-insensitive, so lowercase $client->workspce_audit_log()
+    // resolves here too.
+    public function WorkspceAuditLog($data = null)
+    {
+        require_once __DIR__ . '/entity/workspce_audit_log_entity.php';
+        if ($data === null) {
+            if ($this->_workspce_audit_log === null) {
+                $this->_workspce_audit_log = new WorkspceAuditLogEntity($this, null);
+            }
+            return $this->_workspce_audit_log;
+        }
+        return new WorkspceAuditLogEntity($this, $data);
     }
 
 

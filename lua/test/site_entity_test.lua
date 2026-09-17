@@ -60,7 +60,7 @@ describe("SiteEntity", function()
     local setup = site_basic_setup(nil)
     -- Per-op sdk-test-control.json skip.
     local _live = setup.live or false
-    for _, _op in ipairs({"list", "load"}) do
+    for _, _op in ipairs({"create", "list", "update", "load", "remove"}) do
       local _should_skip, _reason = runner.is_control_skipped("entityOp", "site." .. _op, _live and "live" or "unit")
       if _should_skip then
         pending(_reason or "skipped via sdk-test-control.json")
@@ -75,21 +75,45 @@ describe("SiteEntity", function()
     end
     local client = setup.client
 
-    -- Bootstrap entity data from existing test data.
-    local site_ref01_data_raw = vs.items(helpers.to_map(
-      vs.getpath(setup.data, "existing.site")))
-    local site_ref01_data = nil
-    if #site_ref01_data_raw > 0 then
-      site_ref01_data = helpers.to_map(site_ref01_data_raw[1][2])
-    end
+    -- CREATE
+    local site_ref01_ent = client:Site(nil)
+    local site_ref01_data = helpers.to_map(vs.getprop(
+      vs.getpath(setup.data, "new.site"), "site_ref01"))
+    site_ref01_data["workspace_id"] = setup.idmap["workspace01"]
+
+    local site_ref01_data_result, err = site_ref01_ent:create(site_ref01_data, nil)
+    assert.is_nil(err)
+    site_ref01_data = helpers.to_map(type(site_ref01_data_result) == 'table' and site_ref01_data_result.data_get and site_ref01_data_result:data_get() or site_ref01_data_result)
+    assert.is_not_nil(site_ref01_data)
+    assert.is_not_nil(site_ref01_data["id"])
 
     -- LIST
-    local site_ref01_ent = client:Site(nil)
     local site_ref01_match = {}
 
     local site_ref01_list_result, err = site_ref01_ent:list(site_ref01_match, nil)
     assert.is_nil(err)
     assert.is_table(site_ref01_list_result)
+
+    local found_item = vs.select(
+      runner.entity_list_to_data(site_ref01_list_result),
+      { id = site_ref01_data["id"] })
+    assert.is_false(vs.isempty(found_item))
+
+    -- UPDATE
+    local site_ref01_data_up0_up = {
+      id = site_ref01_data["id"],
+    }
+
+    local site_ref01_markdef_up0_name = "createdOn"
+    local site_ref01_markdef_up0_value = "Mark01-site_ref01_" .. tostring(setup.now)
+    site_ref01_data_up0_up[site_ref01_markdef_up0_name] = site_ref01_markdef_up0_value
+
+    local site_ref01_resdata_up0_result, err = site_ref01_ent:update(site_ref01_data_up0_up, nil)
+    assert.is_nil(err)
+    local site_ref01_resdata_up0 = helpers.to_map(type(site_ref01_resdata_up0_result) == 'table' and site_ref01_resdata_up0_result.data_get and site_ref01_resdata_up0_result:data_get() or site_ref01_resdata_up0_result)
+    assert.is_not_nil(site_ref01_resdata_up0)
+    assert.are.equal(site_ref01_resdata_up0["id"], site_ref01_data_up0_up["id"])
+    assert.are.equal(site_ref01_resdata_up0[site_ref01_markdef_up0_name], site_ref01_markdef_up0_value)
 
     -- LOAD
     local site_ref01_match_dt0 = {
@@ -100,6 +124,25 @@ describe("SiteEntity", function()
     local site_ref01_data_dt0_load_result = helpers.to_map(type(site_ref01_data_dt0_loaded) == 'table' and site_ref01_data_dt0_loaded.data_get and site_ref01_data_dt0_loaded:data_get() or site_ref01_data_dt0_loaded)
     assert.is_not_nil(site_ref01_data_dt0_load_result)
     assert.are.equal(site_ref01_data_dt0_load_result["id"], site_ref01_data["id"])
+
+    -- REMOVE
+    local site_ref01_match_rm0 = {
+      id = site_ref01_data["id"],
+    }
+    local _, err = site_ref01_ent:remove(site_ref01_match_rm0, nil)
+    assert.is_nil(err)
+
+    -- LIST
+    local site_ref01_match_rt0 = {}
+
+    local site_ref01_list_rt0_result, err = site_ref01_ent:list(site_ref01_match_rt0, nil)
+    assert.is_nil(err)
+    assert.is_table(site_ref01_list_rt0_result)
+
+    local not_found_item = vs.select(
+      runner.entity_list_to_data(site_ref01_list_rt0_result),
+      { id = site_ref01_data["id"] })
+    assert.is_true(vs.isempty(not_found_item))
 
   end)
 end)
@@ -124,7 +167,7 @@ function site_basic_setup(extra)
 
   -- Generate idmap via transform.
   local idmap = vs.transform(
-    { "site01", "site02", "site03" },
+    { "site01", "site02", "site03", "google_tag01", "google_tag02", "google_tag03", "redirect01", "redirect02", "redirect03", "workspace01", "workspace02", "workspace03" },
     {
       ["`$PACK`"] = { "", {
         ["`$KEY`"] = "`$COPY`",

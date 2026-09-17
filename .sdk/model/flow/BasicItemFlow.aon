@@ -7,6 +7,18 @@ main: kit: flow: BasicItemFlow:
   name: "BasicItemFlow",
   step: [
     {
+      input: {
+        ref: "item_ref01"
+      }
+
+      match: {
+        collection_id: "collection01"
+      }
+
+      op: "create"
+    }
+
+    {
       match: {
         collection_id: "collection01"
       }
@@ -17,6 +29,25 @@ main: kit: flow: BasicItemFlow:
           apply: "ItemExists",
           def: {
             ref: "item_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      input: {
+        ref: "item_ref01",
+        srcdatavar: "item_ref01_data",
+        suffix: "_up0",
+        textfield: "cmsLocaleId"
+      }
+
+      op: "update",
+      spec: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-item_ref01"
           }
         }
       ]
@@ -40,6 +71,39 @@ main: kit: flow: BasicItemFlow:
           apply: "TextFieldMark",
           def: {
             mark: "Mark01-item_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      input: {
+        ref: "item_ref01",
+        suffix: "_rm0"
+      }
+
+      match: {
+        id: "item01"
+      }
+
+      op: "remove"
+    }
+
+    {
+      input: {
+        suffix: "_rt0"
+      }
+
+      match: {
+        collection_id: "collection01"
+      }
+
+      op: "list",
+      valid: [
+        {
+          apply: "ItemNotExists",
+          def: {
+            ref: "item_ref01"
           }
         }
       ]

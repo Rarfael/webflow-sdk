@@ -61,7 +61,7 @@ class TestItemEntity:
         # multiple ops; skipping any one skips the whole flow (steps depend
         # on each other).
         _live = setup.get("live", False)
-        for _op in ["list", "load"]:
+        for _op in ["create", "list", "update", "load", "remove"]:
             _skip, _reason = runner.is_control_skipped("entityOp", "item." + _op, "live" if _live else "unit")
             if _skip:
                 pytest.skip(_reason or "skipped via sdk-test-control.json")
@@ -73,21 +73,42 @@ class TestItemEntity:
                         "set WEBFLOW_TEST_ITEM_ENTID JSON to run live")
         client = setup["client"]
 
-        # Bootstrap entity data from existing test data.
-        item_ref01_data_raw = vs.items(helpers.to_map(
-            vs.getpath(setup["data"], "existing.item")))
-        item_ref01_data = None
-        if len(item_ref01_data_raw) > 0:
-            item_ref01_data = helpers.to_map(item_ref01_data_raw[0][1])
+        # CREATE
+        item_ref01_ent = client.Item(None)
+        item_ref01_data = helpers.to_map(vs.getprop(
+            vs.getpath(setup["data"], "new.item"), "item_ref01"))
+        item_ref01_data["collection_id"] = setup["idmap"]["collection01"]
+
+        item_ref01_data = helpers.to_map(runner.entity_data(item_ref01_ent.create(item_ref01_data, None)))
+        assert item_ref01_data is not None
+        assert item_ref01_data["id"] is not None
 
         # LIST
-        item_ref01_ent = client.Item(None)
         item_ref01_match = {
             "collection_id": setup["idmap"]["collection01"],
         }
 
         item_ref01_list_result = item_ref01_ent.list(item_ref01_match, None)
         assert isinstance(item_ref01_list_result, list)
+
+        found_item = vs.select(
+            runner.entity_list_to_data(item_ref01_list_result),
+            {"id": item_ref01_data["id"]})
+        assert not vs.isempty(found_item)
+
+        # UPDATE
+        item_ref01_data_up0_up = {
+            "id": item_ref01_data["id"],
+        }
+
+        item_ref01_markdef_up0_name = "cmsLocaleId"
+        item_ref01_markdef_up0_value = "Mark01-item_ref01_" + str(setup["now"])
+        item_ref01_data_up0_up[item_ref01_markdef_up0_name] = item_ref01_markdef_up0_value
+
+        item_ref01_resdata_up0 = helpers.to_map(runner.entity_data(item_ref01_ent.update(item_ref01_data_up0_up, None)))
+        assert item_ref01_resdata_up0 is not None
+        assert item_ref01_resdata_up0["id"] == item_ref01_data_up0_up["id"]
+        assert item_ref01_resdata_up0[item_ref01_markdef_up0_name] == item_ref01_markdef_up0_value
 
         # LOAD
         item_ref01_match_dt0 = {
@@ -97,6 +118,25 @@ class TestItemEntity:
         item_ref01_data_dt0_load_result = helpers.to_map(runner.entity_data(item_ref01_data_dt0_loaded))
         assert item_ref01_data_dt0_load_result is not None
         assert item_ref01_data_dt0_load_result["id"] == item_ref01_data["id"]
+
+        # REMOVE
+        item_ref01_match_rm0 = {
+            "id": item_ref01_data["id"],
+        }
+        item_ref01_ent.remove(item_ref01_match_rm0, None)
+
+        # LIST
+        item_ref01_match_rt0 = {
+            "collection_id": setup["idmap"]["collection01"],
+        }
+
+        item_ref01_list_rt0_result = item_ref01_ent.list(item_ref01_match_rt0, None)
+        assert isinstance(item_ref01_list_rt0_result, list)
+
+        not_found_item = vs.select(
+            runner.entity_list_to_data(item_ref01_list_rt0_result),
+            {"id": item_ref01_data["id"]})
+        assert vs.isempty(not_found_item)
 
 
 

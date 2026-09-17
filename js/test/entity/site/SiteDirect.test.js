@@ -42,10 +42,10 @@ describe('SiteDirect', async () => {
     const params = {}
     if (setup.live) {
       const listResult = await client.direct({
-        path: 'sites',
+        path: 'sites/{id}/custom_domains',
         method: 'GET',
         params: {
-
+        id: setup.idmap['site01'],
         },
       })
       assert(listResult.ok === true)
@@ -83,9 +83,14 @@ describe('SiteDirect', async () => {
     const { client, calls } = setup
 
     const params = {}
+    if (setup.live) {
+      params.id = setup.idmap['site01']
+    } else {
+      params.id = 'direct01'
+    }
 
     const result = await client.direct({
-      path: 'sites',
+      path: 'sites/{id}/custom_domains',
       method: 'GET',
       params,
     })
@@ -98,6 +103,7 @@ describe('SiteDirect', async () => {
       assert(result.data.length === 2)
       assert(calls.length === 1)
       assert(calls[0].init.method === 'GET')
+      assert(calls[0].url.includes('direct01'))
     }
   })
 

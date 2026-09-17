@@ -2,6 +2,7 @@ package sdktest
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -80,7 +81,7 @@ func TestItemEntity(t *testing.T) {
 		if setup.live {
 			_mode = "live"
 		}
-		for _, _op := range []string{"list", "load"} {
+		for _, _op := range []string{"create", "list", "update", "load", "remove"} {
 			if _shouldSkip, _reason := isControlSkipped("entityOp", "item." + _op, _mode); _shouldSkip {
 				if _reason == "" {
 					_reason = "skipped via sdk-test-control.json"
@@ -97,18 +98,25 @@ func TestItemEntity(t *testing.T) {
 		}
 		client := setup.client
 
-		// Bootstrap entity data from existing test data (no create step in flow).
-		itemRef01DataRaw := vs.Items(core.ToMapAny(vs.GetPath(setup.data, "existing.item")))
-		var itemRef01Data map[string]any
-		if len(itemRef01DataRaw) > 0 {
-			itemRef01Data = core.ToMapAny(itemRef01DataRaw[0][1])
+		// CREATE
+		itemRef01Ent := client.Item(nil)
+		itemRef01Data := core.ToMapAny(vs.GetProp(
+			vs.GetPath(setup.data, []any{"new", "item"}), "item_ref01"))
+		itemRef01Data["collection_id"] = setup.idmap["collection01"]
+
+		itemRef01DataResult, err := itemRef01Ent.Create(itemRef01Data, nil)
+		if err != nil {
+			t.Fatalf("create failed: %v", err)
 		}
-		// Discard guards against Go's unused-var check when the flow's steps
-		// happen not to consume the bootstrap data (e.g. list-only flows).
-		_ = itemRef01Data
+		itemRef01Data = core.ToMapAny(entityData(itemRef01DataResult))
+		if itemRef01Data == nil {
+			t.Fatal("expected create result to be a map")
+		}
+		if itemRef01Data["id"] == nil {
+			t.Fatal("expected created entity to have an id")
+		}
 
 		// LIST
-		itemRef01Ent := client.Item(nil)
 		itemRef01Match := map[string]any{
 			"collection_id": setup.idmap["collection01"],
 		}
@@ -117,9 +125,38 @@ func TestItemEntity(t *testing.T) {
 		if err != nil {
 			t.Fatalf("list failed: %v", err)
 		}
-		_, itemRef01ListOk := itemRef01ListResult.([]any)
+		itemRef01List, itemRef01ListOk := itemRef01ListResult.([]any)
 		if !itemRef01ListOk {
 			t.Fatalf("expected list result to be an array, got %T", itemRef01ListResult)
+		}
+
+		foundItem := vs.Select(entityListToData(itemRef01List), map[string]any{"id": itemRef01Data["id"]})
+		if vs.IsEmpty(foundItem) {
+			t.Fatal("expected to find created entity in list")
+		}
+
+		// UPDATE
+		itemRef01DataUp0Up := map[string]any{
+			"id": itemRef01Data["id"],
+		}
+
+		itemRef01MarkdefUp0Name := "cmsLocaleId"
+		itemRef01MarkdefUp0Value := fmt.Sprintf("Mark01-item_ref01_%d", setup.now)
+		itemRef01DataUp0Up[itemRef01MarkdefUp0Name] = itemRef01MarkdefUp0Value
+
+		itemRef01ResdataUp0Result, err := itemRef01Ent.Update(itemRef01DataUp0Up, nil)
+		if err != nil {
+			t.Fatalf("update failed: %v", err)
+		}
+		itemRef01ResdataUp0 := core.ToMapAny(entityData(itemRef01ResdataUp0Result))
+		if itemRef01ResdataUp0 == nil {
+			t.Fatal("expected update result to be a map")
+		}
+		if itemRef01ResdataUp0["id"] != itemRef01DataUp0Up["id"] {
+			t.Fatal("expected update result id to match")
+		}
+		if itemRef01ResdataUp0[itemRef01MarkdefUp0Name] != itemRef01MarkdefUp0Value {
+			t.Fatalf("expected %s to be updated, got %v", itemRef01MarkdefUp0Name, itemRef01ResdataUp0[itemRef01MarkdefUp0Name])
 		}
 
 		// LOAD
@@ -136,6 +173,34 @@ func TestItemEntity(t *testing.T) {
 		}
 		if itemRef01DataDt0LoadResult["id"] != itemRef01Data["id"] {
 			t.Fatal("expected load result id to match")
+		}
+
+		// REMOVE
+		itemRef01MatchRm0 := map[string]any{
+			"id": itemRef01Data["id"],
+		}
+		_, err = itemRef01Ent.Remove(itemRef01MatchRm0, nil)
+		if err != nil {
+			t.Fatalf("remove failed: %v", err)
+		}
+
+		// LIST
+		itemRef01MatchRt0 := map[string]any{
+			"collection_id": setup.idmap["collection01"],
+		}
+
+		itemRef01ListRt0Result, err := itemRef01Ent.List(itemRef01MatchRt0, nil)
+		if err != nil {
+			t.Fatalf("list failed: %v", err)
+		}
+		itemRef01ListRt0, itemRef01ListRt0Ok := itemRef01ListRt0Result.([]any)
+		if !itemRef01ListRt0Ok {
+			t.Fatalf("expected list result to be an array, got %T", itemRef01ListRt0Result)
+		}
+
+		notFoundItem := vs.Select(entityListToData(itemRef01ListRt0), map[string]any{"id": itemRef01Data["id"]})
+		if !vs.IsEmpty(notFoundItem) {
+			t.Fatal("expected removed entity to not be in list")
 		}
 
 	})

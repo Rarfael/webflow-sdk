@@ -73,15 +73,13 @@ describe("CollectionDirect", function()
       pending(_reason or "skipped via sdk-test-control.json")
       return
     end
-    if setup.live then
-      pending("live direct-load needs real ID — set *_ENTID env var with real IDs to run")
-      return
-    end
     local client = setup.client
 
     local params = {}
     local query = {}
-    if not setup.live then
+    if setup.live then
+      params["id"] = "580e63fc8c9a982ac9b8b745"
+    else
       params["id"] = "direct01"
     end
 

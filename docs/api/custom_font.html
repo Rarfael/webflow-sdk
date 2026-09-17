@@ -1,0 +1,3959 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CustomFont | Data API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">Data API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/webflow-sdk">voxgig-sdk/webflow-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">Data API</a></details>
+<details open><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/analyze.html">Analyze</a>
+<a href="../api/asset.html">Asset</a>
+<a href="../api/asset_folder.html">AssetFolder</a>
+<a href="../api/collection.html">Collection</a>
+<a href="../api/comment.html">Comment</a>
+<a href="../api/component.html">Component</a>
+<a href="../api/custom_code.html">CustomCode</a>
+<a aria-current="page" href="../api/custom_font.html">CustomFont</a><div class="nav-sections"><a class="nav-section" href="#post-sitessite_idcustom_fonts">POST /sites/{site_id}/custom_fonts</a>
+<a class="nav-section" href="#post-sitessite_idcustom_fontsbatchcreate">POST /sites/{site_id}/custom_fonts/batchCreate</a>
+<a class="nav-section" href="#post-sitessite_idcustom_fontsbatchdelete">POST /sites/{site_id}/custom_fonts/batchDelete</a>
+<a class="nav-section" href="#get-sitessite_idcustom_fonts">GET /sites/{site_id}/custom_fonts</a>
+<a class="nav-section" href="#get-sitessite_idcustom_fontsfont_id">GET /sites/{site_id}/custom_fonts/{font_id}</a>
+<a class="nav-section" href="#delete-sitessite_idcustom_fontsfont_id">DELETE /sites/{site_id}/custom_fonts/{font_id}</a>
+<a class="nav-section" href="#patch-sitessite_idcustom_fontsfont_id">PATCH /sites/{site_id}/custom_fonts/{font_id}</a>
+<a class="nav-section" href="#put-sitessite_idcustom_fontsfont_idfile">PUT /sites/{site_id}/custom_fonts/{font_id}/file</a></div>
+<a href="../api/form.html">Form</a>
+<a href="../api/inventory.html">Inventory</a>
+<a href="../api/item.html">Item</a>
+<a href="../api/meta.html">Meta</a>
+<a href="../api/order.html">Order</a>
+<a href="../api/page.html">Page</a>
+<a href="../api/product.html">Product</a>
+<a href="../api/products__skus.html">ProductsSkus</a>
+<a href="../api/setting.html">Setting</a>
+<a href="../api/site.html">Site</a>
+<a href="../api/site_activity.html">SiteActivity</a>
+<a href="../api/webhook.html">Webhook</a>
+<a href="../api/workspce_audit_log.html">WorkspceAuditLog</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/go.html">Golang</a>
+<a href="../sdks/js.html">JavaScript</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/ts.html">TypeScript</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details><summary>Features</summary><a href="../features/debug.html">Request/response capture ring buffer for debugging</a>
+<a href="../features/idempotency.html">Idempotency keys for safe retries of mutating operations</a>
+<a href="../features/metrics.html">Statistics capture: per-operation counters and latency</a>
+<a href="../features/paging.html">Pagination signals for list operations</a>
+<a href="../features/ratelimit.html">Client-side rate limiting via a token bucket</a>
+<a href="../features/retry.html">Automatic retry of transient failures with exponential backoff</a>
+<a href="../features/test.html">In-memory mock transport for testing without a live server</a>
+<a href="../features/timeout.html">Per-request timeout with transport abort</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="customfont">CustomFont</h1>
+<h2 id="operations">Operations</h2>
+<p>Every route this entity exposes. Each route links to its own reference on this page.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>SDK operation</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><a href="#post-sitessite_idcustom_fonts"><code>/sites/{site_id}/custom_fonts</code></a></td>
+<td><code>create</code></td>
+<td>Font registered. Upload the binary to the presigned S3 URL in <code>upload</code> to complete the process</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><a href="#post-sitessite_idcustom_fontsbatchcreate"><code>/sites/{site_id}/custom_fonts/batchCreate</code></a></td>
+<td><code>create</code></td>
+<td>Request was successful. Check the <code>created</code> and <code>failed</code> arrays for per-item results</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><a href="#post-sitessite_idcustom_fontsbatchdelete"><code>/sites/{site_id}/custom_fonts/batchDelete</code></a></td>
+<td><code>create</code></td>
+<td>Request was successful. Check <code>deleted</code> and <code>failed</code> arrays for per-item results</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-sitessite_idcustom_fonts"><code>/sites/{site_id}/custom_fonts</code></a></td>
+<td><code>list</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-sitessite_idcustom_fontsfont_id"><code>/sites/{site_id}/custom_fonts/{font_id}</code></a></td>
+<td><code>load</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><a href="#delete-sitessite_idcustom_fontsfont_id"><code>/sites/{site_id}/custom_fonts/{font_id}</code></a></td>
+<td><code>remove</code></td>
+<td>Request was successful, no content returned</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><a href="#patch-sitessite_idcustom_fontsfont_id"><code>/sites/{site_id}/custom_fonts/{font_id}</code></a></td>
+<td><code>update</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><a href="#put-sitessite_idcustom_fontsfont_idfile"><code>/sites/{site_id}/custom_fonts/{font_id}/file</code></a></td>
+<td><code>update</code></td>
+<td>File replacement initiated. Upload the binary to the presigned S3 URL in <code>upload</code> to complete the process</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fields">Fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axes</code></td>
+<td><code>array</code></td>
+<td>Yes</td>
+<td>Variable font axes.</td>
+</tr>
+<tr>
+<td><code>fileHash</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Lowercase hex MD5 hash of the font binary (exactly 32 characters)</td>
+</tr>
+<tr>
+<td><code>fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The file name supplied at upload time</td>
+</tr>
+<tr>
+<td><code>fontDisplay</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-display value</td>
+</tr>
+<tr>
+<td><code>fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The font file format, derived from the file extension.</td>
+</tr>
+<tr>
+<td><code>hostedUrl</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>CDN URL for the font binary</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for the custom font</td>
+</tr>
+<tr>
+<td><code>italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The CSS font-weight value (1–1000)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="create">create</h2>
+<h3 id="post-sitessite_idcustom_fonts" class="operation" data-method="post"><code>POST</code> /sites/{site_id}/custom_fonts</h3>
+<p>Operation ID: <code>create-custom-font</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |</p>
+<h4 id="request-body">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axes</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>Variable font axes. Omit or pass an empty array for static fonts.</td>
+</tr>
+<tr>
+<td><code>axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>fileHash</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Lowercase hex MD5 hash of the font binary (exactly 32 characters)</td>
+</tr>
+<tr>
+<td><code>fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>File name including extension. Accepted extensions are <code>.woff2</code>, <code>.woff</code>, <code>.ttf</code>, <code>.otf</code>, and <code>.eot</code>. Maximum 256 characters.</td>
+</tr>
+<tr>
+<td><code>fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>CSS font-display value</td>
+</tr>
+<tr>
+<td><code>fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name (1-256 characters). Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>CSS font-weight value (1-1000)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses">Responses</h4>
+<h5 id="202-font-registered-upload-the-binary-to-the-presigned-s3-url-in-upload-to-complete-the-process" class="status" data-status="2xx">202: Font registered. Upload the binary to the presigned S3 URL in <code>upload</code> to complete the process</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customFont</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>A custom font uploaded to a Webflow site</td>
+</tr>
+<tr>
+<td><code>customFont.axes</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Variable font axes. An empty array indicates a static font.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>customFont.fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The file name supplied at upload time</td>
+</tr>
+<tr>
+<td><code>customFont.fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>The CSS font-display value</td>
+</tr>
+<tr>
+<td><code>customFont.fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name. Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>customFont.format</code></td>
+<td><code>enum: woff2, woff, truetype, opentype, embedded-opentype, svg</code></td>
+<td>Yes</td>
+<td>The font file format, derived from the file extension. The value <code>svg</code> represents read-only legacy data; new SVG font uploads are not accepted.</td>
+</tr>
+<tr>
+<td><code>customFont.hostedUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>CDN URL for the font binary</td>
+</tr>
+<tr>
+<td><code>customFont.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for the custom font</td>
+</tr>
+<tr>
+<td><code>customFont.italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>customFont.weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The CSS font-weight value (1–1000)</td>
+</tr>
+<tr>
+<td><code>upload</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Presigned S3 upload details. Post the font binary to <code>url</code> as <code>multipart/form-data</code>, including every key from <code>fields</code> plus the binary itself in a field named <code>file</code>. The <code>file</code> field must be the last field in the form.</td>
+</tr>
+<tr>
+<td><code>upload.expiresAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>ISO 8601 timestamp after which the presigned URL expires (approximately 15 minutes from issuance)</td>
+</tr>
+<tr>
+<td><code>upload.fields</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Form fields to include in the S3 multipart POST. Every key must be sent as a form field before the <code>file</code> field.</td>
+</tr>
+<tr>
+<td><code>upload.fields.Cache-Control</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Cache-Control header value applied to the S3 object</td>
+</tr>
+<tr>
+<td><code>upload.fields.Content-MD5</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Base64-encoded MD5 hash of the file binary, derived from the <code>fileHash</code> you supplied</td>
+</tr>
+<tr>
+<td><code>upload.fields.Content-Type</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>MIME type matched to the file extension</td>
+</tr>
+<tr>
+<td><code>upload.fields.Policy</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Base64-encoded S3 policy document</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Algorithm</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS Signature Version 4 algorithm identifier</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Credential</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS credential string</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Date</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Request date in ISO 8601 basic format</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Security-Token</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>AWS security token (included when temporary credentials are used)</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Signature</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS Signature Version 4 signature</td>
+</tr>
+<tr>
+<td><code>upload.fields.acl</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>S3 ACL. Always <code>public-read</code>, which makes the uploaded font accessible to the Webflow CDN.</td>
+</tr>
+<tr>
+<td><code>upload.fields.bucket</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The S3 bucket name</td>
+</tr>
+<tr>
+<td><code>upload.fields.key</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The S3 object key</td>
+</tr>
+<tr>
+<td><code>upload.fields.success_action_status</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>S3 returns this HTTP status code on a successful upload</td>
+</tr>
+<tr>
+<td><code>upload.url</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>The S3 endpoint to POST the font binary to</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="409-resource-conflict" class="status" data-status="4xx">409: Resource conflict</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;conflict&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Conflict: Resource already exists&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h5 id="503-service-temporarily-unavailable-please-try-again-later" class="status" data-status="5xx">503: Service temporarily unavailable. Please try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;service_unavailable&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Service temporarily unavailable. Please try again later.&quot;
+}
+</code></pre>
+<h3 id="post-sitessite_idcustom_fontsbatchcreate" class="operation" data-method="post"><code>POST</code> /sites/{site_id}/custom_fonts/batchCreate</h3>
+<p>Operation ID: <code>batch-create-custom-fonts</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-1">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |</p>
+<h4 id="request-body-1">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The custom fonts to register. Each item uses the same shape as the single-font create request.</td>
+</tr>
+<tr>
+<td><code>items[].axes</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>Variable font axes. Omit or pass an empty array for static fonts.</td>
+</tr>
+<tr>
+<td><code>items[].axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>items[].axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>items[].axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>items[].axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>items[].axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>items[].fileHash</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Lowercase hex MD5 hash of the font binary (exactly 32 characters)</td>
+</tr>
+<tr>
+<td><code>items[].fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>File name including extension. Accepted extensions are <code>.woff2</code>, <code>.woff</code>, <code>.ttf</code>, <code>.otf</code>, and <code>.eot</code>. Maximum 256 characters.</td>
+</tr>
+<tr>
+<td><code>items[].fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>CSS font-display value</td>
+</tr>
+<tr>
+<td><code>items[].fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name (1-256 characters). Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>items[].italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>items[].weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>CSS font-weight value (1-1000)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-1">Responses</h4>
+<h5 id="200-request-was-successful-check-the-created-and-failed-arrays-for-per-item-results" class="status" data-status="2xx">200: Request was successful. Check the <code>created</code> and <code>failed</code> arrays for per-item results</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>created</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Successfully registered fonts, each with its own presigned S3 upload details.</td>
+</tr>
+<tr>
+<td><code>created[].customFont</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>A custom font uploaded to a Webflow site</td>
+</tr>
+<tr>
+<td><code>created[].customFont.axes</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Variable font axes. An empty array indicates a static font.</td>
+</tr>
+<tr>
+<td><code>created[].customFont.axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>created[].customFont.axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>created[].customFont.axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>created[].customFont.axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>created[].customFont.axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>created[].customFont.fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The file name supplied at upload time</td>
+</tr>
+<tr>
+<td><code>created[].customFont.fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>The CSS font-display value</td>
+</tr>
+<tr>
+<td><code>created[].customFont.fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name. Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>created[].customFont.format</code></td>
+<td><code>enum: woff2, woff, truetype, opentype, embedded-opentype, svg</code></td>
+<td>Yes</td>
+<td>The font file format, derived from the file extension. The value <code>svg</code> represents read-only legacy data; new SVG font uploads are not accepted.</td>
+</tr>
+<tr>
+<td><code>created[].customFont.hostedUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>CDN URL for the font binary</td>
+</tr>
+<tr>
+<td><code>created[].customFont.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for the custom font</td>
+</tr>
+<tr>
+<td><code>created[].customFont.italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>created[].customFont.weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The CSS font-weight value (1–1000)</td>
+</tr>
+<tr>
+<td><code>created[].upload</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Presigned S3 upload details. Post the font binary to <code>url</code> as <code>multipart/form-data</code>, including every key from <code>fields</code> plus the binary itself in a field named <code>file</code>. The <code>file</code> field must be the last field in the form.</td>
+</tr>
+<tr>
+<td><code>created[].upload.expiresAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>ISO 8601 timestamp after which the presigned URL expires (approximately 15 minutes from issuance)</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Form fields to include in the S3 multipart POST. Every key must be sent as a form field before the <code>file</code> field.</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.Cache-Control</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Cache-Control header value applied to the S3 object</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.Content-MD5</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Base64-encoded MD5 hash of the file binary, derived from the <code>fileHash</code> you supplied</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.Content-Type</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>MIME type matched to the file extension</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.Policy</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Base64-encoded S3 policy document</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.X-Amz-Algorithm</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS Signature Version 4 algorithm identifier</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.X-Amz-Credential</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS credential string</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.X-Amz-Date</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Request date in ISO 8601 basic format</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.X-Amz-Security-Token</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>AWS security token (included when temporary credentials are used)</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.X-Amz-Signature</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS Signature Version 4 signature</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.acl</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>S3 ACL. Always <code>public-read</code>, which makes the uploaded font accessible to the Webflow CDN.</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.bucket</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The S3 bucket name</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.key</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The S3 object key</td>
+</tr>
+<tr>
+<td><code>created[].upload.fields.success_action_status</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>S3 returns this HTTP status code on a successful upload</td>
+</tr>
+<tr>
+<td><code>created[].upload.url</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>The S3 endpoint to POST the font binary to</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Requested fonts that could not be registered. Valid fonts elsewhere in the batch are still registered.</td>
+</tr>
+<tr>
+<td><code>failed[].fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The <code>fileName</code> of the font that could not be registered</td>
+</tr>
+<tr>
+<td><code>failed[].index</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Zero-based position of the font in the request <code>items</code> array</td>
+</tr>
+<tr>
+<td><code>failed[].msg</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Human-readable error message</td>
+</tr>
+<tr>
+<td><code>failed[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Error name. <code>FontLimitReached</code> indicates the site's custom font limit was reached before this font could be registered.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-1" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-1" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden-1" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-1" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-1" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-1" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h5 id="503-service-temporarily-unavailable-please-try-again-later-1" class="status" data-status="5xx">503: Service temporarily unavailable. Please try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;service_unavailable&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Service temporarily unavailable. Please try again later.&quot;
+}
+</code></pre>
+<h3 id="post-sitessite_idcustom_fontsbatchdelete" class="operation" data-method="post"><code>POST</code> /sites/{site_id}/custom_fonts/batchDelete</h3>
+<p>Operation ID: <code>batch-delete-custom-fonts</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-2">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |</p>
+<h4 id="request-body-2">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>items[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>The ID of the custom font to delete</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-2">Responses</h4>
+<h5 id="200-request-was-successful-check-deleted-and-failed-arrays-for-per-item-results" class="status" data-status="2xx">200: Request was successful. Check <code>deleted</code> and <code>failed</code> arrays for per-item results</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deleted</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>deleted[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>The ID of a successfully deleted custom font</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>failed[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>The ID of a custom font that could not be deleted</td>
+</tr>
+<tr>
+<td><code>failed[].msg</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Human-readable error message</td>
+</tr>
+<tr>
+<td><code>failed[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Error name</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-2" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-2" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden-2" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-2" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-2" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-2" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="list">list</h2>
+<h3 id="get-sitessite_idcustom_fonts" class="operation" data-method="get"><code>GET</code> /sites/{site_id}/custom_fonts</h3>
+<p>Operation ID: <code>list-custom-fonts</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-3">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |
+| <code>offset</code> | <code>query</code> | <code>integer</code> | No | Offset used for pagination if the results have more than limit records |
+| <code>limit</code> | <code>query</code> | <code>integer</code> | No | Maximum number of records to be returned (max limit: 100) |</p>
+<h4 id="responses-3">Responses</h4>
+<h5 id="200-request-was-successful" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customFonts</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>customFonts[].axes</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Variable font axes. An empty array indicates a static font.</td>
+</tr>
+<tr>
+<td><code>customFonts[].axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>customFonts[].axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFonts[].axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFonts[].axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>customFonts[].axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>customFonts[].fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The file name supplied at upload time</td>
+</tr>
+<tr>
+<td><code>customFonts[].fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>The CSS font-display value</td>
+</tr>
+<tr>
+<td><code>customFonts[].fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name. Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>customFonts[].format</code></td>
+<td><code>enum: woff2, woff, truetype, opentype, embedded-opentype, svg</code></td>
+<td>Yes</td>
+<td>The font file format, derived from the file extension. The value <code>svg</code> represents read-only legacy data; new SVG font uploads are not accepted.</td>
+</tr>
+<tr>
+<td><code>customFonts[].hostedUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>CDN URL for the font binary</td>
+</tr>
+<tr>
+<td><code>customFonts[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for the custom font</td>
+</tr>
+<tr>
+<td><code>customFonts[].italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>customFonts[].weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The CSS font-weight value (1–1000)</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Pagination object</td>
+</tr>
+<tr>
+<td><code>pagination.limit</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The limit used for pagination</td>
+</tr>
+<tr>
+<td><code>pagination.offset</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The offset used for pagination</td>
+</tr>
+<tr>
+<td><code>pagination.total</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The total number of records</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-3" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-3" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden-3" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-3" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-3" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-3" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="load">load</h2>
+<h3 id="get-sitessite_idcustom_fontsfont_id" class="operation" data-method="get"><code>GET</code> /sites/{site_id}/custom_fonts/{font_id}</h3>
+<p>Operation ID: <code>get-custom-font</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-4">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |
+| <code>font_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a custom font on a site |</p>
+<h4 id="responses-4">Responses</h4>
+<h5 id="200-request-was-successful-1" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customFont</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>A custom font uploaded to a Webflow site</td>
+</tr>
+<tr>
+<td><code>customFont.axes</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Variable font axes. An empty array indicates a static font.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>customFont.fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The file name supplied at upload time</td>
+</tr>
+<tr>
+<td><code>customFont.fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>The CSS font-display value</td>
+</tr>
+<tr>
+<td><code>customFont.fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name. Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>customFont.format</code></td>
+<td><code>enum: woff2, woff, truetype, opentype, embedded-opentype, svg</code></td>
+<td>Yes</td>
+<td>The font file format, derived from the file extension. The value <code>svg</code> represents read-only legacy data; new SVG font uploads are not accepted.</td>
+</tr>
+<tr>
+<td><code>customFont.hostedUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>CDN URL for the font binary</td>
+</tr>
+<tr>
+<td><code>customFont.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for the custom font</td>
+</tr>
+<tr>
+<td><code>customFont.italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>customFont.weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The CSS font-weight value (1–1000)</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-4" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-4" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden-4" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-4" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-4" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-4" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="remove">remove</h2>
+<h3 id="delete-sitessite_idcustom_fontsfont_id" class="operation" data-method="delete"><code>DELETE</code> /sites/{site_id}/custom_fonts/{font_id}</h3>
+<p>Operation ID: <code>delete-custom-font</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-5">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |
+| <code>font_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a custom font on a site |</p>
+<h4 id="responses-5">Responses</h4>
+<h5 id="204-request-was-successful-no-content-returned" class="status" data-status="2xx">204: Request was successful, no content returned</h5>
+<h5 id="400-request-body-was-incorrectly-formatted-5" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-5" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden-5" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-5" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-5" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-5" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="update">update</h2>
+<h3 id="patch-sitessite_idcustom_fontsfont_id" class="operation" data-method="patch"><code>PATCH</code> /sites/{site_id}/custom_fonts/{font_id}</h3>
+<p>Operation ID: <code>update-custom-font</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-6">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |
+| <code>font_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a custom font on a site |</p>
+<h4 id="request-body-3">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>No</td>
+<td>CSS font-display value</td>
+</tr>
+<tr>
+<td><code>fontFamily</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The CSS font-family name (1-256 characters)</td>
+</tr>
+<tr>
+<td><code>italic</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>CSS font-weight value (1-1000)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-6">Responses</h4>
+<h5 id="200-request-was-successful-2" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customFont</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>A custom font uploaded to a Webflow site</td>
+</tr>
+<tr>
+<td><code>customFont.axes</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Variable font axes. An empty array indicates a static font.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>customFont.fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The file name supplied at upload time</td>
+</tr>
+<tr>
+<td><code>customFont.fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>The CSS font-display value</td>
+</tr>
+<tr>
+<td><code>customFont.fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name. Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>customFont.format</code></td>
+<td><code>enum: woff2, woff, truetype, opentype, embedded-opentype, svg</code></td>
+<td>Yes</td>
+<td>The font file format, derived from the file extension. The value <code>svg</code> represents read-only legacy data; new SVG font uploads are not accepted.</td>
+</tr>
+<tr>
+<td><code>customFont.hostedUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>CDN URL for the font binary</td>
+</tr>
+<tr>
+<td><code>customFont.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for the custom font</td>
+</tr>
+<tr>
+<td><code>customFont.italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>customFont.weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The CSS font-weight value (1–1000)</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-6" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-6" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden-6" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-6" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-6" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-6" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h3 id="put-sitessite_idcustom_fontsfont_idfile" class="operation" data-method="put"><code>PUT</code> /sites/{site_id}/custom_fonts/{font_id}/file</h3>
+<p>Operation ID: <code>replace-custom-font-file</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-7">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |
+| <code>font_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a custom font on a site |</p>
+<h4 id="request-body-4">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axes</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>Variable font axes for the replacement binary. Required when the existing font has a non-empty <code>axes</code> array.</td>
+</tr>
+<tr>
+<td><code>axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>fileHash</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Lowercase hex MD5 hash of the font binary (exactly 32 characters)</td>
+</tr>
+<tr>
+<td><code>fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>File name including extension. Accepted extensions are <code>.woff2</code>, <code>.woff</code>, <code>.ttf</code>, <code>.otf</code>, and <code>.eot</code>. Maximum 256 characters.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-7">Responses</h4>
+<h5 id="202-file-replacement-initiated-upload-the-binary-to-the-presigned-s3-url-in-upload-to-complete-the-process" class="status" data-status="2xx">202: File replacement initiated. Upload the binary to the presigned S3 URL in <code>upload</code> to complete the process</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customFont</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>A custom font uploaded to a Webflow site</td>
+</tr>
+<tr>
+<td><code>customFont.axes</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Variable font axes. An empty array indicates a static font.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].defaultValue</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Default value for the axis. Must be between <code>min</code> and <code>max</code> (inclusive). Violating this constraint returns <code>400 BadArgument</code> with an error prefixed <code>fontMetadata.axes</code>.</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].max</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Maximum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].min</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Minimum value for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].name</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Optional human-readable label for the axis</td>
+</tr>
+<tr>
+<td><code>customFont.axes[].tag</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The four-character OpenType axis tag, consisting of exactly 4 printable ASCII characters (for example, <code>wght</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>)</td>
+</tr>
+<tr>
+<td><code>customFont.fileName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The file name supplied at upload time</td>
+</tr>
+<tr>
+<td><code>customFont.fontDisplay</code></td>
+<td><code>enum: auto, block, swap, fallback, optional</code></td>
+<td>Yes</td>
+<td>The CSS font-display value</td>
+</tr>
+<tr>
+<td><code>customFont.fontFamily</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The CSS font-family name. Commas are stripped server-side.</td>
+</tr>
+<tr>
+<td><code>customFont.format</code></td>
+<td><code>enum: woff2, woff, truetype, opentype, embedded-opentype, svg</code></td>
+<td>Yes</td>
+<td>The font file format, derived from the file extension. The value <code>svg</code> represents read-only legacy data; new SVG font uploads are not accepted.</td>
+</tr>
+<tr>
+<td><code>customFont.hostedUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>CDN URL for the font binary</td>
+</tr>
+<tr>
+<td><code>customFont.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for the custom font</td>
+</tr>
+<tr>
+<td><code>customFont.italic</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the font is italic</td>
+</tr>
+<tr>
+<td><code>customFont.weight</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The CSS font-weight value (1–1000)</td>
+</tr>
+<tr>
+<td><code>upload</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Presigned S3 upload details. Post the font binary to <code>url</code> as <code>multipart/form-data</code>, including every key from <code>fields</code> plus the binary itself in a field named <code>file</code>. The <code>file</code> field must be the last field in the form.</td>
+</tr>
+<tr>
+<td><code>upload.expiresAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>ISO 8601 timestamp after which the presigned URL expires (approximately 15 minutes from issuance)</td>
+</tr>
+<tr>
+<td><code>upload.fields</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Form fields to include in the S3 multipart POST. Every key must be sent as a form field before the <code>file</code> field.</td>
+</tr>
+<tr>
+<td><code>upload.fields.Cache-Control</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Cache-Control header value applied to the S3 object</td>
+</tr>
+<tr>
+<td><code>upload.fields.Content-MD5</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Base64-encoded MD5 hash of the file binary, derived from the <code>fileHash</code> you supplied</td>
+</tr>
+<tr>
+<td><code>upload.fields.Content-Type</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>MIME type matched to the file extension</td>
+</tr>
+<tr>
+<td><code>upload.fields.Policy</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Base64-encoded S3 policy document</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Algorithm</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS Signature Version 4 algorithm identifier</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Credential</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS credential string</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Date</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Request date in ISO 8601 basic format</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Security-Token</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>AWS security token (included when temporary credentials are used)</td>
+</tr>
+<tr>
+<td><code>upload.fields.X-Amz-Signature</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>AWS Signature Version 4 signature</td>
+</tr>
+<tr>
+<td><code>upload.fields.acl</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>S3 ACL. Always <code>public-read</code>, which makes the uploaded font accessible to the Webflow CDN.</td>
+</tr>
+<tr>
+<td><code>upload.fields.bucket</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The S3 bucket name</td>
+</tr>
+<tr>
+<td><code>upload.fields.key</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The S3 object key</td>
+</tr>
+<tr>
+<td><code>upload.fields.success_action_status</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>S3 returns this HTTP status code on a successful upload</td>
+</tr>
+<tr>
+<td><code>upload.url</code></td>
+<td><code>string (uri)</code></td>
+<td>Yes</td>
+<td>The S3 endpoint to POST the font binary to</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-7" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-7" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-forbidden-7" class="status" data-status="4xx">403: Forbidden</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;forbidden&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;User is not authorized to perform this action&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-7" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-7" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-7" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

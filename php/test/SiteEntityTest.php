@@ -62,7 +62,7 @@ class SiteEntityTest extends TestCase
         $setup = site_basic_setup(null);
         // Per-op sdk-test-control.json skip.
         $_live = !empty($setup["live"]);
-        foreach (["list", "load"] as $_op) {
+        foreach (["create", "list", "update", "load", "remove"] as $_op) {
             [$_shouldSkip, $_reason] = Runner::is_control_skipped("entityOp", "site." . $_op, $_live ? "live" : "unit");
             if ($_shouldSkip) {
                 $this->markTestSkipped($_reason ?? "skipped via sdk-test-control.json");
@@ -77,20 +77,42 @@ class SiteEntityTest extends TestCase
         }
         $client = $setup["client"];
 
-        // Bootstrap entity data from existing test data.
-        $site_ref01_data_raw = Vs::items(Helpers::to_map(
-            Vs::getpath($setup["data"], "existing.site")));
-        $site_ref01_data = null;
-        if (count($site_ref01_data_raw) > 0) {
-            $site_ref01_data = Helpers::to_map($site_ref01_data_raw[0][1]);
-        }
+        // CREATE
+        $site_ref01_ent = $client->Site(null);
+        $site_ref01_data = Helpers::to_map(Vs::getprop(
+            Vs::getpath($setup["data"], "new.site"), "site_ref01"));
+        $site_ref01_data["workspace_id"] = $setup["idmap"]["workspace01"];
+
+        $site_ref01_data_result = $site_ref01_ent->create($site_ref01_data, null);
+        $site_ref01_data = Helpers::to_map(is_object($site_ref01_data_result) && method_exists($site_ref01_data_result, 'data_get') ? $site_ref01_data_result->data_get() : $site_ref01_data_result);
+        $this->assertNotNull($site_ref01_data);
+        $this->assertNotNull($site_ref01_data["id"]);
 
         // LIST
-        $site_ref01_ent = $client->Site(null);
         $site_ref01_match = [];
 
         $site_ref01_list_result = $site_ref01_ent->list($site_ref01_match, null);
         $this->assertIsArray($site_ref01_list_result);
+
+        $found_item = sdk_select(
+            Runner::entity_list_to_data($site_ref01_list_result),
+            ["id" => $site_ref01_data["id"]]);
+        $this->assertNotEmpty($found_item);
+
+        // UPDATE
+        $site_ref01_data_up0_up = [
+            "id" => $site_ref01_data["id"],
+        ];
+
+        $site_ref01_markdef_up0_name = "createdOn";
+        $site_ref01_markdef_up0_value = "Mark01-site_ref01_" . $setup["now"];
+        $site_ref01_data_up0_up[$site_ref01_markdef_up0_name] = $site_ref01_markdef_up0_value;
+
+        $site_ref01_resdata_up0_result = $site_ref01_ent->update($site_ref01_data_up0_up, null);
+        $site_ref01_resdata_up0 = Helpers::to_map(is_object($site_ref01_resdata_up0_result) && method_exists($site_ref01_resdata_up0_result, 'data_get') ? $site_ref01_resdata_up0_result->data_get() : $site_ref01_resdata_up0_result);
+        $this->assertNotNull($site_ref01_resdata_up0);
+        $this->assertEquals($site_ref01_resdata_up0["id"], $site_ref01_data_up0_up["id"]);
+        $this->assertEquals($site_ref01_resdata_up0[$site_ref01_markdef_up0_name], $site_ref01_markdef_up0_value);
 
         // LOAD
         $site_ref01_match_dt0 = [
@@ -100,6 +122,23 @@ class SiteEntityTest extends TestCase
         $site_ref01_data_dt0_load_result = Helpers::to_map(is_object($site_ref01_data_dt0_loaded) && method_exists($site_ref01_data_dt0_loaded, 'data_get') ? $site_ref01_data_dt0_loaded->data_get() : $site_ref01_data_dt0_loaded);
         $this->assertNotNull($site_ref01_data_dt0_load_result);
         $this->assertEquals($site_ref01_data_dt0_load_result["id"], $site_ref01_data["id"]);
+
+        // REMOVE
+        $site_ref01_match_rm0 = [
+            "id" => $site_ref01_data["id"],
+        ];
+        $site_ref01_ent->remove($site_ref01_match_rm0, null);
+
+        // LIST
+        $site_ref01_match_rt0 = [];
+
+        $site_ref01_list_rt0_result = $site_ref01_ent->list($site_ref01_match_rt0, null);
+        $this->assertIsArray($site_ref01_list_rt0_result);
+
+        $not_found_item = sdk_select(
+            Runner::entity_list_to_data($site_ref01_list_rt0_result),
+            ["id" => $site_ref01_data["id"]]);
+        $this->assertEmpty($not_found_item);
 
     }
 }
@@ -119,7 +158,7 @@ function site_basic_setup($extra)
 
     // Generate idmap.
     $idmap = [];
-    foreach (["site01", "site02", "site03"] as $k) {
+    foreach (["site01", "site02", "site03", "google_tag01", "google_tag02", "google_tag03", "redirect01", "redirect02", "redirect03", "workspace01", "workspace02", "workspace03"] as $k) {
         $idmap[$k] = strtoupper($k);
     }
 

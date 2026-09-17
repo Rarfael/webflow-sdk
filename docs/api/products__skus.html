@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ProductsSkus | Data API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">Data API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/webflow-sdk">voxgig-sdk/webflow-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">Data API</a></details>
+<details open><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/analyze.html">Analyze</a>
+<a href="../api/asset.html">Asset</a>
+<a href="../api/asset_folder.html">AssetFolder</a>
+<a href="../api/collection.html">Collection</a>
+<a href="../api/comment.html">Comment</a>
+<a href="../api/component.html">Component</a>
+<a href="../api/custom_code.html">CustomCode</a>
+<a href="../api/custom_font.html">CustomFont</a>
+<a href="../api/form.html">Form</a>
+<a href="../api/inventory.html">Inventory</a>
+<a href="../api/item.html">Item</a>
+<a href="../api/meta.html">Meta</a>
+<a href="../api/order.html">Order</a>
+<a href="../api/page.html">Page</a>
+<a href="../api/product.html">Product</a>
+<a aria-current="page" href="../api/products__skus.html">ProductsSkus</a><div class="nav-sections"><a class="nav-section" href="#post-sitessite_idproductsproduct_idskus">POST /sites/{site_id}/products/{product_id}/skus</a>
+<a class="nav-section" href="#patch-sitessite_idproductsproduct_idskussku_id">PATCH /sites/{site_id}/products/{product_id}/skus/{sku_id}</a></div>
+<a href="../api/setting.html">Setting</a>
+<a href="../api/site.html">Site</a>
+<a href="../api/site_activity.html">SiteActivity</a>
+<a href="../api/webhook.html">Webhook</a>
+<a href="../api/workspce_audit_log.html">WorkspceAuditLog</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/go.html">Golang</a>
+<a href="../sdks/js.html">JavaScript</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/ts.html">TypeScript</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details><summary>Features</summary><a href="../features/debug.html">Request/response capture ring buffer for debugging</a>
+<a href="../features/idempotency.html">Idempotency keys for safe retries of mutating operations</a>
+<a href="../features/metrics.html">Statistics capture: per-operation counters and latency</a>
+<a href="../features/paging.html">Pagination signals for list operations</a>
+<a href="../features/ratelimit.html">Client-side rate limiting via a token bucket</a>
+<a href="../features/retry.html">Automatic retry of transient failures with exponential backoff</a>
+<a href="../features/test.html">In-memory mock transport for testing without a live server</a>
+<a href="../features/timeout.html">Per-request timeout with transport abort</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="productsskus">ProductsSkus</h1>
+<h2 id="operations">Operations</h2>
+<p>Every route this entity exposes. Each route links to its own reference on this page.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>SDK operation</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><a href="#post-sitessite_idproductsproduct_idskus"><code>/sites/{site_id}/products/{product_id}/skus</code></a></td>
+<td><code>create</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><a href="#patch-sitessite_idproductsproduct_idskussku_id"><code>/sites/{site_id}/products/{product_id}/skus/{sku_id}</code></a></td>
+<td><code>update</code></td>
+<td>Request was successful</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fields">Fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compareatprice</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>comparison price of SKU</td>
+</tr>
+<tr>
+<td><code>ecskubillingmethod</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods">Billing method</a>for the SKU</td>
+</tr>
+<tr>
+<td><code>ecskusubscriptionplan</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription">Subscription plan</a> for the SKU</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mainimage</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The URL for the main image of the SKU</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>price of SKU</td>
+</tr>
+<tr>
+<td><code>publishStatus</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Indicate whether your Product should be set as &quot;staging&quot; or &quot;live&quot;</td>
+</tr>
+<tr>
+<td><code>sku</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A unique identifier for the SKU</td>
+</tr>
+<tr>
+<td><code>skuproperties</code></td>
+<td><code>array</code></td>
+<td>No</td>
+<td>The properties of the SKU</td>
+</tr>
+<tr>
+<td><code>skus</code></td>
+<td><code>array</code></td>
+<td>Yes</td>
+<td>An array of the SKU data your are adding</td>
+</tr>
+<tr>
+<td><code>skuvalues</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>A mapping between SKU properties and their values, represented as key-value pairs.</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>URL structure of the Product in your site.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="create">create</h2>
+<h3 id="post-sitessite_idproductsproduct_idskus" class="operation" data-method="post"><code>POST</code> /sites/{site_id}/products/{product_id}/skus</h3>
+<p>Operation ID: <code>create-skus</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |
+| <code>product_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Product |</p>
+<h4 id="request-body">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publishStatus</code></td>
+<td><code>enum: staging, live</code></td>
+<td>No</td>
+<td>Indicate whether your Product should be set as &quot;staging&quot; or &quot;live&quot;</td>
+</tr>
+<tr>
+<td><code>skus</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>An array of the SKU data your are adding</td>
+</tr>
+<tr>
+<td><code>skus[].cmsLocaleId</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Identifier for the locale of the CMS item</td>
+</tr>
+<tr>
+<td><code>skus[].createdOn</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was created</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>Standard and Custom fields for a SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.compare-at-price</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>comparison price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.compare-at-price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.compare-at-price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-billing-method</code></td>
+<td><code>enum: one-time, subscription</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods">Billing method</a>for the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription">Subscription plan</a> for the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.frequency</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Frequncy of billing within interval</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.interval</code></td>
+<td><code>enum: day, week, month, year</code></td>
+<td>No</td>
+<td>Interval of subscription renewal</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans[].id</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The unique identifier of the plan</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans[].platform</code></td>
+<td><code>enum: stripe</code></td>
+<td>No</td>
+<td>The platform of the subscription plan</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans[].status</code></td>
+<td><code>enum: active, inactive, canceled</code></td>
+<td>No</td>
+<td>The status of the plan</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.trial</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Number of days of a trial</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.main-image</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The URL for the main image of the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price.currency</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item (alternative representation)</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A unique identifier for the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The properties of the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The individual Product variants that are contained within the collection</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Product variant/Option</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product variant/Option</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum[].slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Slug for the Product variant/Option in the Site URL structure</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-values</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (for example &quot;color&quot;) and maps to its corresponding SKU Value ID (for example &quot;blue&quot;). This structure defines the specific variant combination for a SKU.</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>URL structure of the Product in your site.</td>
+</tr>
+<tr>
+<td><code>skus[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>No</td>
+<td>Unique identifier for the Product</td>
+</tr>
+<tr>
+<td><code>skus[].lastPublished</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was last published</td>
+</tr>
+<tr>
+<td><code>skus[].lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was last updated</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses">Responses</h4>
+<h5 id="200-request-was-successful" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skus</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>skus[].cmsLocaleId</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Identifier for the locale of the CMS item</td>
+</tr>
+<tr>
+<td><code>skus[].createdOn</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was created</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>Standard and Custom fields for a SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.compare-at-price</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>comparison price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.compare-at-price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.compare-at-price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-billing-method</code></td>
+<td><code>enum: one-time, subscription</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods">Billing method</a>for the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription">Subscription plan</a> for the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.frequency</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Frequncy of billing within interval</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.interval</code></td>
+<td><code>enum: day, week, month, year</code></td>
+<td>No</td>
+<td>Interval of subscription renewal</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans[].id</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The unique identifier of the plan</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans[].platform</code></td>
+<td><code>enum: stripe</code></td>
+<td>No</td>
+<td>The platform of the subscription plan</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.plans[].status</code></td>
+<td><code>enum: active, inactive, canceled</code></td>
+<td>No</td>
+<td>The status of the plan</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.ec-sku-subscription-plan.trial</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Number of days of a trial</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.main-image</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The URL for the main image of the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price.currency</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item (alternative representation)</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A unique identifier for the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The properties of the SKU</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The individual Product variants that are contained within the collection</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Product variant/Option</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product variant/Option</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].enum[].slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Slug for the Product variant/Option in the Site URL structure</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-properties[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.sku-values</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (for example &quot;color&quot;) and maps to its corresponding SKU Value ID (for example &quot;blue&quot;). This structure defines the specific variant combination for a SKU.</td>
+</tr>
+<tr>
+<td><code>skus[].fieldData.slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>URL structure of the Product in your site.</td>
+</tr>
+<tr>
+<td><code>skus[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>No</td>
+<td>Unique identifier for the Product</td>
+</tr>
+<tr>
+<td><code>skus[].lastPublished</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was last published</td>
+</tr>
+<tr>
+<td><code>skus[].lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was last updated</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-provided-access-token-is-valid-but-is-missing-the-required-scopes" class="status" data-status="4xx">403: Provided access token is valid, but is missing the required scopes</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;missing_scopes&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;OAuthForbidden: You are missing the following scopes - components:write&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="409-the-site-does-not-have-ecommerce-enabled" class="status" data-status="4xx">409: The site does not have ecommerce enabled</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;ecommerce_not_enabled&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Ecommerce is not yet initialized&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="update">update</h2>
+<h3 id="patch-sitessite_idproductsproduct_idskussku_id" class="operation" data-method="patch"><code>PATCH</code> /sites/{site_id}/products/{product_id}/skus/{sku_id}</h3>
+<p>Operation ID: <code>update-sku</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-1">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |
+| <code>product_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Product |
+| <code>sku_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a SKU |</p>
+<h4 id="request-body-1">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publishStatus</code></td>
+<td><code>enum: staging, live</code></td>
+<td>No</td>
+<td>Indicate whether your Product should be set as &quot;staging&quot; or &quot;live&quot;</td>
+</tr>
+<tr>
+<td><code>sku</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>The SKU object</td>
+</tr>
+<tr>
+<td><code>sku.cmsLocaleId</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Identifier for the locale of the CMS item</td>
+</tr>
+<tr>
+<td><code>sku.createdOn</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was created</td>
+</tr>
+<tr>
+<td><code>sku.fieldData</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>Standard and Custom fields for a SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.compare-at-price</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>comparison price of SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.compare-at-price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.compare-at-price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-billing-method</code></td>
+<td><code>enum: one-time, subscription</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods">Billing method</a>for the SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription">Subscription plan</a> for the SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan.frequency</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Frequncy of billing within interval</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan.interval</code></td>
+<td><code>enum: day, week, month, year</code></td>
+<td>No</td>
+<td>Interval of subscription renewal</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan.plans</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan.plans[].id</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The unique identifier of the plan</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan.plans[].platform</code></td>
+<td><code>enum: stripe</code></td>
+<td>No</td>
+<td>The platform of the subscription plan</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan.plans[].status</code></td>
+<td><code>enum: active, inactive, canceled</code></td>
+<td>No</td>
+<td>The status of the plan</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.ec-sku-subscription-plan.trial</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Number of days of a trial</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.main-image</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The URL for the main image of the SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.price</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>price of SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.price.currency</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item (alternative representation)</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A unique identifier for the SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-properties</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The properties of the SKU</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-properties[].enum</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The individual Product variants that are contained within the collection</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-properties[].enum[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Product variant/Option</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-properties[].enum[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product variant/Option</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-properties[].enum[].slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Slug for the Product variant/Option in the Site URL structure</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-properties[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-properties[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.sku-values</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (for example &quot;color&quot;) and maps to its corresponding SKU Value ID (for example &quot;blue&quot;). This structure defines the specific variant combination for a SKU.</td>
+</tr>
+<tr>
+<td><code>sku.fieldData.slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>URL structure of the Product in your site.</td>
+</tr>
+<tr>
+<td><code>sku.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>No</td>
+<td>Unique identifier for the Product</td>
+</tr>
+<tr>
+<td><code>sku.lastPublished</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was last published</td>
+</tr>
+<tr>
+<td><code>sku.lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Product was last updated</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-1">Responses</h4>
+<h5 id="200-request-was-successful-1" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmsLocaleId</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Identifier for the locale of the CMS item</td>
+</tr>
+<tr>
+<td><code>createdOn</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>The date the Product was created</td>
+</tr>
+<tr>
+<td><code>fieldData</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>Standard and Custom fields for a SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.compare-at-price</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>comparison price of SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.compare-at-price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>fieldData.compare-at-price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-billing-method</code></td>
+<td><code>enum: one-time, subscription</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods">Billing method</a>for the SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td><a href="https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription">Subscription plan</a> for the SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan.frequency</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Frequncy of billing within interval</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan.interval</code></td>
+<td><code>enum: day, week, month, year</code></td>
+<td>No</td>
+<td>Interval of subscription renewal</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan.plans</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan.plans[].id</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The unique identifier of the plan</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan.plans[].platform</code></td>
+<td><code>enum: stripe</code></td>
+<td>No</td>
+<td>The platform of the subscription plan</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan.plans[].status</code></td>
+<td><code>enum: active, inactive, canceled</code></td>
+<td>No</td>
+<td>The status of the plan</td>
+</tr>
+<tr>
+<td><code>fieldData.ec-sku-subscription-plan.trial</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Number of days of a trial</td>
+</tr>
+<tr>
+<td><code>fieldData.main-image</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The URL for the main image of the SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product</td>
+</tr>
+<tr>
+<td><code>fieldData.price</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>price of SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.price.currency</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item (alternative representation)</td>
+</tr>
+<tr>
+<td><code>fieldData.price.unit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Currency of Item</td>
+</tr>
+<tr>
+<td><code>fieldData.price.value</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Price of SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.sku</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A unique identifier for the SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-properties</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The properties of the SKU</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-properties[].enum</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The individual Product variants that are contained within the collection</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-properties[].enum[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Product variant/Option</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-properties[].enum[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the Product variant/Option</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-properties[].enum[].slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Slug for the Product variant/Option in the Site URL structure</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-properties[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-properties[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the collection of Product Variants</td>
+</tr>
+<tr>
+<td><code>fieldData.sku-values</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (for example &quot;color&quot;) and maps to its corresponding SKU Value ID (for example &quot;blue&quot;). This structure defines the specific variant combination for a SKU.</td>
+</tr>
+<tr>
+<td><code>fieldData.slug</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>URL structure of the Product in your site.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for the Product</td>
+</tr>
+<tr>
+<td><code>lastPublished</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>The date the Product was last published</td>
+</tr>
+<tr>
+<td><code>lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>The date the Product was last updated</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-1" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-1" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-provided-access-token-is-valid-but-is-missing-the-required-scopes-1" class="status" data-status="4xx">403: Provided access token is valid, but is missing the required scopes</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;missing_scopes&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;OAuthForbidden: You are missing the following scopes - components:write&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-1" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="409-the-site-does-not-have-ecommerce-enabled-1" class="status" data-status="4xx">409: The site does not have ecommerce enabled</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;ecommerce_not_enabled&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Ecommerce is not yet initialized&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-1" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-1" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

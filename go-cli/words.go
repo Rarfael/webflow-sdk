@@ -89,12 +89,48 @@ func runOp(client *sdk.WebflowSDK, op string, query *eng.Value, entityAtom eng.V
 // emits one `case "<name>":` per entity defined in the SDK model.
 func entityFor(client *sdk.WebflowSDK, name string) (sdk.WebflowEntity, error) {
 	switch strings.ToLower(name) {
+	case "analyze":
+		return client.Analyze(nil), nil
+	case "asset":
+		return client.Asset(nil), nil
+	case "asset_folder":
+		return client.AssetFolder(nil), nil
 	case "collection":
 		return client.Collection(nil), nil
+	case "comment":
+		return client.Comment(nil), nil
+	case "component":
+		return client.Component(nil), nil
+	case "custom_code":
+		return client.CustomCode(nil), nil
+	case "custom_font":
+		return client.CustomFont(nil), nil
+	case "form":
+		return client.Form(nil), nil
+	case "inventory":
+		return client.Inventory(nil), nil
 	case "item":
 		return client.Item(nil), nil
+	case "meta":
+		return client.Meta(nil), nil
+	case "order":
+		return client.Order(nil), nil
+	case "page":
+		return client.Page(nil), nil
+	case "product":
+		return client.Product(nil), nil
+	case "products__skus":
+		return client.ProductsSkus(nil), nil
+	case "setting":
+		return client.Setting(nil), nil
 	case "site":
 		return client.Site(nil), nil
+	case "site_activity":
+		return client.SiteActivity(nil), nil
+	case "webhook":
+		return client.Webhook(nil), nil
+	case "workspce_audit_log":
+		return client.WorkspceAuditLog(nil), nil
 
 	}
 	return nil, fmt.Errorf("unknown entity %q", name)

@@ -17,13 +17,27 @@ describe("SiteDirect", function()
       pending(_reason or "skipped via sdk-test-control.json")
       return
     end
+    if setup.live then
+      for _, _live_key in ipairs({"site01"}) do
+        if setup.idmap[_live_key] == nil then
+          pending("live test needs " .. _live_key .. " via *_ENTID env var (synthetic IDs only)")
+          return
+        end
+      end
+    end
     local client = setup.client
 
+    local params = {}
+    if setup.live then
+      params["id"] = setup.idmap["site01"]
+    else
+      params["id"] = "direct01"
+    end
 
     local result, err = client:direct({
-      path = "sites",
+      path = "sites/{id}/custom_domains",
       method = "GET",
-      params = {},
+      params = params,
     })
     if setup.live then
       -- Live mode is lenient: synthetic IDs frequently 4xx and the list-
@@ -59,15 +73,13 @@ describe("SiteDirect", function()
       pending(_reason or "skipped via sdk-test-control.json")
       return
     end
-    if setup.live then
-      pending("live direct-load needs real ID — set *_ENTID env var with real IDs to run")
-      return
-    end
     local client = setup.client
 
     local params = {}
     local query = {}
-    if not setup.live then
+    if setup.live then
+      params["id"] = "580e63e98c9a982ac9b8b741"
+    else
       params["id"] = "direct01"
     end
 

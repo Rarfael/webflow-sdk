@@ -1,0 +1,159 @@
+
+const envlocal = __dirname + '/../../../.env.local'
+require('../../utility').loadEnvLocal(envlocal)
+
+const { test, describe, afterEach } = require('node:test')
+const assert = require('node:assert')
+
+
+const { WebflowSDK } = require('../../..')
+
+const {
+  envOverride,
+  liveClientOptions,
+  liveDelay,
+} = require('../../utility')
+
+
+describe('AssetFolderDirect', async () => {
+
+  // Per-test live pacing. Delay is read from sdk-test-control.json's
+  // `test.live.delayMs`; only sleeps when WEBFLOW_TEST_LIVE=TRUE.
+  afterEach(liveDelay('WEBFLOW_TEST_LIVE'))
+
+  test('direct-exists', async () => {
+    const sdk = new WebflowSDK({
+      // Concrete base: a live construction must satisfy any server
+      // variables a templated base URL declares; overriding base with a
+      // literal (as the direct flow tests do) sidesteps the requirement.
+      base: 'http://localhost:8080',
+      system: { fetch: async () => ({}) }
+    })
+    assert('function' === typeof sdk.direct)
+    assert('function' === typeof sdk.prepare)
+  })
+
+
+  test('direct-load-asset_folder', async (t) => {
+    if (liveScenariosActive()) { t.skip('Covered by live operation scenarios'); return }
+    const setup = directSetup({ id: 'direct01' })
+    const { client, calls } = setup
+
+    const params = {}
+    if (setup.live) {
+      const listResult = await client.direct({
+        path: 'sites/{site_id}/asset_folders',
+        method: 'GET',
+        params: {
+        site_id: setup.idmap['site01'],
+        },
+      })
+      assert(listResult.ok === true)
+      const listData = listResult.data
+      if (!Array.isArray(listData) || listData.length === 0) {
+        throw new Error('Live load blocked: discovery returned no usable entities')
+      }
+      params.id = listData[0].id
+
+    } else {
+      params.id = 'direct01'
+    }
+
+    const result = await client.direct({
+      path: 'asset_folders/{id}',
+      method: 'GET',
+      params,
+    })
+
+    assert(result.ok === true)
+    assert(setup.live ? result.status >= 200 && result.status < 300 : result.status === 200)
+    assert(null != result.data)
+
+    if (!setup.live) {
+      assert(result.data.id === 'direct01')
+      assert(calls.length === 1)
+      assert(calls[0].init.method === 'GET')
+      assert(calls[0].url.includes('direct01'))
+    }
+  })
+
+  test('direct-list-asset_folder', async (t) => {
+    if (liveScenariosActive()) { t.skip('Covered by live operation scenarios'); return }
+    const setup = directSetup([{ id: 'direct01' }, { id: 'direct02' }])
+    const { client, calls } = setup
+
+    const params = {}
+    if (setup.live) {
+      params.site_id = setup.idmap['site01']
+    } else {
+      params.site_id = 'direct01'
+    }
+
+    const result = await client.direct({
+      path: 'sites/{site_id}/asset_folders',
+      method: 'GET',
+      params,
+    })
+
+    assert(result.ok === true)
+    assert(setup.live ? result.status >= 200 && result.status < 300 : result.status === 200)
+    assert(Array.isArray(result.data))
+
+    if (!setup.live) {
+      assert(result.data.length === 2)
+      assert(calls.length === 1)
+      assert(calls[0].init.method === 'GET')
+      assert(calls[0].url.includes('direct01'))
+    }
+  })
+
+})
+
+
+
+function liveScenariosActive() { return false && process.env.WEBFLOW_TEST_LIVE === 'TRUE' }
+function directSetup(mockres) {
+  const calls = []
+
+  const env = envOverride({
+    'WEBFLOW_TEST_ASSET_FOLDER_ENTID': {},
+    'WEBFLOW_TEST_LIVE': 'FALSE',
+    'WEBFLOW_APIKEY': '',
+  })
+
+  const live = 'TRUE' === env.WEBFLOW_TEST_LIVE
+
+  if (live) {
+    // Merged so the generated fields win: sdk-test-control.json's
+    // test.client.options adds to the live client, it does not redirect it.
+    const client = new WebflowSDK(
+      Object.assign({}, liveClientOptions(), {
+      apikey: env.WEBFLOW_APIKEY,
+      }))
+
+    let idmap = env['WEBFLOW_TEST_ASSET_FOLDER_ENTID']
+    if ('string' === typeof idmap && idmap.startsWith('{')) {
+      idmap = JSON.parse(idmap)
+    }
+
+    return { client, calls, live, idmap }
+  }
+
+  const mockFetch = async (url, init) => {
+    calls.push({ url, init })
+    return {
+      status: 200,
+      statusText: 'OK',
+      headers: {},
+      json: async () => (null != mockres ? mockres : { id: 'direct01' }),
+    }
+  }
+
+  const client = new WebflowSDK({
+    base: 'http://localhost:8080',
+    system: { fetch: mockFetch },
+  })
+
+  return { client, calls, live, idmap: {} }
+}
+  

@@ -21,13 +21,25 @@ class TestSiteDirect:
             # pytest already imported at module scope
             pytest.skip(_reason or "skipped via sdk-test-control.json")
             return
+        if setup["live"]:
+            for _live_key in ["site01"]:
+                if setup["idmap"].get(_live_key) is None:
+                    # pytest already imported at module scope
+                    pytest.skip(f"live test needs {_live_key} via *_ENTID env var (synthetic IDs only)")
+                    return
+
         client = setup["client"]
 
+        params = {}
+        if setup["live"]:
+            params["id"] = setup["idmap"]["site01"]
+        else:
+            params["id"] = "direct01"
 
         result = client.direct({
-            "path": "sites",
+            "path": "sites/{id}/custom_domains",
             "method": "GET",
-            "params": {},
+            "params": params,
         })
         if setup["live"]:
             # Live mode is lenient: synthetic IDs frequently 4xx and the
@@ -57,16 +69,13 @@ class TestSiteDirect:
             # pytest already imported at module scope
             pytest.skip(_reason or "skipped via sdk-test-control.json")
             return
-        if setup["live"]:
-            # pytest already imported at module scope
-            pytest.skip("live direct-load needs real ID — set *_ENTID env var with real IDs to run")
-            return
-
         client = setup["client"]
 
         params = {}
         query = {}
-        if not setup["live"]:
+        if setup["live"]:
+            params["id"] = "580e63e98c9a982ac9b8b741"
+        else:
             params["id"] = "direct01"
 
         result = client.direct({

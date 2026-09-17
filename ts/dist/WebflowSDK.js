@@ -2,9 +2,27 @@
 // Webflow Ts SDK
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SDK = exports.WebflowSDK = exports.WebflowEntityBase = exports.BaseFeature = exports.config = exports.stdutil = void 0;
+const AnalyzeEntity_1 = require("./entity/AnalyzeEntity");
+const AssetEntity_1 = require("./entity/AssetEntity");
+const AssetFolderEntity_1 = require("./entity/AssetFolderEntity");
 const CollectionEntity_1 = require("./entity/CollectionEntity");
+const CommentEntity_1 = require("./entity/CommentEntity");
+const ComponentEntity_1 = require("./entity/ComponentEntity");
+const CustomCodeEntity_1 = require("./entity/CustomCodeEntity");
+const CustomFontEntity_1 = require("./entity/CustomFontEntity");
+const FormEntity_1 = require("./entity/FormEntity");
+const InventoryEntity_1 = require("./entity/InventoryEntity");
 const ItemEntity_1 = require("./entity/ItemEntity");
+const MetaEntity_1 = require("./entity/MetaEntity");
+const OrderEntity_1 = require("./entity/OrderEntity");
+const PageEntity_1 = require("./entity/PageEntity");
+const ProductEntity_1 = require("./entity/ProductEntity");
+const ProductsSkusEntity_1 = require("./entity/ProductsSkusEntity");
+const SettingEntity_1 = require("./entity/SettingEntity");
 const SiteEntity_1 = require("./entity/SiteEntity");
+const SiteActivityEntity_1 = require("./entity/SiteActivityEntity");
+const WebhookEntity_1 = require("./entity/WebhookEntity");
+const WorkspceAuditLogEntity_1 = require("./entity/WorkspceAuditLogEntity");
 const node_util_1 = require("node:util");
 const Config_1 = require("./Config");
 Object.defineProperty(exports, "config", { enumerable: true, get: function () { return Config_1.config; } });
@@ -227,12 +245,75 @@ class WebflowSDK {
         }
         return res;
     }
+    // Entity access: `client.Analyze().list()` / `client.Analyze().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Analyze(entopts) {
+        const self = this;
+        return new AnalyzeEntity_1.AnalyzeEntity(self, entopts);
+    }
+    // Entity access: `client.Asset().list()` / `client.Asset().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Asset(entopts) {
+        const self = this;
+        return new AssetEntity_1.AssetEntity(self, entopts);
+    }
+    // Entity access: `client.AssetFolder().list()` / `client.AssetFolder().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    AssetFolder(entopts) {
+        const self = this;
+        return new AssetFolderEntity_1.AssetFolderEntity(self, entopts);
+    }
     // Entity access: `client.Collection().list()` / `client.Collection().load({ id })`.
     // The argument is the entity OPTIONS object (passed to the entity
     // constructor as entopts), not initial entity data.
     Collection(entopts) {
         const self = this;
         return new CollectionEntity_1.CollectionEntity(self, entopts);
+    }
+    // Entity access: `client.Comment().list()` / `client.Comment().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Comment(entopts) {
+        const self = this;
+        return new CommentEntity_1.CommentEntity(self, entopts);
+    }
+    // Entity access: `client.Component().list()` / `client.Component().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Component(entopts) {
+        const self = this;
+        return new ComponentEntity_1.ComponentEntity(self, entopts);
+    }
+    // Entity access: `client.CustomCode().list()` / `client.CustomCode().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    CustomCode(entopts) {
+        const self = this;
+        return new CustomCodeEntity_1.CustomCodeEntity(self, entopts);
+    }
+    // Entity access: `client.CustomFont().list()` / `client.CustomFont().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    CustomFont(entopts) {
+        const self = this;
+        return new CustomFontEntity_1.CustomFontEntity(self, entopts);
+    }
+    // Entity access: `client.Form().list()` / `client.Form().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Form(entopts) {
+        const self = this;
+        return new FormEntity_1.FormEntity(self, entopts);
+    }
+    // Entity access: `client.Inventory().list()` / `client.Inventory().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Inventory(entopts) {
+        const self = this;
+        return new InventoryEntity_1.InventoryEntity(self, entopts);
     }
     // Entity access: `client.Item().list()` / `client.Item().load({ id })`.
     // The argument is the entity OPTIONS object (passed to the entity
@@ -241,12 +322,75 @@ class WebflowSDK {
         const self = this;
         return new ItemEntity_1.ItemEntity(self, entopts);
     }
+    // Entity access: `client.Meta().list()` / `client.Meta().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Meta(entopts) {
+        const self = this;
+        return new MetaEntity_1.MetaEntity(self, entopts);
+    }
+    // Entity access: `client.Order().list()` / `client.Order().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Order(entopts) {
+        const self = this;
+        return new OrderEntity_1.OrderEntity(self, entopts);
+    }
+    // Entity access: `client.Page().list()` / `client.Page().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Page(entopts) {
+        const self = this;
+        return new PageEntity_1.PageEntity(self, entopts);
+    }
+    // Entity access: `client.Product().list()` / `client.Product().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Product(entopts) {
+        const self = this;
+        return new ProductEntity_1.ProductEntity(self, entopts);
+    }
+    // Entity access: `client.ProductsSkus().list()` / `client.ProductsSkus().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    ProductsSkus(entopts) {
+        const self = this;
+        return new ProductsSkusEntity_1.ProductsSkusEntity(self, entopts);
+    }
+    // Entity access: `client.Setting().list()` / `client.Setting().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Setting(entopts) {
+        const self = this;
+        return new SettingEntity_1.SettingEntity(self, entopts);
+    }
     // Entity access: `client.Site().list()` / `client.Site().load({ id })`.
     // The argument is the entity OPTIONS object (passed to the entity
     // constructor as entopts), not initial entity data.
     Site(entopts) {
         const self = this;
         return new SiteEntity_1.SiteEntity(self, entopts);
+    }
+    // Entity access: `client.SiteActivity().list()` / `client.SiteActivity().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    SiteActivity(entopts) {
+        const self = this;
+        return new SiteActivityEntity_1.SiteActivityEntity(self, entopts);
+    }
+    // Entity access: `client.Webhook().list()` / `client.Webhook().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    Webhook(entopts) {
+        const self = this;
+        return new WebhookEntity_1.WebhookEntity(self, entopts);
+    }
+    // Entity access: `client.WorkspceAuditLog().list()` / `client.WorkspceAuditLog().load({ id })`.
+    // The argument is the entity OPTIONS object (passed to the entity
+    // constructor as entopts), not initial entity data.
+    WorkspceAuditLog(entopts) {
+        const self = this;
+        return new WorkspceAuditLogEntity_1.WorkspceAuditLogEntity(self, entopts);
     }
     static test(testoptsarg, sdkoptsarg) {
         const struct = stdutil.struct;

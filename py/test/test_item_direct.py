@@ -69,16 +69,14 @@ class TestItemDirect:
             # pytest already imported at module scope
             pytest.skip(_reason or "skipped via sdk-test-control.json")
             return
-        if setup["live"]:
-            # pytest already imported at module scope
-            pytest.skip("live direct-load needs real ID — set *_ENTID env var with real IDs to run")
-            return
-
         client = setup["client"]
 
         params = {}
         query = {}
-        if not setup["live"]:
+        if setup["live"]:
+            params["collection_id"] = "580e63fc8c9a982ac9b8b745"
+            params["id"] = "580e64008c9a982ac9b8b754"
+        else:
             params["collection_id"] = "direct01"
             params["id"] = "direct02"
 

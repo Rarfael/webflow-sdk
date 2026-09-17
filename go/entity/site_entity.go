@@ -327,19 +327,118 @@ func (e *SiteEntity) ListTyped(reqmatch SiteListMatch, ctrl map[string]any) ([]S
 
 
 
-func (e *SiteEntity) Create(_ map[string]any, _ map[string]any) (any, error) {
-	return core.UnsupportedOp("create", e.name)
+
+func (e *SiteEntity) Create(reqdata map[string]any, ctrl map[string]any) (any, error) {
+	utility := e.utility
+	ctx := utility.MakeContext(map[string]any{
+		"opname":  "create",
+		"ctrl":    ctrl,
+		"match":   e.match,
+		"data":    e.data,
+		"reqdata": reqdata,
+	}, e.entctx)
+
+	return e.runOp(ctx, func() {
+		if ctx.Result != nil {
+			if ctx.Result.Resdata != nil {
+				e.data = core.ToMapAny(vs.Clone(ctx.Result.Resdata))
+				if e.data == nil {
+					e.data = map[string]any{}
+				}
+			}
+		}
+	})
+}
+
+// CreateTyped is the statically-typed variant of Create: it takes an
+// SiteCreateData and returns an Site. It delegates to the untyped
+// Create (identical runtime) and converts at the typed boundary.
+func (e *SiteEntity) CreateTyped(reqdata SiteCreateData, ctrl map[string]any) (Site, error) {
+	res, err := e.Create(asMap(reqdata), ctrl)
+	if err != nil {
+		return Site{}, err
+	}
+	return typedFrom[Site](res), nil
 }
 
 
-func (e *SiteEntity) Update(_ map[string]any, _ map[string]any) (any, error) {
-	return core.UnsupportedOp("update", e.name)
+
+
+func (e *SiteEntity) Update(reqdata map[string]any, ctrl map[string]any) (any, error) {
+	utility := e.utility
+	ctx := utility.MakeContext(map[string]any{
+		"opname":  "update",
+		"ctrl":    ctrl,
+		"match":   e.match,
+		"data":    e.data,
+		"reqdata": reqdata,
+	}, e.entctx)
+
+	return e.runOp(ctx, func() {
+		if ctx.Result != nil {
+			if ctx.Result.Resmatch != nil {
+				e.match = ctx.Result.Resmatch
+			}
+			if ctx.Result.Resdata != nil {
+				e.data = core.ToMapAny(vs.Clone(ctx.Result.Resdata))
+				if e.data == nil {
+					e.data = map[string]any{}
+				}
+			}
+		}
+	})
+}
+
+// UpdateTyped is the statically-typed variant of Update: it takes an
+// SiteUpdateData and returns an Site. It delegates to the untyped
+// Update (identical runtime) and converts at the typed boundary.
+func (e *SiteEntity) UpdateTyped(reqdata SiteUpdateData, ctrl map[string]any) (Site, error) {
+	res, err := e.Update(asMap(reqdata), ctrl)
+	if err != nil {
+		return Site{}, err
+	}
+	return typedFrom[Site](res), nil
 }
 
 
-func (e *SiteEntity) Remove(_ map[string]any, _ map[string]any) (any, error) {
-	return core.UnsupportedOp("remove", e.name)
+
+
+func (e *SiteEntity) Remove(reqmatch map[string]any, ctrl map[string]any) (any, error) {
+	utility := e.utility
+	ctx := utility.MakeContext(map[string]any{
+		"opname":   "remove",
+		"ctrl":     ctrl,
+		"match":    e.match,
+		"data":     e.data,
+		"reqmatch": reqmatch,
+	}, e.entctx)
+
+	return e.runOp(ctx, func() {
+		if ctx.Result != nil {
+			if ctx.Result.Resmatch != nil {
+				e.match = ctx.Result.Resmatch
+			}
+			if ctx.Result.Resdata != nil {
+				e.data = core.ToMapAny(vs.Clone(ctx.Result.Resdata))
+				if e.data == nil {
+					e.data = map[string]any{}
+				}
+			}
+		}
+	})
 }
+
+// RemoveTyped is the statically-typed variant of Remove: it takes an
+// SiteRemoveMatch and returns an Site. It delegates to the untyped
+// Remove (identical runtime) and converts at the typed boundary.
+func (e *SiteEntity) RemoveTyped(reqmatch SiteRemoveMatch, ctrl map[string]any) (Site, error) {
+	res, err := e.Remove(asMap(reqmatch), ctrl)
+	if err != nil {
+		return Site{}, err
+	}
+	return typedFrom[Site](res), nil
+}
+
 
 
 func (e *SiteEntity) runOp(ctx *core.Context, postDone func()) (any, error) {

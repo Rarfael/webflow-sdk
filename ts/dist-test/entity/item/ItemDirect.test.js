@@ -36,30 +36,12 @@ const utility_1 = require("../../utility");
         const setup = directSetup({ id: 'direct01' });
         if ((0, utility_1.maybeSkipControl)(t, 'direct', 'direct-load-item', setup.live))
             return;
-        if ((0, utility_1.skipIfMissingIds)(t, setup, ["collection01"]))
-            return;
         const { client, calls } = setup;
         const params = {};
         const query = {};
         if (setup.live) {
-            const listResult = await client.direct({
-                path: 'collections/{collection_id}/items',
-                method: 'GET',
-                params: {
-                    collection_id: setup.idmap['collection01'],
-                },
-            });
-            (0, node_assert_1.default)(listResult.ok && listResult.status >= 200 && listResult.status < 300, 'Live list discovery failed');
-            const listArr = unwrapListData(listResult.data);
-            if (null == listArr || listArr.length === 0) {
-                throw new Error('Live load blocked: discovery returned no entities');
-            }
-            const candidateId = listArr[0]?.id ?? listArr[0]?.id;
-            if (null == candidateId) {
-                throw new Error('Live load blocked: discovery returned no usable identity');
-            }
-            params.id = candidateId;
-            params.collection_id = setup.idmap['collection01'];
+            params.collection_id = "580e63fc8c9a982ac9b8b745";
+            params.id = "580e64008c9a982ac9b8b754";
         }
         else {
             params.collection_id = 'direct01';

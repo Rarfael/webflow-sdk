@@ -27,13 +27,27 @@ func TestSiteDirect(t *testing.T) {
 			t.Skip(_reason)
 			return
 		}
+		if setup.live {
+			for _, _liveKey := range []string{"site01"} {
+				if v := setup.idmap[_liveKey]; v == nil {
+					t.Skipf("live test needs %s via *_ENTID env var (synthetic IDs only)", _liveKey)
+					return
+				}
+			}
+		}
 		client := setup.client
 
+		params := map[string]any{}
+		if setup.live {
+			params["id"] = setup.idmap["site01"]
+		} else {
+			params["id"] = "direct01"
+		}
 
 		result, err := client.Direct(map[string]any{
-			"path":   "sites",
+			"path":   "sites/{id}/custom_domains",
 			"method": "GET",
-			"params": map[string]any{},
+			"params": params,
 		})
 		if setup.live {
 			// Live-mode leniency is a model decision
@@ -74,6 +88,17 @@ func TestSiteDirect(t *testing.T) {
 			if len(*setup.calls) != 1 {
 				t.Fatalf("expected 1 call, got %d", len(*setup.calls))
 			}
+			call := (*setup.calls)[0]
+			if initMap, ok := call["init"].(map[string]any); ok {
+				if initMap["method"] != "GET" {
+					t.Fatalf("expected method GET, got %v", initMap["method"])
+				}
+			}
+			if url, ok := call["url"].(string); ok {
+				if !strings.Contains(url, "direct01") {
+					t.Fatalf("expected url to contain direct01, got %v", url)
+				}
+			}
 		}
 	})
 
@@ -95,26 +120,7 @@ func TestSiteDirect(t *testing.T) {
 		params := map[string]any{}
 		query := map[string]any{}
 		if setup.live {
-			listParams := map[string]any{}
-			listResult, listErr := client.Direct(map[string]any{
-				"path":   "sites",
-				"method": "GET",
-				"params": listParams,
-			})
-			if listErr != nil {
-				t.Fatalf("list call failed (likely synthetic IDs against live API): %v", listErr)
-			}
-			if listResult["ok"] != true {
-				t.Fatalf("list call not ok (likely synthetic IDs against live API): %v", listResult)
-			}
-
-			// Get first entity ID from list
-			listData, _ := listResult["data"].([]any)
-			if len(listData) == 0 {
-				t.Skip("no entities to load in live mode")
-			}
-			firstEnt := core.ToMapAny(listData[0])
-			params["id"] = firstEnt["id"]
+			params["id"] = "580e63e98c9a982ac9b8b741"
 		} else {
 			params["id"] = "direct01"
 		}

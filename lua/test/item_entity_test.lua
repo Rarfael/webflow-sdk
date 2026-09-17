@@ -60,7 +60,7 @@ describe("ItemEntity", function()
     local setup = item_basic_setup(nil)
     -- Per-op sdk-test-control.json skip.
     local _live = setup.live or false
-    for _, _op in ipairs({"list", "load"}) do
+    for _, _op in ipairs({"create", "list", "update", "load", "remove"}) do
       local _should_skip, _reason = runner.is_control_skipped("entityOp", "item." .. _op, _live and "live" or "unit")
       if _should_skip then
         pending(_reason or "skipped via sdk-test-control.json")
@@ -75,16 +75,19 @@ describe("ItemEntity", function()
     end
     local client = setup.client
 
-    -- Bootstrap entity data from existing test data.
-    local item_ref01_data_raw = vs.items(helpers.to_map(
-      vs.getpath(setup.data, "existing.item")))
-    local item_ref01_data = nil
-    if #item_ref01_data_raw > 0 then
-      item_ref01_data = helpers.to_map(item_ref01_data_raw[1][2])
-    end
+    -- CREATE
+    local item_ref01_ent = client:Item(nil)
+    local item_ref01_data = helpers.to_map(vs.getprop(
+      vs.getpath(setup.data, "new.item"), "item_ref01"))
+    item_ref01_data["collection_id"] = setup.idmap["collection01"]
+
+    local item_ref01_data_result, err = item_ref01_ent:create(item_ref01_data, nil)
+    assert.is_nil(err)
+    item_ref01_data = helpers.to_map(type(item_ref01_data_result) == 'table' and item_ref01_data_result.data_get and item_ref01_data_result:data_get() or item_ref01_data_result)
+    assert.is_not_nil(item_ref01_data)
+    assert.is_not_nil(item_ref01_data["id"])
 
     -- LIST
-    local item_ref01_ent = client:Item(nil)
     local item_ref01_match = {
       ["collection_id"] = setup.idmap["collection01"],
     }
@@ -92,6 +95,27 @@ describe("ItemEntity", function()
     local item_ref01_list_result, err = item_ref01_ent:list(item_ref01_match, nil)
     assert.is_nil(err)
     assert.is_table(item_ref01_list_result)
+
+    local found_item = vs.select(
+      runner.entity_list_to_data(item_ref01_list_result),
+      { id = item_ref01_data["id"] })
+    assert.is_false(vs.isempty(found_item))
+
+    -- UPDATE
+    local item_ref01_data_up0_up = {
+      id = item_ref01_data["id"],
+    }
+
+    local item_ref01_markdef_up0_name = "cmsLocaleId"
+    local item_ref01_markdef_up0_value = "Mark01-item_ref01_" .. tostring(setup.now)
+    item_ref01_data_up0_up[item_ref01_markdef_up0_name] = item_ref01_markdef_up0_value
+
+    local item_ref01_resdata_up0_result, err = item_ref01_ent:update(item_ref01_data_up0_up, nil)
+    assert.is_nil(err)
+    local item_ref01_resdata_up0 = helpers.to_map(type(item_ref01_resdata_up0_result) == 'table' and item_ref01_resdata_up0_result.data_get and item_ref01_resdata_up0_result:data_get() or item_ref01_resdata_up0_result)
+    assert.is_not_nil(item_ref01_resdata_up0)
+    assert.are.equal(item_ref01_resdata_up0["id"], item_ref01_data_up0_up["id"])
+    assert.are.equal(item_ref01_resdata_up0[item_ref01_markdef_up0_name], item_ref01_markdef_up0_value)
 
     -- LOAD
     local item_ref01_match_dt0 = {
@@ -102,6 +126,27 @@ describe("ItemEntity", function()
     local item_ref01_data_dt0_load_result = helpers.to_map(type(item_ref01_data_dt0_loaded) == 'table' and item_ref01_data_dt0_loaded.data_get and item_ref01_data_dt0_loaded:data_get() or item_ref01_data_dt0_loaded)
     assert.is_not_nil(item_ref01_data_dt0_load_result)
     assert.are.equal(item_ref01_data_dt0_load_result["id"], item_ref01_data["id"])
+
+    -- REMOVE
+    local item_ref01_match_rm0 = {
+      id = item_ref01_data["id"],
+    }
+    local _, err = item_ref01_ent:remove(item_ref01_match_rm0, nil)
+    assert.is_nil(err)
+
+    -- LIST
+    local item_ref01_match_rt0 = {
+      ["collection_id"] = setup.idmap["collection01"],
+    }
+
+    local item_ref01_list_rt0_result, err = item_ref01_ent:list(item_ref01_match_rt0, nil)
+    assert.is_nil(err)
+    assert.is_table(item_ref01_list_rt0_result)
+
+    local not_found_item = vs.select(
+      runner.entity_list_to_data(item_ref01_list_rt0_result),
+      { id = item_ref01_data["id"] })
+    assert.is_true(vs.isempty(not_found_item))
 
   end)
 end)

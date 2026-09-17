@@ -62,7 +62,7 @@ class CollectionEntityTest extends TestCase
         $setup = collection_basic_setup(null);
         // Per-op sdk-test-control.json skip.
         $_live = !empty($setup["live"]);
-        foreach (["list", "load"] as $_op) {
+        foreach (["create", "list", "update", "load", "remove"] as $_op) {
             [$_shouldSkip, $_reason] = Runner::is_control_skipped("entityOp", "collection." . $_op, $_live ? "live" : "unit");
             if ($_shouldSkip) {
                 $this->markTestSkipped($_reason ?? "skipped via sdk-test-control.json");
@@ -77,22 +77,44 @@ class CollectionEntityTest extends TestCase
         }
         $client = $setup["client"];
 
-        // Bootstrap entity data from existing test data.
-        $collection_ref01_data_raw = Vs::items(Helpers::to_map(
-            Vs::getpath($setup["data"], "existing.collection")));
-        $collection_ref01_data = null;
-        if (count($collection_ref01_data_raw) > 0) {
-            $collection_ref01_data = Helpers::to_map($collection_ref01_data_raw[0][1]);
-        }
+        // CREATE
+        $collection_ref01_ent = $client->Collection(null);
+        $collection_ref01_data = Helpers::to_map(Vs::getprop(
+            Vs::getpath($setup["data"], "new.collection"), "collection_ref01"));
+        $collection_ref01_data["site_id"] = $setup["idmap"]["site01"];
+
+        $collection_ref01_data_result = $collection_ref01_ent->create($collection_ref01_data, null);
+        $collection_ref01_data = Helpers::to_map(is_object($collection_ref01_data_result) && method_exists($collection_ref01_data_result, 'data_get') ? $collection_ref01_data_result->data_get() : $collection_ref01_data_result);
+        $this->assertNotNull($collection_ref01_data);
+        $this->assertNotNull($collection_ref01_data["id"]);
 
         // LIST
-        $collection_ref01_ent = $client->Collection(null);
         $collection_ref01_match = [
             "site_id" => $setup["idmap"]["site01"],
         ];
 
         $collection_ref01_list_result = $collection_ref01_ent->list($collection_ref01_match, null);
         $this->assertIsArray($collection_ref01_list_result);
+
+        $found_item = sdk_select(
+            Runner::entity_list_to_data($collection_ref01_list_result),
+            ["id" => $collection_ref01_data["id"]]);
+        $this->assertNotEmpty($found_item);
+
+        // UPDATE
+        $collection_ref01_data_up0_up = [
+            "id" => $collection_ref01_data["id"],
+        ];
+
+        $collection_ref01_markdef_up0_name = "displayName";
+        $collection_ref01_markdef_up0_value = "Mark01-collection_ref01_" . $setup["now"];
+        $collection_ref01_data_up0_up[$collection_ref01_markdef_up0_name] = $collection_ref01_markdef_up0_value;
+
+        $collection_ref01_resdata_up0_result = $collection_ref01_ent->update($collection_ref01_data_up0_up, null);
+        $collection_ref01_resdata_up0 = Helpers::to_map(is_object($collection_ref01_resdata_up0_result) && method_exists($collection_ref01_resdata_up0_result, 'data_get') ? $collection_ref01_resdata_up0_result->data_get() : $collection_ref01_resdata_up0_result);
+        $this->assertNotNull($collection_ref01_resdata_up0);
+        $this->assertEquals($collection_ref01_resdata_up0["id"], $collection_ref01_data_up0_up["id"]);
+        $this->assertEquals($collection_ref01_resdata_up0[$collection_ref01_markdef_up0_name], $collection_ref01_markdef_up0_value);
 
         // LOAD
         $collection_ref01_match_dt0 = [
@@ -102,6 +124,25 @@ class CollectionEntityTest extends TestCase
         $collection_ref01_data_dt0_load_result = Helpers::to_map(is_object($collection_ref01_data_dt0_loaded) && method_exists($collection_ref01_data_dt0_loaded, 'data_get') ? $collection_ref01_data_dt0_loaded->data_get() : $collection_ref01_data_dt0_loaded);
         $this->assertNotNull($collection_ref01_data_dt0_load_result);
         $this->assertEquals($collection_ref01_data_dt0_load_result["id"], $collection_ref01_data["id"]);
+
+        // REMOVE
+        $collection_ref01_match_rm0 = [
+            "id" => $collection_ref01_data["id"],
+        ];
+        $collection_ref01_ent->remove($collection_ref01_match_rm0, null);
+
+        // LIST
+        $collection_ref01_match_rt0 = [
+            "site_id" => $setup["idmap"]["site01"],
+        ];
+
+        $collection_ref01_list_rt0_result = $collection_ref01_ent->list($collection_ref01_match_rt0, null);
+        $this->assertIsArray($collection_ref01_list_rt0_result);
+
+        $not_found_item = sdk_select(
+            Runner::entity_list_to_data($collection_ref01_list_rt0_result),
+            ["id" => $collection_ref01_data["id"]]);
+        $this->assertEmpty($not_found_item);
 
     }
 }
@@ -121,7 +162,7 @@ function collection_basic_setup($extra)
 
     // Generate idmap.
     $idmap = [];
-    foreach (["collection01", "collection02", "collection03", "site01", "site02", "site03"] as $k) {
+    foreach (["collection01", "collection02", "collection03", "field01", "field02", "field03", "site01", "site02", "site03"] as $k) {
         $idmap[$k] = strtoupper($k);
     }
 

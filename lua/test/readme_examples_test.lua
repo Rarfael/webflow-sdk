@@ -20,7 +20,7 @@ local SDK_MODULE = "webflow_sdk"
 -- A test-mode client seeded with a fixture for every entity. The constructor
 -- of each runnable snippet is rewritten to this form so the offline mock has
 -- data to return.
-local TEST_SEED = '{ entity = { ["collection"] = { ["test01"] = { id = "test01" } }, ["item"] = { ["test01"] = { id = "test01" } }, ["site"] = { ["test01"] = { id = "test01" } } } }'
+local TEST_SEED = '{ entity = { ["analyze"] = { ["test01"] = { id = "test01" } }, ["asset"] = { ["test01"] = { id = "test01" } }, ["asset_folder"] = { ["test01"] = { id = "test01" } }, ["collection"] = { ["test01"] = { id = "test01" } }, ["comment"] = { ["test01"] = { id = "test01" } }, ["component"] = { ["test01"] = { id = "test01" } }, ["custom_code"] = { ["test01"] = { id = "test01" } }, ["custom_font"] = { ["test01"] = { id = "test01" } }, ["form"] = { ["test01"] = { id = "test01" } }, ["inventory"] = { ["test01"] = { id = "test01" } }, ["item"] = { ["test01"] = { id = "test01" } }, ["meta"] = { ["test01"] = { id = "test01" } }, ["order"] = { ["test01"] = { id = "test01" } }, ["page"] = { ["test01"] = { id = "test01" } }, ["product"] = { ["test01"] = { id = "test01" } }, ["products__skus"] = { ["test01"] = { id = "test01" } }, ["setting"] = { ["test01"] = { id = "test01" } }, ["site"] = { ["test01"] = { id = "test01" } }, ["site_activity"] = { ["test01"] = { id = "test01" } }, ["webhook"] = { ["test01"] = { id = "test01" } }, ["workspce_audit_log"] = { ["test01"] = { id = "test01" } } } }'
 local TEST_CTOR = "sdk.test(" .. TEST_SEED .. ")"
 
 local function script_dir()

@@ -6,10 +6,182 @@
 -- @voxgig/apidef VALID_CANON). Annotations only — no runtime effect. Do not
 -- edit by hand.
 
----@class Collection
+---@class Analyze
+---@field attributeKey string
+---@field averageSeconds number
+---@field cmsContext? table
+---@field collectionId? string
+---@field componentContext? table
+---@field count number
+---@field eventId string
+---@field itemSlug? string
+---@field name string
+---@field pageId string
+---@field pageName? string
+---@field pageviewCount number
+---@field sessionCount number
+---@field timeseries? table
+---@field timestamp string
+---@field title string
+---@field userCount number
+
+---@class AnalyzeListMatch
+---@field site_id string
+---@field browser? string
+---@field country? string
+---@field device_type? string
+---@field dimension? string
+---@field end_time string
+---@field filter? table
+---@field limit? number
+---@field metric_scope? string
+---@field page_path? string
+---@field referrer? string
+---@field start_time string
+---@field traffic_source? string
+---@field utm_campaign? string
+---@field utm_medium? string
+---@field utm_source? string
+---@field sort_by? any
+---@field timeseries? table
+---@field bucket_time_zone? string
+
+---@class Asset
+---@field CacheControl? string
+---@field Policy? string
+---@field XAmzAlgorithm? string
+---@field XAmzCredential? string
+---@field XAmzDate? string
+---@field XAmzSignature? string
+---@field acl? string
+---@field altText string
+---@field bucket? string
+---@field contentType string
+---@field contenttype? string
+---@field createdOn string
+---@field displayName string
+---@field fileHash string
+---@field fileName string
+---@field folderId? string
+---@field hostedUrl string
+---@field id string
+---@field key? string
+---@field lastUpdated string
+---@field originalFileName string
+---@field parentFolder? string
+---@field siteId string
+---@field size number
+---@field success_action_status? string
+---@field variants table
+
+---@class AssetLoadMatch
+---@field id string
+---@field locale_id? string
+
+---@class AssetListMatch
+---@field site_id string
+---@field folder_id? string
+---@field limit? number
+---@field locale_id? string
+---@field offset? number
+
+---@class AssetCreateData
+---@field site_id string
+---@field CacheControl? string
+---@field Policy? string
+---@field XAmzAlgorithm? string
+---@field XAmzCredential? string
+---@field XAmzDate? string
+---@field XAmzSignature? string
+---@field acl? string
+---@field altText string
+---@field bucket? string
+---@field contentType string
+---@field contenttype? string
+---@field createdOn string
+---@field displayName string
+---@field fileHash string
+---@field fileName string
+---@field folderId? string
+---@field hostedUrl string
+---@field id string
+---@field key? string
+---@field lastUpdated string
+---@field originalFileName string
+---@field parentFolder? string
+---@field siteId string
+---@field size number
+---@field success_action_status? string
+---@field variants table
+
+---@class AssetUpdateData
+---@field id string
+---@field locale_id? string
+---@field CacheControl? string
+---@field Policy? string
+---@field XAmzAlgorithm? string
+---@field XAmzCredential? string
+---@field XAmzDate? string
+---@field XAmzSignature? string
+---@field acl? string
+---@field altText? string
+---@field bucket? string
+---@field contentType? string
+---@field contenttype? string
+---@field createdOn? string
+---@field displayName? string
+---@field fileHash? string
+---@field fileName? string
+---@field folderId? string
+---@field hostedUrl? string
+---@field key? string
+---@field lastUpdated? string
+---@field originalFileName? string
+---@field parentFolder? string
+---@field siteId? string
+---@field size? number
+---@field success_action_status? string
+---@field variants? table
+
+---@class AssetRemoveMatch
+---@field id string
+
+---@class AssetFolder
+---@field assets? table
 ---@field createdOn? string
 ---@field displayName? string
 ---@field id? string
+---@field lastUpdated? string
+---@field parentFolder? string
+---@field siteId? string
+
+---@class AssetFolderLoadMatch
+---@field id string
+
+---@class AssetFolderListMatch
+---@field site_id string
+
+---@class AssetFolderCreateData
+---@field site_id string
+---@field assets? table
+---@field createdOn? string
+---@field displayName? string
+---@field id? string
+---@field lastUpdated? string
+---@field parentFolder? string
+---@field siteId? string
+
+---@class Collection
+---@field additionalProperties? any
+---@field createdOn? string
+---@field displayName string
+---@field fieldGroups? table
+---@field fields table
+---@field helpText? string
+---@field id string
+---@field isRequired? boolean
+---@field lastUpdated? string
+---@field singularName string
 ---@field slug? string
 
 ---@class CollectionLoadMatch
@@ -18,36 +190,838 @@
 ---@class CollectionListMatch
 ---@field site_id string
 
+---@class CollectionCreateData
+---@field site_id string
+---@field additionalProperties? any
+---@field createdOn? string
+---@field displayName string
+---@field fieldGroups? table
+---@field fields table
+---@field helpText? string
+---@field id string
+---@field isRequired? boolean
+---@field lastUpdated? string
+---@field singularName string
+---@field slug? string
+
+---@class CollectionUpdateData
+---@field field_id? string
+---@field id string
+---@field additionalProperties? any
+---@field createdOn? string
+---@field displayName? string
+---@field fieldGroups? table
+---@field fields? table
+---@field helpText? string
+---@field isRequired? boolean
+---@field lastUpdated? string
+---@field singularName? string
+---@field slug? string
+
+---@class CollectionRemoveMatch
+---@field field_id? string
+---@field id string
+
+---@class Comment
+---@field author table
+---@field breakpoint string
+---@field content string
+---@field createdOn string
+---@field id string
+---@field isResolved boolean
+---@field itemId string
+---@field lastUpdated string
+---@field localeId string
+---@field mentionedUsers table
+---@field pageId string
+---@field resolved boolean
+---@field siteId string
+---@field url string
+
+---@class CommentLoadMatch
+---@field id string
+---@field site_id string
+---@field limit? number
+---@field locale_id? string
+---@field offset? number
+---@field sort_by? string
+---@field sort_order? string
+
+---@class CommentListMatch
+---@field site_id string
+---@field limit? number
+---@field locale_id? string
+---@field offset? number
+---@field sort_by? string
+---@field sort_order? string
+
+---@class CommentCreateData
+---@field id string
+---@field site_id string
+---@field author table
+---@field breakpoint string
+---@field content string
+---@field createdOn string
+---@field isResolved boolean
+---@field itemId string
+---@field lastUpdated string
+---@field localeId string
+---@field mentionedUsers table
+---@field pageId string
+---@field resolved boolean
+---@field siteId string
+---@field url string
+
+---@class CommentUpdateData
+---@field id string
+---@field site_id string
+---@field author? table
+---@field breakpoint? string
+---@field content? string
+---@field createdOn? string
+---@field isResolved? boolean
+---@field itemId? string
+---@field lastUpdated? string
+---@field localeId? string
+---@field mentionedUsers? table
+---@field pageId? string
+---@field resolved? boolean
+---@field siteId? string
+---@field url? string
+
+---@class Component
+---@field description? string
+---@field group? string
+---@field id string
+---@field name? string
+---@field readonly? boolean
+
+---@class ComponentListMatch
+---@field site_id string
+---@field branch_id? string
+---@field limit? number
+---@field offset? number
+
+---@class ComponentCreateData
+---@field id string
+---@field site_id string
+---@field branch_id? string
+---@field locale_id? string
+---@field description? string
+---@field group? string
+---@field name? string
+---@field readonly? boolean
+
+---@class CustomCode
+---@field attributes? table
+---@field canCopy? boolean
+---@field createdOn? string
+---@field displayName string
+---@field hostedLocation string
+---@field id string
+---@field integrityHash string
+---@field lastUpdated? string
+---@field location string
+---@field scripts? table
+---@field sourceCode string
+---@field version string
+
+---@class CustomCodeListMatch
+---@field page_id string
+
+---@class CustomCodeCreateData
+---@field site_id string
+---@field attributes? table
+---@field canCopy? boolean
+---@field createdOn? string
+---@field displayName string
+---@field hostedLocation string
+---@field id string
+---@field integrityHash string
+---@field lastUpdated? string
+---@field location string
+---@field scripts? table
+---@field sourceCode string
+---@field version string
+
+---@class CustomCodeUpdateData
+---@field site_id string
+---@field attributes? table
+---@field canCopy? boolean
+---@field createdOn? string
+---@field displayName? string
+---@field hostedLocation? string
+---@field id? string
+---@field integrityHash? string
+---@field lastUpdated? string
+---@field location? string
+---@field scripts? table
+---@field sourceCode? string
+---@field version? string
+
+---@class CustomCodeRemoveMatch
+---@field site_id string
+
+---@class CustomFont
+---@field axes table
+---@field fileHash string
+---@field fileName string
+---@field fontDisplay string
+---@field fontFamily string
+---@field format string
+---@field hostedUrl string
+---@field id string
+---@field italic boolean
+---@field weight number
+
+---@class CustomFontLoadMatch
+---@field id string
+---@field site_id string
+
+---@class CustomFontListMatch
+---@field site_id string
+---@field limit? number
+---@field offset? number
+
+---@class CustomFontCreateData
+---@field site_id string
+---@field axes table
+---@field fileHash string
+---@field fileName string
+---@field fontDisplay string
+---@field fontFamily string
+---@field format string
+---@field hostedUrl string
+---@field id string
+---@field italic boolean
+---@field weight number
+
+---@class CustomFontUpdateData
+---@field id string
+---@field site_id string
+---@field axes? table
+---@field fileHash? string
+---@field fileName? string
+---@field fontDisplay? string
+---@field fontFamily? string
+---@field format? string
+---@field hostedUrl? string
+---@field italic? boolean
+---@field weight? number
+
+---@class CustomFontRemoveMatch
+---@field id string
+---@field site_id string
+
+---@class Form
+---@field createdOn? string
+---@field dateSubmitted? string
+---@field displayName? string
+---@field fields? table
+---@field formElementId? string
+---@field formId? string
+---@field formResponse? table
+---@field formSubmissionData? table
+---@field id? string
+---@field lastUpdated? string
+---@field localeId? string
+---@field pageId? string
+---@field pageName? string
+---@field responseSettings? table
+---@field siteDomainId? string
+---@field siteId? string
+---@field workspaceId? string
+
+---@class FormLoadMatch
+---@field form_submission_id string
+
+---@class FormListMatch
+---@field site_id string
+---@field element_id? string
+---@field limit? number
+---@field offset? number
+
+---@class FormUpdateData
+---@field form_submission_id string
+---@field site_id? string
+---@field createdOn? string
+---@field dateSubmitted? string
+---@field displayName? string
+---@field fields? table
+---@field formElementId? string
+---@field formId? string
+---@field formResponse? table
+---@field formSubmissionData? table
+---@field id? string
+---@field lastUpdated? string
+---@field localeId? string
+---@field pageId? string
+---@field pageName? string
+---@field responseSettings? table
+---@field siteDomainId? string
+---@field siteId? string
+---@field workspaceId? string
+
+---@class FormRemoveMatch
+---@field form_submission_id string
+---@field site_id? string
+
+---@class Inventory
+---@field id? string
+---@field inventoryType? string
+---@field quantity? number
+---@field updateQuantity? number
+
+---@class InventoryLoadMatch
+---@field collection_id string
+---@field item_id string
+
+---@class InventoryUpdateData
+---@field collection_id string
+---@field item_id string
+---@field id? string
+---@field inventoryType? string
+---@field quantity? number
+---@field updateQuantity? number
+
 ---@class Item
 ---@field cmsLocaleId? string
+---@field createdOn? string
 ---@field fieldData? table
 ---@field id? string
+---@field isArchived? boolean
+---@field isDraft? boolean
+---@field items? table
 ---@field lastPublished? string
 ---@field lastUpdated? string
+---@field name string
+---@field slug string
 
 ---@class ItemLoadMatch
 ---@field collection_id string
 ---@field id string
+---@field cms_locale_id? string
+---@field translatable? string
 
 ---@class ItemListMatch
 ---@field collection_id string
+---@field cms_locale_id? string
+---@field created_on? table
+---@field filter? table
+---@field last_published? table
+---@field last_updated? table
+---@field limit? number
+---@field name? string
+---@field offset? number
+---@field slug? string
+---@field sort? table
+---@field sort_by? string
+---@field sort_order? string
+---@field translatable? string
+
+---@class ItemCreateData
+---@field collection_id string
+---@field skip_invalid_file? boolean
+---@field cmsLocaleId? string
+---@field createdOn? string
+---@field fieldData? table
+---@field id? string
+---@field isArchived? boolean
+---@field isDraft? boolean
+---@field items? table
+---@field lastPublished? string
+---@field lastUpdated? string
+---@field name string
+---@field slug string
+
+---@class ItemUpdateData
+---@field collection_id string
+---@field id? string
+---@field skip_invalid_file? boolean
+---@field cmsLocaleId? string
+---@field createdOn? string
+---@field fieldData? table
+---@field isArchived? boolean
+---@field isDraft? boolean
+---@field items? table
+---@field lastPublished? string
+---@field lastUpdated? string
+---@field name? string
+---@field slug? string
+
+---@class ItemRemoveMatch
+---@field collection_id string
+---@field id? string
+---@field cms_locale_id? string
+
+---@class Meta
+---@field application? table
+---@field authorization? table
+---@field email? string
+---@field firstName? string
+---@field id? string
+---@field lastName? string
+
+---@class MetaLoadMatch
+---@field application? table
+---@field authorization? table
+---@field email? string
+---@field firstName? string
+---@field id string
+---@field lastName? string
+
+---@class Order
+---@field acceptedOn? string
+---@field allAddresses? table
+---@field applicationFee? any
+---@field billingAddress? any
+---@field comment? string
+---@field customData? table
+---@field customerInfo? any
+---@field customerPaid? any
+---@field disputeLastStatus? string
+---@field disputeUpdatedOn? string
+---@field disputedOn? string
+---@field downloadFiles? table
+---@field fulfilledOn? string
+---@field hasDownloads? boolean
+---@field id? string
+---@field isCustomerDeleted? boolean
+---@field isShippingRequired? boolean
+---@field metadata? table
+---@field netAmount? any
+---@field orderComment? string
+---@field orderId? string
+---@field paymentProcessor? string
+---@field paypalDetails? table
+---@field purchasedItems? table
+---@field purchasedItemsCount? number
+---@field refundedOn? string
+---@field shippingAddress? any
+---@field shippingProvider? string
+---@field shippingTracking? string
+---@field shippingTrackingURL? string
+---@field status? string
+---@field stripeCard? any
+---@field stripeDetails? any
+---@field totals? any
+
+---@class OrderLoadMatch
+---@field id string
+---@field site_id string
+
+---@class OrderListMatch
+---@field site_id string
+---@field limit? number
+---@field offset? number
+---@field status? string
+
+---@class OrderCreateData
+---@field id string
+---@field site_id string
+---@field acceptedOn? string
+---@field allAddresses? table
+---@field applicationFee? any
+---@field billingAddress? any
+---@field comment? string
+---@field customData? table
+---@field customerInfo? any
+---@field customerPaid? any
+---@field disputeLastStatus? string
+---@field disputeUpdatedOn? string
+---@field disputedOn? string
+---@field downloadFiles? table
+---@field fulfilledOn? string
+---@field hasDownloads? boolean
+---@field isCustomerDeleted? boolean
+---@field isShippingRequired? boolean
+---@field metadata? table
+---@field netAmount? any
+---@field orderComment? string
+---@field orderId? string
+---@field paymentProcessor? string
+---@field paypalDetails? table
+---@field purchasedItems? table
+---@field purchasedItemsCount? number
+---@field refundedOn? string
+---@field shippingAddress? any
+---@field shippingProvider? string
+---@field shippingTracking? string
+---@field shippingTrackingURL? string
+---@field status? string
+---@field stripeCard? any
+---@field stripeDetails? any
+---@field totals? any
+
+---@class OrderUpdateData
+---@field id string
+---@field site_id string
+---@field acceptedOn? string
+---@field allAddresses? table
+---@field applicationFee? any
+---@field billingAddress? any
+---@field comment? string
+---@field customData? table
+---@field customerInfo? any
+---@field customerPaid? any
+---@field disputeLastStatus? string
+---@field disputeUpdatedOn? string
+---@field disputedOn? string
+---@field downloadFiles? table
+---@field fulfilledOn? string
+---@field hasDownloads? boolean
+---@field isCustomerDeleted? boolean
+---@field isShippingRequired? boolean
+---@field metadata? table
+---@field netAmount? any
+---@field orderComment? string
+---@field orderId? string
+---@field paymentProcessor? string
+---@field paypalDetails? table
+---@field purchasedItems? table
+---@field purchasedItemsCount? number
+---@field refundedOn? string
+---@field shippingAddress? any
+---@field shippingProvider? string
+---@field shippingTracking? string
+---@field shippingTrackingURL? string
+---@field status? string
+---@field stripeCard? any
+---@field stripeDetails? any
+---@field totals? any
+
+---@class Page
+---@field archived? boolean
+---@field branchId? string
+---@field canBranch? boolean
+---@field collectionId? string
+---@field createdOn? string
+---@field draft? boolean
+---@field id string
+---@field isBranch? boolean
+---@field lastUpdated? string
+---@field localeId? string
+---@field openGraph? table
+---@field parentId? string
+---@field publishedPath? string
+---@field seo? table
+---@field siteId? string
+---@field slug? string
+---@field title? string
+
+---@class PageLoadMatch
+---@field id string
+---@field locale_id? string
+---@field translatable? string
+
+---@class PageListMatch
+---@field site_id string
+---@field limit? number
+---@field locale_id? string
+---@field offset? number
+
+---@class PageCreateData
+---@field id string
+---@field locale_id string
+---@field archived? boolean
+---@field branchId? string
+---@field canBranch? boolean
+---@field collectionId? string
+---@field createdOn? string
+---@field draft? boolean
+---@field isBranch? boolean
+---@field lastUpdated? string
+---@field localeId? string
+---@field openGraph? table
+---@field parentId? string
+---@field publishedPath? string
+---@field seo? table
+---@field siteId? string
+---@field slug? string
+---@field title? string
+
+---@class PageUpdateData
+---@field id string
+---@field locale_id? string
+---@field archived? boolean
+---@field branchId? string
+---@field canBranch? boolean
+---@field collectionId? string
+---@field createdOn? string
+---@field draft? boolean
+---@field isBranch? boolean
+---@field lastUpdated? string
+---@field localeId? string
+---@field openGraph? table
+---@field parentId? string
+---@field publishedPath? string
+---@field seo? table
+---@field siteId? string
+---@field slug? string
+---@field title? string
+
+---@class PageRemoveMatch
+---@field id string
+
+---@class Product
+---@field category? table
+---@field defaultsku? string
+---@field description? string
+---@field ecproducttype? string
+---@field id? string
+---@field name? string
+---@field product? table
+---@field publishStatus? string
+---@field shippable? boolean
+---@field sku table
+---@field skuproperties? table
+---@field skus? table
+---@field slug? string
+---@field taxcategory? string
+
+---@class ProductLoadMatch
+---@field id string
+---@field site_id string
+
+---@class ProductListMatch
+---@field site_id string
+---@field limit? number
+---@field offset? number
+
+---@class ProductCreateData
+---@field site_id string
+---@field category? table
+---@field defaultsku? string
+---@field description? string
+---@field ecproducttype? string
+---@field id? string
+---@field name? string
+---@field product? table
+---@field publishStatus? string
+---@field shippable? boolean
+---@field sku table
+---@field skuproperties? table
+---@field skus? table
+---@field slug? string
+---@field taxcategory? string
+
+---@class ProductUpdateData
+---@field id string
+---@field site_id string
+---@field category? table
+---@field defaultsku? string
+---@field description? string
+---@field ecproducttype? string
+---@field name? string
+---@field product? table
+---@field publishStatus? string
+---@field shippable? boolean
+---@field sku? table
+---@field skuproperties? table
+---@field skus? table
+---@field slug? string
+---@field taxcategory? string
+
+---@class ProductsSkus
+---@field compareatprice? table
+---@field ecskubillingmethod? string
+---@field ecskusubscriptionplan? table
+---@field id? string
+---@field mainimage? string
+---@field name string
+---@field price table
+---@field publishStatus? string
+---@field sku? string
+---@field skuproperties? table
+---@field skus table
+---@field skuvalues? table
+---@field slug string
+
+---@class ProductsSkusCreateData
+---@field product_id string
+---@field site_id string
+---@field compareatprice? table
+---@field ecskubillingmethod? string
+---@field ecskusubscriptionplan? table
+---@field id? string
+---@field mainimage? string
+---@field name string
+---@field price table
+---@field publishStatus? string
+---@field sku? string
+---@field skuproperties? table
+---@field skus table
+---@field skuvalues? table
+---@field slug string
+
+---@class ProductsSkusUpdateData
+---@field id string
+---@field product_id string
+---@field site_id string
+---@field compareatprice? table
+---@field ecskubillingmethod? string
+---@field ecskusubscriptionplan? table
+---@field mainimage? string
+---@field name? string
+---@field price? table
+---@field publishStatus? string
+---@field sku? string
+---@field skuproperties? table
+---@field skus? table
+---@field skuvalues? table
+---@field slug? string
+
+---@class Setting
+---@field createdOn? string
+---@field defaultCurrency? string
+---@field siteId? string
+
+---@class SettingLoadMatch
+---@field site_id string
 
 ---@class Site
 ---@field createdOn? string
+---@field customDomains? table
+---@field dataCollectionEnabled? boolean
+---@field dataCollectionType? string
 ---@field displayName? string
----@field id? string
+---@field fromUrl? string
+---@field id string
 ---@field lastPublished? string
+---@field lastUpdated? string
+---@field locales? table
+---@field name string
+---@field parentFolderId? string
+---@field previewUrl? string
 ---@field shortName? string
+---@field templateName? string
+---@field timeZone? string
+---@field toUrl? string
+---@field workspaceId? string
 
 ---@class SiteLoadMatch
 ---@field id string
 
 ---@class SiteListMatch
 ---@field createdOn? string
+---@field customDomains? table
+---@field dataCollectionEnabled? boolean
+---@field dataCollectionType? string
 ---@field displayName? string
+---@field fromUrl? string
 ---@field id? string
 ---@field lastPublished? string
+---@field lastUpdated? string
+---@field locales? table
+---@field name? string
+---@field parentFolderId? string
+---@field previewUrl? string
 ---@field shortName? string
+---@field templateName? string
+---@field timeZone? string
+---@field toUrl? string
+---@field workspaceId? string
+
+---@class SiteCreateData
+---@field workspace_id string
+---@field createdOn? string
+---@field customDomains? table
+---@field dataCollectionEnabled? boolean
+---@field dataCollectionType? string
+---@field displayName? string
+---@field fromUrl? string
+---@field id string
+---@field lastPublished? string
+---@field lastUpdated? string
+---@field locales? table
+---@field name string
+---@field parentFolderId? string
+---@field previewUrl? string
+---@field shortName? string
+---@field templateName? string
+---@field timeZone? string
+---@field toUrl? string
+---@field workspaceId? string
+
+---@class SiteUpdateData
+---@field id string
+---@field redirect_id? string
+---@field createdOn? string
+---@field customDomains? table
+---@field dataCollectionEnabled? boolean
+---@field dataCollectionType? string
+---@field displayName? string
+---@field fromUrl? string
+---@field lastPublished? string
+---@field lastUpdated? string
+---@field locales? table
+---@field name? string
+---@field parentFolderId? string
+---@field previewUrl? string
+---@field shortName? string
+---@field templateName? string
+---@field timeZone? string
+---@field toUrl? string
+---@field workspaceId? string
+
+---@class SiteRemoveMatch
+---@field id string
+---@field redirect_id? string
+---@field tag_id? string
+
+---@class SiteActivity
+---@field id? string
+
+---@class SiteActivityListMatch
+---@field id string
+---@field limit? number
+---@field offset? number
+
+---@class Webhook
+---@field createdOn? string
+---@field filter? table
+---@field id? string
+---@field lastTriggered? string
+---@field name? string
+---@field siteId? string
+---@field triggerType? string
+---@field url? string
+---@field workspaceId? string
+
+---@class WebhookLoadMatch
+---@field id string
+
+---@class WebhookListMatch
+---@field site_id string
+
+---@class WebhookCreateData
+---@field site_id string
+---@field createdOn? string
+---@field filter? table
+---@field id? string
+---@field lastTriggered? string
+---@field name? string
+---@field siteId? string
+---@field triggerType? string
+---@field url? string
+---@field workspaceId? string
+
+---@class WebhookRemoveMatch
+---@field id string
+
+---@class WorkspceAuditLog
+---@field actor? table
+---@field timestamp? string
+---@field workspace? table
+
+---@class WorkspceAuditLogListMatch
+---@field workspace_id_or_slug string
+---@field event_type? string
+---@field from? string
+---@field limit? number
+---@field offset? number
+---@field sort_order? string
+---@field to? string
 
 local M = {}
 

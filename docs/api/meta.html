@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meta | Data API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">Data API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/webflow-sdk">voxgig-sdk/webflow-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">Data API</a></details>
+<details open><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/analyze.html">Analyze</a>
+<a href="../api/asset.html">Asset</a>
+<a href="../api/asset_folder.html">AssetFolder</a>
+<a href="../api/collection.html">Collection</a>
+<a href="../api/comment.html">Comment</a>
+<a href="../api/component.html">Component</a>
+<a href="../api/custom_code.html">CustomCode</a>
+<a href="../api/custom_font.html">CustomFont</a>
+<a href="../api/form.html">Form</a>
+<a href="../api/inventory.html">Inventory</a>
+<a href="../api/item.html">Item</a>
+<a aria-current="page" href="../api/meta.html">Meta</a><div class="nav-sections"><a class="nav-section" href="#get-tokenauthorized_by">GET /token/authorized_by</a>
+<a class="nav-section" href="#get-tokenintrospect">GET /token/introspect</a></div>
+<a href="../api/order.html">Order</a>
+<a href="../api/page.html">Page</a>
+<a href="../api/product.html">Product</a>
+<a href="../api/products__skus.html">ProductsSkus</a>
+<a href="../api/setting.html">Setting</a>
+<a href="../api/site.html">Site</a>
+<a href="../api/site_activity.html">SiteActivity</a>
+<a href="../api/webhook.html">Webhook</a>
+<a href="../api/workspce_audit_log.html">WorkspceAuditLog</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/go.html">Golang</a>
+<a href="../sdks/js.html">JavaScript</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/ts.html">TypeScript</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details><summary>Features</summary><a href="../features/debug.html">Request/response capture ring buffer for debugging</a>
+<a href="../features/idempotency.html">Idempotency keys for safe retries of mutating operations</a>
+<a href="../features/metrics.html">Statistics capture: per-operation counters and latency</a>
+<a href="../features/paging.html">Pagination signals for list operations</a>
+<a href="../features/ratelimit.html">Client-side rate limiting via a token bucket</a>
+<a href="../features/retry.html">Automatic retry of transient failures with exponential backoff</a>
+<a href="../features/test.html">In-memory mock transport for testing without a live server</a>
+<a href="../features/timeout.html">Per-request timeout with transport abort</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="meta">Meta</h1>
+<h2 id="operations">Operations</h2>
+<p>Every route this entity exposes. Each route links to its own reference on this page.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>SDK operation</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-tokenauthorized_by"><code>/token/authorized_by</code></a></td>
+<td><code>load</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-tokenintrospect"><code>/token/introspect</code></a></td>
+<td><code>load</code></td>
+<td>Request was successful</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fields">Fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>application</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>authorization</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The Authorization object</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The user's email address</td>
+</tr>
+<tr>
+<td><code>firstName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The user's first name</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The unique ID of the user</td>
+</tr>
+<tr>
+<td><code>lastName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The user's last name</td>
+</tr>
+</tbody>
+</table>
+<h2 id="load">load</h2>
+<h3 id="get-tokenauthorized_by" class="operation" data-method="get"><code>GET</code> /token/authorized_by</h3>
+<p>Operation ID: <code>authorized_by</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="responses">Responses</h4>
+<h5 id="200-request-was-successful" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code></td>
+<td><code>string (email)</code></td>
+<td>No</td>
+<td>The user's email address</td>
+</tr>
+<tr>
+<td><code>firstName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The user's first name</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string (objectid)</code></td>
+<td>No</td>
+<td>The unique ID of the user</td>
+</tr>
+<tr>
+<td><code>lastName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The user's last name</td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="403-provided-access-token-is-valid-but-is-missing-the-required-scopes" class="status" data-status="4xx">403: Provided access token is valid, but is missing the required scopes</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;missing_scopes&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;OAuthForbidden: You are missing the following scopes - components:write&quot;
+}
+</code></pre>
+<h5 id="4xx-request-body-was-incorrectly-formatted">4XX: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="5xx-we-had-a-problem-with-our-server-try-again-later">5XX: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h3 id="get-tokenintrospect" class="operation" data-method="get"><code>GET</code> /token/introspect</h3>
+<p>Operation ID: <code>introspect</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>) or bearer token (<code>ApiKey</code>).</p>
+<h4 id="responses-1">Responses</h4>
+<h5 id="200-request-was-successful-1" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>application</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>application.description</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Application description provided by the developer</td>
+</tr>
+<tr>
+<td><code>application.displayName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Application name provided by the developer</td>
+</tr>
+<tr>
+<td><code>application.homepage</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>Application homepage URL provided by the developer</td>
+</tr>
+<tr>
+<td><code>application.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>No</td>
+<td>Unique identifier for the Application</td>
+</tr>
+<tr>
+<td><code>authorization</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The Authorization object</td>
+</tr>
+<tr>
+<td><code>authorization.authorizedTo</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>authorization.authorizedTo.siteIds</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of Sites this app is authorized to</td>
+</tr>
+<tr>
+<td><code>authorization.authorizedTo.userIds</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of Users this app is authorized to</td>
+</tr>
+<tr>
+<td><code>authorization.authorizedTo.workspaceIds</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of Workspaces this app is authorized to</td>
+</tr>
+<tr>
+<td><code>authorization.createdOn</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Authorization was created</td>
+</tr>
+<tr>
+<td><code>authorization.grantType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The grant type of the Authorization</td>
+</tr>
+<tr>
+<td><code>authorization.id</code></td>
+<td><code>string (objectid)</code></td>
+<td>No</td>
+<td>The unique ID of the Authorization instance</td>
+</tr>
+<tr>
+<td><code>authorization.lastUsed</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the Authorization was last used</td>
+</tr>
+<tr>
+<td><code>authorization.rateLimit</code></td>
+<td><code>integer (int32)</code></td>
+<td>No</td>
+<td>The default rate limit for the Authorization (requests/min)</td>
+</tr>
+<tr>
+<td><code>authorization.scope</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Comma separted list of OAuth scopes corresponding to the Authorization</td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-1" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="4xx-request-body-was-incorrectly-formatted-1">4XX: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="5xx-we-had-a-problem-with-our-server-try-again-later-1">5XX: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

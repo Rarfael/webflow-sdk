@@ -52,25 +52,7 @@ describe('SiteDirect', async () => {
     const params: any = {}
     const query: any = {}
     if (setup.live) {
-      const listResult: any = await client.direct({
-        path: 'sites',
-        method: 'GET',
-        params: {
-
-        },
-      })
-      assert(listResult.ok && listResult.status >= 200 && listResult.status < 300,
-        'Live list discovery failed')
-      const listArr = unwrapListData(listResult.data)
-      if (null == listArr || listArr.length === 0) {
-        throw new Error('Live load blocked: discovery returned no entities')
-      }
-      const candidateId = listArr[0]?.id ?? listArr[0]?.id
-      if (null == candidateId) {
-        throw new Error('Live load blocked: discovery returned no usable identity')
-      }
-      params.id = candidateId
-
+      params.id = "580e63e98c9a982ac9b8b741"
     } else {
       params.id = 'direct01'
     }
@@ -110,13 +92,19 @@ describe('SiteDirect', async () => {
     if (liveScenariosActive()) { t.skip('Covered by live operation scenarios'); return }
     const setup = directSetup([{ id: 'direct01' }, { id: 'direct02' }])
     if (maybeSkipControl(t, 'direct', 'direct-list-site', setup.live)) return
+    if (skipIfMissingIds(t, setup, ["site01"])) return
     const { client, calls } = setup
 
     const params: any = {}
     const query: any = {}
+    if (setup.live) {
+      params.id = setup.idmap['site01']
+    } else {
+      params.id = 'direct01'
+    }
 
     const result: any = await client.direct({
-      path: 'sites',
+      path: 'sites/{id}/custom_domains',
       method: 'GET',
       params,
       query,
@@ -144,6 +132,7 @@ describe('SiteDirect', async () => {
       assert(listArr!.length === 2)
       assert(calls.length === 1)
       assert(calls[0].init.method === 'GET')
+      assert(calls[0].url.includes('direct01'))
     }
   })
 

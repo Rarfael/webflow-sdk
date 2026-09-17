@@ -53,14 +53,68 @@ func init() {
 	core.NewTimeoutFeatureFunc = func() core.Feature {
 		return feature.NewTimeoutFeature()
 	}
+	core.NewAnalyzeEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewAnalyzeEntity(client, entopts)
+	}
+	core.NewAssetEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewAssetEntity(client, entopts)
+	}
+	core.NewAssetFolderEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewAssetFolderEntity(client, entopts)
+	}
 	core.NewCollectionEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
 		return entity.NewCollectionEntity(client, entopts)
+	}
+	core.NewCommentEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewCommentEntity(client, entopts)
+	}
+	core.NewComponentEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewComponentEntity(client, entopts)
+	}
+	core.NewCustomCodeEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewCustomCodeEntity(client, entopts)
+	}
+	core.NewCustomFontEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewCustomFontEntity(client, entopts)
+	}
+	core.NewFormEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewFormEntity(client, entopts)
+	}
+	core.NewInventoryEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewInventoryEntity(client, entopts)
 	}
 	core.NewItemEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
 		return entity.NewItemEntity(client, entopts)
 	}
+	core.NewMetaEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewMetaEntity(client, entopts)
+	}
+	core.NewOrderEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewOrderEntity(client, entopts)
+	}
+	core.NewPageEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewPageEntity(client, entopts)
+	}
+	core.NewProductEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewProductEntity(client, entopts)
+	}
+	core.NewProductsSkusEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewProductsSkusEntity(client, entopts)
+	}
+	core.NewSettingEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewSettingEntity(client, entopts)
+	}
 	core.NewSiteEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
 		return entity.NewSiteEntity(client, entopts)
+	}
+	core.NewSiteActivityEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewSiteActivityEntity(client, entopts)
+	}
+	core.NewWebhookEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewWebhookEntity(client, entopts)
+	}
+	core.NewWorkspceAuditLogEntityFunc = func(client *core.WebflowSDK, entopts map[string]any) core.WebflowEntity {
+		return entity.NewWorkspceAuditLogEntity(client, entopts)
 	}
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "voxgig-sdk/webflow",
-  "description": "Unofficial generated PHP SDK for the Webflow Sites/Collections/Items public API. Not affiliated with or endorsed by the upstream API provider.",
+  "description": "Unofficial generated PHP SDK for the Data public API. Not affiliated with or endorsed by the upstream API provider.",
   "type": "library",
   "keywords": ["voxgig", "sdk", "generated-sdk", "openapi", "api-client", "webflow"],
   "homepage": "https://github.com/voxgig-sdk/webflow-sdk",
@@ -21,7 +21,7 @@
   },
   "autoload": {
     "files": ["webflow_sdk.php"],
-    "classmap": ["core/", "entity/", "feature/", "types/", "utility/", "config.php", "features.php"]
+    "classmap": ["core/", "entity/", "feature/", "types/", "utility/", "config.php", "schema.php", "features.php"]
   },
   "autoload-dev": {
     "classmap": ["test/"]

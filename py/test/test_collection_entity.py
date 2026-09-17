@@ -61,7 +61,7 @@ class TestCollectionEntity:
         # multiple ops; skipping any one skips the whole flow (steps depend
         # on each other).
         _live = setup.get("live", False)
-        for _op in ["list", "load"]:
+        for _op in ["create", "list", "update", "load", "remove"]:
             _skip, _reason = runner.is_control_skipped("entityOp", "collection." + _op, "live" if _live else "unit")
             if _skip:
                 pytest.skip(_reason or "skipped via sdk-test-control.json")
@@ -73,21 +73,42 @@ class TestCollectionEntity:
                         "set WEBFLOW_TEST_COLLECTION_ENTID JSON to run live")
         client = setup["client"]
 
-        # Bootstrap entity data from existing test data.
-        collection_ref01_data_raw = vs.items(helpers.to_map(
-            vs.getpath(setup["data"], "existing.collection")))
-        collection_ref01_data = None
-        if len(collection_ref01_data_raw) > 0:
-            collection_ref01_data = helpers.to_map(collection_ref01_data_raw[0][1])
+        # CREATE
+        collection_ref01_ent = client.Collection(None)
+        collection_ref01_data = helpers.to_map(vs.getprop(
+            vs.getpath(setup["data"], "new.collection"), "collection_ref01"))
+        collection_ref01_data["site_id"] = setup["idmap"]["site01"]
+
+        collection_ref01_data = helpers.to_map(runner.entity_data(collection_ref01_ent.create(collection_ref01_data, None)))
+        assert collection_ref01_data is not None
+        assert collection_ref01_data["id"] is not None
 
         # LIST
-        collection_ref01_ent = client.Collection(None)
         collection_ref01_match = {
             "site_id": setup["idmap"]["site01"],
         }
 
         collection_ref01_list_result = collection_ref01_ent.list(collection_ref01_match, None)
         assert isinstance(collection_ref01_list_result, list)
+
+        found_item = vs.select(
+            runner.entity_list_to_data(collection_ref01_list_result),
+            {"id": collection_ref01_data["id"]})
+        assert not vs.isempty(found_item)
+
+        # UPDATE
+        collection_ref01_data_up0_up = {
+            "id": collection_ref01_data["id"],
+        }
+
+        collection_ref01_markdef_up0_name = "displayName"
+        collection_ref01_markdef_up0_value = "Mark01-collection_ref01_" + str(setup["now"])
+        collection_ref01_data_up0_up[collection_ref01_markdef_up0_name] = collection_ref01_markdef_up0_value
+
+        collection_ref01_resdata_up0 = helpers.to_map(runner.entity_data(collection_ref01_ent.update(collection_ref01_data_up0_up, None)))
+        assert collection_ref01_resdata_up0 is not None
+        assert collection_ref01_resdata_up0["id"] == collection_ref01_data_up0_up["id"]
+        assert collection_ref01_resdata_up0[collection_ref01_markdef_up0_name] == collection_ref01_markdef_up0_value
 
         # LOAD
         collection_ref01_match_dt0 = {
@@ -97,6 +118,25 @@ class TestCollectionEntity:
         collection_ref01_data_dt0_load_result = helpers.to_map(runner.entity_data(collection_ref01_data_dt0_loaded))
         assert collection_ref01_data_dt0_load_result is not None
         assert collection_ref01_data_dt0_load_result["id"] == collection_ref01_data["id"]
+
+        # REMOVE
+        collection_ref01_match_rm0 = {
+            "id": collection_ref01_data["id"],
+        }
+        collection_ref01_ent.remove(collection_ref01_match_rm0, None)
+
+        # LIST
+        collection_ref01_match_rt0 = {
+            "site_id": setup["idmap"]["site01"],
+        }
+
+        collection_ref01_list_rt0_result = collection_ref01_ent.list(collection_ref01_match_rt0, None)
+        assert isinstance(collection_ref01_list_rt0_result, list)
+
+        not_found_item = vs.select(
+            runner.entity_list_to_data(collection_ref01_list_rt0_result),
+            {"id": collection_ref01_data["id"]})
+        assert vs.isempty(not_found_item)
 
 
 
@@ -116,7 +156,7 @@ def _collection_basic_setup(extra):
 
     # Generate idmap via transform.
     idmap = vs.transform(
-        ["collection01", "collection02", "collection03", "site01", "site02", "site03"],
+        ["collection01", "collection02", "collection03", "field01", "field02", "field03", "site01", "site02", "site03"],
         {
             "`$PACK`": ["", {
                 "`$KEY`": "`$COPY`",

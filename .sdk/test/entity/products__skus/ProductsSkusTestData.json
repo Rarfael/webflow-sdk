@@ -1,0 +1,2844 @@
+{
+  "existing": {
+    "products__skus": {
+      "PRODUCTS__SKUS00": {
+        "compareatprice": {},
+        "ecskubillingmethod": "s83",
+        "ecskusubscriptionplan": {},
+        "id": "PRODUCTS__SKUS00",
+        "mainimage": "s86",
+        "name": "s87",
+        "price": {},
+        "publishStatus": "s89",
+        "sku": "s8a",
+        "skuproperties": [],
+        "skus": [],
+        "skuvalues": {},
+        "slug": "s8e",
+        "product_id": "PRODUCT01",
+        "site_id": "SITE01"
+      },
+      "PRODUCTS__SKUS01": {
+        "compareatprice": {},
+        "ecskubillingmethod": "s105",
+        "ecskusubscriptionplan": {},
+        "id": "PRODUCTS__SKUS01",
+        "mainimage": "s108",
+        "name": "s109",
+        "price": {},
+        "publishStatus": "s10b",
+        "sku": "s10c",
+        "skuproperties": [],
+        "skus": [],
+        "skuvalues": {},
+        "slug": "s110",
+        "product_id": "PRODUCT01",
+        "site_id": "SITE01"
+      },
+      "PRODUCTS__SKUS02": {
+        "compareatprice": {},
+        "ecskubillingmethod": "s187",
+        "ecskusubscriptionplan": {},
+        "id": "PRODUCTS__SKUS02",
+        "mainimage": "s18a",
+        "name": "s18b",
+        "price": {},
+        "publishStatus": "s18d",
+        "sku": "s18e",
+        "skuproperties": [],
+        "skus": [],
+        "skuvalues": {},
+        "slug": "s192",
+        "product_id": "PRODUCT01",
+        "site_id": "SITE01"
+      }
+    }
+  },
+  "new": {
+    "products__skus": {
+      "products__skus_ref01": {
+        "compareatprice": {},
+        "ecskubillingmethod": "s209",
+        "ecskusubscriptionplan": {},
+        "mainimage": "s20c",
+        "name": "s20d",
+        "price": {},
+        "publishStatus": "s20f",
+        "sku": "s210",
+        "skuproperties": [],
+        "skus": [],
+        "skuvalues": {},
+        "slug": "s214"
+      }
+    }
+  },
+  "requests": {
+    "POST /sites/{site_id}/products/{product_id}/skus": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "create-skus",
+        "parameters": [
+          {
+            "description": "Unique identifier for a Site",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "default": null,
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Unique identifier for a Product",
+            "example": "580e63fc8c9a982ac9b8b745",
+            "in": "path",
+            "name": "product_id",
+            "required": true,
+            "schema": {
+              "format": "objectid",
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "The SKU to create",
+                "properties": {
+                  "publishStatus": {
+                    "default": "staging",
+                    "description": "Indicate whether your Product should be set as \"staging\" or \"live\"",
+                    "enum": [
+                      "staging",
+                      "live"
+                    ],
+                    "example": "staging",
+                    "type": "string"
+                  },
+                  "skus": {
+                    "description": "An array of the SKU data your are adding",
+                    "items": {
+                      "description": "The SKU object",
+                      "example": {
+                        "cmsLocaleId": "653ad57de882f528b32e810e",
+                        "createdOn": "2023-03-17T18:47:35.560Z",
+                        "fieldData": {
+                          "name": "Colorful T-shirt - Default",
+                          "price": {
+                            "currency": "USD",
+                            "unit": "USD",
+                            "value": 2499
+                          },
+                          "slug": "colorful-t-shirt-default"
+                        },
+                        "id": "66072fb71b89448912e2681c",
+                        "lastPublished": "2023-03-17T18:47:35.560Z",
+                        "lastUpdated": "2023-03-17T18:47:35.560Z",
+                        "main-image": "https://rocketamp-sample-store.myshopify.com/cdn/shop/products/Gildan_2000_Antique_Cherry_Red_Front_1024x1024.jpg?v=1527232987",
+                        "sku-values": {
+                          "color": "red",
+                          "size": "small"
+                        }
+                      },
+                      "properties": {
+                        "cmsLocaleId": {
+                          "description": "Identifier for the locale of the CMS item",
+                          "example": "653ad57de882f528b32e810e",
+                          "readOnly": true,
+                          "type": "string"
+                        },
+                        "createdOn": {
+                          "description": "The date the Product was created",
+                          "example": "2023-03-17T18:47:35.560Z",
+                          "format": "date-time",
+                          "readOnly": true,
+                          "type": "string"
+                        },
+                        "fieldData": {
+                          "additionalProperties": {
+                            "description": "Custom fields for your SKU.",
+                            "type": "string"
+                          },
+                          "description": "Standard and Custom fields for a SKU",
+                          "properties": {
+                            "compare-at-price": {
+                              "description": "comparison price of SKU",
+                              "properties": {
+                                "unit": {
+                                  "description": "Currency of Item",
+                                  "example": "USD",
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "description": "Price of SKU",
+                                  "example": 100,
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "ec-sku-billing-method": {
+                              "description": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU",
+                              "enum": [
+                                "one-time",
+                                "subscription"
+                              ],
+                              "type": "string"
+                            },
+                            "ec-sku-subscription-plan": {
+                              "description": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU",
+                              "properties": {
+                                "frequency": {
+                                  "description": "Frequncy of billing within interval",
+                                  "example": 1,
+                                  "type": "number"
+                                },
+                                "interval": {
+                                  "description": "Interval of subscription renewal",
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month",
+                                    "year"
+                                  ],
+                                  "type": "string"
+                                },
+                                "plans": {
+                                  "items": {
+                                    "properties": {
+                                      "id": {
+                                        "description": "The unique identifier of the plan",
+                                        "type": "string"
+                                      },
+                                      "platform": {
+                                        "description": "The platform of the subscription plan",
+                                        "enum": [
+                                          "stripe"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "status": {
+                                        "description": "The status of the plan",
+                                        "enum": [
+                                          "active",
+                                          "inactive",
+                                          "canceled"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "readOnly": true,
+                                  "type": "array"
+                                },
+                                "trial": {
+                                  "description": "Number of days of a trial",
+                                  "example": 7,
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "main-image": {
+                              "description": "The URL for the main image of the SKU",
+                              "example": "https://www.example.com/image.jpg",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "Name of the Product",
+                              "example": "Blue T-shirt",
+                              "type": "string"
+                            },
+                            "price": {
+                              "description": "price of SKU",
+                              "properties": {
+                                "currency": {
+                                  "description": "Currency of Item (alternative representation)",
+                                  "example": "USD",
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "description": "Currency of Item",
+                                  "example": "USD",
+                                  "isRequired": true,
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "description": "Price of SKU",
+                                  "example": 2499,
+                                  "isRequired": true,
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "sku": {
+                              "description": "A unique identifier for the SKU",
+                              "example": "1234567890",
+                              "type": "string"
+                            },
+                            "sku-properties": {
+                              "description": "The properties of the SKU",
+                              "items": {
+                                "description": "A variant/option type for a SKU",
+                                "properties": {
+                                  "enum": {
+                                    "description": "The individual Product variants that are contained within the collection",
+                                    "items": {
+                                      "description": "Enumerated Product variants/Options for the SKU",
+                                      "properties": {
+                                        "id": {
+                                          "default": null,
+                                          "description": "Unique identifier for a Product variant/Option",
+                                          "examples": [
+                                            "royal-blue",
+                                            "crimson-red",
+                                            "forrest-green"
+                                          ],
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "Name of the Product variant/Option",
+                                          "examples": [
+                                            "Royal Blue",
+                                            "Crimson Red",
+                                            "Forrest Green"
+                                          ],
+                                          "type": "string"
+                                        },
+                                        "slug": {
+                                          "description": "Slug for the Product variant/Option in the Site URL structure",
+                                          "examples": [
+                                            "royal-blue",
+                                            "crimson-red",
+                                            "forrest-green"
+                                          ],
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name",
+                                        "slug"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "id": {
+                                    "default": null,
+                                    "description": "Unique identifier for a collection of Product Variants",
+                                    "example": "Color",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "Name of the collection of Product Variants",
+                                    "example": "Color",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "enum"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "sku-values": {
+                              "additionalProperties": {
+                                "type": "string"
+                              },
+                              "description": "A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (e.g. \"color\") and maps to its corresponding SKU Value ID (e.g. \"blue\"). This structure defines the specific variant combination for a SKU.\n",
+                              "example": {
+                                "color": "blue",
+                                "size": "small"
+                              },
+                              "type": "object"
+                            },
+                            "slug": {
+                              "description": "URL structure of the Product in your site.",
+                              "example": "t-shirt-blue",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "slug",
+                            "price"
+                          ],
+                          "type": "object"
+                        },
+                        "id": {
+                          "description": "Unique identifier for the Product",
+                          "example": "580e63fc8c9a982ac9b8b745",
+                          "format": "objectid",
+                          "readOnly": true,
+                          "type": "string"
+                        },
+                        "lastPublished": {
+                          "description": "The date the Product was last published",
+                          "example": "2023-03-17T18:47:35.560Z",
+                          "format": "date-time",
+                          "readOnly": true,
+                          "type": "string"
+                        },
+                        "lastUpdated": {
+                          "description": "The date the Product was last updated",
+                          "example": "2023-03-17T18:47:35.560Z",
+                          "format": "date-time",
+                          "readOnly": true,
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "skus"
+                ]
+              }
+            }
+          },
+          "description": "The SKUs to add",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "skus": {
+                      "items": {
+                        "description": "The SKU object",
+                        "example": {
+                          "cmsLocaleId": "653ad57de882f528b32e810e",
+                          "createdOn": "2023-03-17T18:47:35.560Z",
+                          "fieldData": {
+                            "name": "Colorful T-shirt - Default",
+                            "price": {
+                              "currency": "USD",
+                              "unit": "USD",
+                              "value": 2499
+                            },
+                            "slug": "colorful-t-shirt-default"
+                          },
+                          "id": "66072fb71b89448912e2681c",
+                          "lastPublished": "2023-03-17T18:47:35.560Z",
+                          "lastUpdated": "2023-03-17T18:47:35.560Z",
+                          "main-image": "https://rocketamp-sample-store.myshopify.com/cdn/shop/products/Gildan_2000_Antique_Cherry_Red_Front_1024x1024.jpg?v=1527232987",
+                          "sku-values": {
+                            "color": "red",
+                            "size": "small"
+                          }
+                        },
+                        "properties": {
+                          "cmsLocaleId": {
+                            "description": "Identifier for the locale of the CMS item",
+                            "example": "653ad57de882f528b32e810e",
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "createdOn": {
+                            "description": "The date the Product was created",
+                            "example": "2023-03-17T18:47:35.560Z",
+                            "format": "date-time",
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "fieldData": {
+                            "additionalProperties": {
+                              "description": "Custom fields for your SKU.",
+                              "type": "string"
+                            },
+                            "description": "Standard and Custom fields for a SKU",
+                            "properties": {
+                              "compare-at-price": {
+                                "description": "comparison price of SKU",
+                                "properties": {
+                                  "unit": {
+                                    "description": "Currency of Item",
+                                    "example": "USD",
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "description": "Price of SKU",
+                                    "example": 100,
+                                    "type": "number"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "ec-sku-billing-method": {
+                                "description": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU",
+                                "enum": [
+                                  "one-time",
+                                  "subscription"
+                                ],
+                                "type": "string"
+                              },
+                              "ec-sku-subscription-plan": {
+                                "description": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU",
+                                "properties": {
+                                  "frequency": {
+                                    "description": "Frequncy of billing within interval",
+                                    "example": 1,
+                                    "type": "number"
+                                  },
+                                  "interval": {
+                                    "description": "Interval of subscription renewal",
+                                    "enum": [
+                                      "day",
+                                      "week",
+                                      "month",
+                                      "year"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "plans": {
+                                    "items": {
+                                      "properties": {
+                                        "id": {
+                                          "description": "The unique identifier of the plan",
+                                          "type": "string"
+                                        },
+                                        "platform": {
+                                          "description": "The platform of the subscription plan",
+                                          "enum": [
+                                            "stripe"
+                                          ],
+                                          "type": "string"
+                                        },
+                                        "status": {
+                                          "description": "The status of the plan",
+                                          "enum": [
+                                            "active",
+                                            "inactive",
+                                            "canceled"
+                                          ],
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "readOnly": true,
+                                    "type": "array"
+                                  },
+                                  "trial": {
+                                    "description": "Number of days of a trial",
+                                    "example": 7,
+                                    "type": "number"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "main-image": {
+                                "description": "The URL for the main image of the SKU",
+                                "example": "https://www.example.com/image.jpg",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Name of the Product",
+                                "example": "Blue T-shirt",
+                                "type": "string"
+                              },
+                              "price": {
+                                "description": "price of SKU",
+                                "properties": {
+                                  "currency": {
+                                    "description": "Currency of Item (alternative representation)",
+                                    "example": "USD",
+                                    "type": "string"
+                                  },
+                                  "unit": {
+                                    "description": "Currency of Item",
+                                    "example": "USD",
+                                    "isRequired": true,
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "description": "Price of SKU",
+                                    "example": 2499,
+                                    "isRequired": true,
+                                    "type": "number"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "sku": {
+                                "description": "A unique identifier for the SKU",
+                                "example": "1234567890",
+                                "type": "string"
+                              },
+                              "sku-properties": {
+                                "description": "The properties of the SKU",
+                                "items": {
+                                  "description": "A variant/option type for a SKU",
+                                  "properties": {
+                                    "enum": {
+                                      "description": "The individual Product variants that are contained within the collection",
+                                      "items": {
+                                        "description": "Enumerated Product variants/Options for the SKU",
+                                        "properties": {
+                                          "id": {
+                                            "default": null,
+                                            "description": "Unique identifier for a Product variant/Option",
+                                            "examples": [
+                                              "royal-blue",
+                                              "crimson-red",
+                                              "forrest-green"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "description": "Name of the Product variant/Option",
+                                            "examples": [
+                                              "Royal Blue",
+                                              "Crimson Red",
+                                              "Forrest Green"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          "slug": {
+                                            "description": "Slug for the Product variant/Option in the Site URL structure",
+                                            "examples": [
+                                              "royal-blue",
+                                              "crimson-red",
+                                              "forrest-green"
+                                            ],
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "name",
+                                          "slug"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "id": {
+                                      "default": null,
+                                      "description": "Unique identifier for a collection of Product Variants",
+                                      "example": "Color",
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "Name of the collection of Product Variants",
+                                      "example": "Color",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "enum"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "sku-values": {
+                                "additionalProperties": {
+                                  "type": "string"
+                                },
+                                "description": "A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (e.g. \"color\") and maps to its corresponding SKU Value ID (e.g. \"blue\"). This structure defines the specific variant combination for a SKU.\n",
+                                "example": {
+                                  "color": "blue",
+                                  "size": "small"
+                                },
+                                "type": "object"
+                              },
+                              "slug": {
+                                "description": "URL structure of the Product in your site.",
+                                "example": "t-shirt-blue",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "slug",
+                              "price"
+                            ],
+                            "type": "object"
+                          },
+                          "id": {
+                            "description": "Unique identifier for the Product",
+                            "example": "580e63fc8c9a982ac9b8b745",
+                            "format": "objectid",
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "lastPublished": {
+                            "description": "The date the Product was last published",
+                            "example": "2023-03-17T18:47:35.560Z",
+                            "format": "date-time",
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "lastUpdated": {
+                            "description": "The date the Product was last updated",
+                            "example": "2023-03-17T18:47:35.560Z",
+                            "format": "date-time",
+                            "readOnly": true,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "skus"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request was successful"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "bad_request",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Bad Request: Request is malformed"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body was incorrectly formatted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "not_authorized",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Request not authorized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is invalid or does not have access to requested resource"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "missing_scopes",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "OAuthForbidden: You are missing the following scopes - components:write"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is valid, but is missing the required scopes."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "resource_not_found",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Requested resource not found: The site cannot be found"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Requested resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "ecommerce_not_enabled",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Ecommerce is not yet initialized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The site does not have ecommerce enabled."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "too_many_requests",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Too many requests"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Contains your current overall rate limit per minute",
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Contains the number of available requests remaining in the current minute",
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "internal_error",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "An Internal Error occurred"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "We had a problem with our server. Try again later."
+          }
+        },
+        "security": [
+          {
+            "OAuth2": [
+              "ecommerce:write"
+            ]
+          }
+        ],
+        "securitySchemes": {
+          "ApiKey": {
+            "scheme": "bearer",
+            "type": "http"
+          },
+          "OAuth2": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "https://webflow.com/oauth/authorize",
+                "scopes": {
+                  "assets:read": "read assets on the site",
+                  "assets:write": "write assets on a site",
+                  "authorized_user:read": "read details about the authorized user",
+                  "cms:read": "read collections and items for a site",
+                  "cms:write": "write to collections and items for a site",
+                  "comments:read": "read comments on the site",
+                  "comments:write": "write comments on the site",
+                  "components:read": "read component data",
+                  "components:write": "write component data",
+                  "custom_code:read": "read custom code on the site",
+                  "custom_code:write": "modify custom code on the site",
+                  "ecommerce:read": "read ecommerce data",
+                  "ecommerce:write": "edit ecommerce data",
+                  "forms:read": "read form data",
+                  "forms:write": "write form data",
+                  "pages:read": "read pages on the site",
+                  "pages:write": "write to pages on the site",
+                  "site_activity:read": "read site activity logs",
+                  "site_config:read": "read site configuration data",
+                  "site_config:write": "write site configuration data",
+                  "sites:read": "read sites on the site",
+                  "sites:write": "modify pages on the site",
+                  "users:read": "read users on the site",
+                  "users:write": "modify users on the site",
+                  "workspace:read": "read workspace resource data",
+                  "workspace:write": "write workspace resource data"
+                },
+                "tokenUrl": "https://api.webflow.com/oauth/token"
+              }
+            },
+            "type": "oauth2"
+          }
+        },
+        "securitySource": "operation"
+      }
+    },
+    "PATCH /sites/{site_id}/products/{product_id}/skus/{sku_id}": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "update-sku",
+        "parameters": [
+          {
+            "description": "Unique identifier for a Site",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "default": null,
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Unique identifier for a Product",
+            "example": "580e63fc8c9a982ac9b8b745",
+            "in": "path",
+            "name": "product_id",
+            "required": true,
+            "schema": {
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Unique identifier for a SKU",
+            "example": "5e8518516e147040726cc415",
+            "in": "path",
+            "name": "sku_id",
+            "required": true,
+            "schema": {
+              "format": "objectid",
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "The updated SKU",
+                "properties": {
+                  "publishStatus": {
+                    "default": "staging",
+                    "description": "Indicate whether your Product should be set as \"staging\" or \"live\"",
+                    "enum": [
+                      "staging",
+                      "live"
+                    ],
+                    "example": "staging",
+                    "type": "string"
+                  },
+                  "sku": {
+                    "description": "The SKU object",
+                    "example": {
+                      "cmsLocaleId": "653ad57de882f528b32e810e",
+                      "createdOn": "2023-03-17T18:47:35.560Z",
+                      "fieldData": {
+                        "name": "Colorful T-shirt - Default",
+                        "price": {
+                          "currency": "USD",
+                          "unit": "USD",
+                          "value": 2499
+                        },
+                        "slug": "colorful-t-shirt-default"
+                      },
+                      "id": "66072fb71b89448912e2681c",
+                      "lastPublished": "2023-03-17T18:47:35.560Z",
+                      "lastUpdated": "2023-03-17T18:47:35.560Z",
+                      "main-image": "https://rocketamp-sample-store.myshopify.com/cdn/shop/products/Gildan_2000_Antique_Cherry_Red_Front_1024x1024.jpg?v=1527232987",
+                      "sku-values": {
+                        "color": "red",
+                        "size": "small"
+                      }
+                    },
+                    "properties": {
+                      "cmsLocaleId": {
+                        "description": "Identifier for the locale of the CMS item",
+                        "example": "653ad57de882f528b32e810e",
+                        "readOnly": true,
+                        "type": "string"
+                      },
+                      "createdOn": {
+                        "description": "The date the Product was created",
+                        "example": "2023-03-17T18:47:35.560Z",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "type": "string"
+                      },
+                      "fieldData": {
+                        "additionalProperties": {
+                          "description": "Custom fields for your SKU.",
+                          "type": "string"
+                        },
+                        "description": "Standard and Custom fields for a SKU",
+                        "properties": {
+                          "compare-at-price": {
+                            "description": "comparison price of SKU",
+                            "properties": {
+                              "unit": {
+                                "description": "Currency of Item",
+                                "example": "USD",
+                                "type": "string"
+                              },
+                              "value": {
+                                "description": "Price of SKU",
+                                "example": 100,
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "ec-sku-billing-method": {
+                            "description": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU",
+                            "enum": [
+                              "one-time",
+                              "subscription"
+                            ],
+                            "type": "string"
+                          },
+                          "ec-sku-subscription-plan": {
+                            "description": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU",
+                            "properties": {
+                              "frequency": {
+                                "description": "Frequncy of billing within interval",
+                                "example": 1,
+                                "type": "number"
+                              },
+                              "interval": {
+                                "description": "Interval of subscription renewal",
+                                "enum": [
+                                  "day",
+                                  "week",
+                                  "month",
+                                  "year"
+                                ],
+                                "type": "string"
+                              },
+                              "plans": {
+                                "items": {
+                                  "properties": {
+                                    "id": {
+                                      "description": "The unique identifier of the plan",
+                                      "type": "string"
+                                    },
+                                    "platform": {
+                                      "description": "The platform of the subscription plan",
+                                      "enum": [
+                                        "stripe"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "status": {
+                                      "description": "The status of the plan",
+                                      "enum": [
+                                        "active",
+                                        "inactive",
+                                        "canceled"
+                                      ],
+                                      "type": "string"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "readOnly": true,
+                                "type": "array"
+                              },
+                              "trial": {
+                                "description": "Number of days of a trial",
+                                "example": 7,
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "main-image": {
+                            "description": "The URL for the main image of the SKU",
+                            "example": "https://www.example.com/image.jpg",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "Name of the Product",
+                            "example": "Blue T-shirt",
+                            "type": "string"
+                          },
+                          "price": {
+                            "description": "price of SKU",
+                            "properties": {
+                              "currency": {
+                                "description": "Currency of Item (alternative representation)",
+                                "example": "USD",
+                                "type": "string"
+                              },
+                              "unit": {
+                                "description": "Currency of Item",
+                                "example": "USD",
+                                "isRequired": true,
+                                "type": "string"
+                              },
+                              "value": {
+                                "description": "Price of SKU",
+                                "example": 2499,
+                                "isRequired": true,
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "sku": {
+                            "description": "A unique identifier for the SKU",
+                            "example": "1234567890",
+                            "type": "string"
+                          },
+                          "sku-properties": {
+                            "description": "The properties of the SKU",
+                            "items": {
+                              "description": "A variant/option type for a SKU",
+                              "properties": {
+                                "enum": {
+                                  "description": "The individual Product variants that are contained within the collection",
+                                  "items": {
+                                    "description": "Enumerated Product variants/Options for the SKU",
+                                    "properties": {
+                                      "id": {
+                                        "default": null,
+                                        "description": "Unique identifier for a Product variant/Option",
+                                        "examples": [
+                                          "royal-blue",
+                                          "crimson-red",
+                                          "forrest-green"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "description": "Name of the Product variant/Option",
+                                        "examples": [
+                                          "Royal Blue",
+                                          "Crimson Red",
+                                          "Forrest Green"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "slug": {
+                                        "description": "Slug for the Product variant/Option in the Site URL structure",
+                                        "examples": [
+                                          "royal-blue",
+                                          "crimson-red",
+                                          "forrest-green"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "name",
+                                      "slug"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                },
+                                "id": {
+                                  "default": null,
+                                  "description": "Unique identifier for a collection of Product Variants",
+                                  "example": "Color",
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "description": "Name of the collection of Product Variants",
+                                  "example": "Color",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "enum"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "sku-values": {
+                            "additionalProperties": {
+                              "type": "string"
+                            },
+                            "description": "A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (e.g. \"color\") and maps to its corresponding SKU Value ID (e.g. \"blue\"). This structure defines the specific variant combination for a SKU.\n",
+                            "example": {
+                              "color": "blue",
+                              "size": "small"
+                            },
+                            "type": "object"
+                          },
+                          "slug": {
+                            "description": "URL structure of the Product in your site.",
+                            "example": "t-shirt-blue",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "slug",
+                          "price"
+                        ],
+                        "type": "object"
+                      },
+                      "id": {
+                        "description": "Unique identifier for the Product",
+                        "example": "580e63fc8c9a982ac9b8b745",
+                        "format": "objectid",
+                        "readOnly": true,
+                        "type": "string"
+                      },
+                      "lastPublished": {
+                        "description": "The date the Product was last published",
+                        "example": "2023-03-17T18:47:35.560Z",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "type": "string"
+                      },
+                      "lastUpdated": {
+                        "description": "The date the Product was last updated",
+                        "example": "2023-03-17T18:47:35.560Z",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "sku"
+                ]
+              }
+            }
+          },
+          "description": "The SKU to update",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "The SKU object",
+                  "example": {
+                    "cmsLocaleId": "653ad57de882f528b32e810e",
+                    "createdOn": "2023-03-17T18:47:35.560Z",
+                    "fieldData": {
+                      "name": "Colorful T-shirt - Default",
+                      "price": {
+                        "currency": "USD",
+                        "unit": "USD",
+                        "value": 2499
+                      },
+                      "slug": "colorful-t-shirt-default"
+                    },
+                    "id": "66072fb71b89448912e2681c",
+                    "lastPublished": "2023-03-17T18:47:35.560Z",
+                    "lastUpdated": "2023-03-17T18:47:35.560Z",
+                    "main-image": "https://rocketamp-sample-store.myshopify.com/cdn/shop/products/Gildan_2000_Antique_Cherry_Red_Front_1024x1024.jpg?v=1527232987",
+                    "sku-values": {
+                      "color": "red",
+                      "size": "small"
+                    }
+                  },
+                  "properties": {
+                    "cmsLocaleId": {
+                      "description": "Identifier for the locale of the CMS item",
+                      "example": "653ad57de882f528b32e810e",
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "createdOn": {
+                      "description": "The date the Product was created",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-time",
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "fieldData": {
+                      "additionalProperties": {
+                        "description": "Custom fields for your SKU.",
+                        "type": "string"
+                      },
+                      "description": "Standard and Custom fields for a SKU",
+                      "properties": {
+                        "compare-at-price": {
+                          "description": "comparison price of SKU",
+                          "properties": {
+                            "unit": {
+                              "description": "Currency of Item",
+                              "example": "USD",
+                              "type": "string"
+                            },
+                            "value": {
+                              "description": "Price of SKU",
+                              "example": 100,
+                              "type": "number"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "ec-sku-billing-method": {
+                          "description": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU",
+                          "enum": [
+                            "one-time",
+                            "subscription"
+                          ],
+                          "type": "string"
+                        },
+                        "ec-sku-subscription-plan": {
+                          "description": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU",
+                          "properties": {
+                            "frequency": {
+                              "description": "Frequncy of billing within interval",
+                              "example": 1,
+                              "type": "number"
+                            },
+                            "interval": {
+                              "description": "Interval of subscription renewal",
+                              "enum": [
+                                "day",
+                                "week",
+                                "month",
+                                "year"
+                              ],
+                              "type": "string"
+                            },
+                            "plans": {
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "description": "The unique identifier of the plan",
+                                    "type": "string"
+                                  },
+                                  "platform": {
+                                    "description": "The platform of the subscription plan",
+                                    "enum": [
+                                      "stripe"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "status": {
+                                    "description": "The status of the plan",
+                                    "enum": [
+                                      "active",
+                                      "inactive",
+                                      "canceled"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "readOnly": true,
+                              "type": "array"
+                            },
+                            "trial": {
+                              "description": "Number of days of a trial",
+                              "example": 7,
+                              "type": "number"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "main-image": {
+                          "description": "The URL for the main image of the SKU",
+                          "example": "https://www.example.com/image.jpg",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Name of the Product",
+                          "example": "Blue T-shirt",
+                          "type": "string"
+                        },
+                        "price": {
+                          "description": "price of SKU",
+                          "properties": {
+                            "currency": {
+                              "description": "Currency of Item (alternative representation)",
+                              "example": "USD",
+                              "type": "string"
+                            },
+                            "unit": {
+                              "description": "Currency of Item",
+                              "example": "USD",
+                              "isRequired": true,
+                              "type": "string"
+                            },
+                            "value": {
+                              "description": "Price of SKU",
+                              "example": 2499,
+                              "isRequired": true,
+                              "type": "number"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "sku": {
+                          "description": "A unique identifier for the SKU",
+                          "example": "1234567890",
+                          "type": "string"
+                        },
+                        "sku-properties": {
+                          "description": "The properties of the SKU",
+                          "items": {
+                            "description": "A variant/option type for a SKU",
+                            "properties": {
+                              "enum": {
+                                "description": "The individual Product variants that are contained within the collection",
+                                "items": {
+                                  "description": "Enumerated Product variants/Options for the SKU",
+                                  "properties": {
+                                    "id": {
+                                      "default": null,
+                                      "description": "Unique identifier for a Product variant/Option",
+                                      "examples": [
+                                        "royal-blue",
+                                        "crimson-red",
+                                        "forrest-green"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "Name of the Product variant/Option",
+                                      "examples": [
+                                        "Royal Blue",
+                                        "Crimson Red",
+                                        "Forrest Green"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "slug": {
+                                      "description": "Slug for the Product variant/Option in the Site URL structure",
+                                      "examples": [
+                                        "royal-blue",
+                                        "crimson-red",
+                                        "forrest-green"
+                                      ],
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "slug"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "id": {
+                                "default": null,
+                                "description": "Unique identifier for a collection of Product Variants",
+                                "example": "Color",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Name of the collection of Product Variants",
+                                "example": "Color",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "enum"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "sku-values": {
+                          "additionalProperties": {
+                            "type": "string"
+                          },
+                          "description": "A mapping between SKU properties and their values, represented as key-value pairs. Each key represents a SKU Property ID (e.g. \"color\") and maps to its corresponding SKU Value ID (e.g. \"blue\"). This structure defines the specific variant combination for a SKU.\n",
+                          "example": {
+                            "color": "blue",
+                            "size": "small"
+                          },
+                          "type": "object"
+                        },
+                        "slug": {
+                          "description": "URL structure of the Product in your site.",
+                          "example": "t-shirt-blue",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "slug",
+                        "price"
+                      ],
+                      "type": "object"
+                    },
+                    "id": {
+                      "description": "Unique identifier for the Product",
+                      "example": "580e63fc8c9a982ac9b8b745",
+                      "format": "objectid",
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "lastPublished": {
+                      "description": "The date the Product was last published",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-time",
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "lastUpdated": {
+                      "description": "The date the Product was last updated",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-time",
+                      "readOnly": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "lastPublished",
+                    "lastUpdated",
+                    "createdOn",
+                    "fieldData"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request was successful"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "bad_request",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Bad Request: Request is malformed"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body was incorrectly formatted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "not_authorized",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Request not authorized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is invalid or does not have access to requested resource"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "missing_scopes",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "OAuthForbidden: You are missing the following scopes - components:write"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is valid, but is missing the required scopes."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "resource_not_found",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Requested resource not found: The site cannot be found"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Requested resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "ecommerce_not_enabled",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Ecommerce is not yet initialized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The site does not have ecommerce enabled."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "too_many_requests",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Too many requests"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Contains your current overall rate limit per minute",
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Contains the number of available requests remaining in the current minute",
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "internal_error",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "An Internal Error occurred"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "We had a problem with our server. Try again later."
+          }
+        },
+        "security": [
+          {
+            "OAuth2": [
+              "ecommerce:write"
+            ]
+          }
+        ],
+        "securitySchemes": {
+          "ApiKey": {
+            "scheme": "bearer",
+            "type": "http"
+          },
+          "OAuth2": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "https://webflow.com/oauth/authorize",
+                "scopes": {
+                  "assets:read": "read assets on the site",
+                  "assets:write": "write assets on a site",
+                  "authorized_user:read": "read details about the authorized user",
+                  "cms:read": "read collections and items for a site",
+                  "cms:write": "write to collections and items for a site",
+                  "comments:read": "read comments on the site",
+                  "comments:write": "write comments on the site",
+                  "components:read": "read component data",
+                  "components:write": "write component data",
+                  "custom_code:read": "read custom code on the site",
+                  "custom_code:write": "modify custom code on the site",
+                  "ecommerce:read": "read ecommerce data",
+                  "ecommerce:write": "edit ecommerce data",
+                  "forms:read": "read form data",
+                  "forms:write": "write form data",
+                  "pages:read": "read pages on the site",
+                  "pages:write": "write to pages on the site",
+                  "site_activity:read": "read site activity logs",
+                  "site_config:read": "read site configuration data",
+                  "site_config:write": "write site configuration data",
+                  "sites:read": "read sites on the site",
+                  "sites:write": "modify pages on the site",
+                  "users:read": "read users on the site",
+                  "users:write": "modify users on the site",
+                  "workspace:read": "read workspace resource data",
+                  "workspace:write": "write workspace resource data"
+                },
+                "tokenUrl": "https://api.webflow.com/oauth/token"
+              }
+            },
+            "type": "oauth2"
+          }
+        },
+        "securitySource": "operation"
+      }
+    }
+  }
+}

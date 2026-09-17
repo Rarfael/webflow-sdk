@@ -40,21 +40,7 @@ const utility_1 = require("../../utility");
         const params = {};
         const query = {};
         if (setup.live) {
-            const listResult = await client.direct({
-                path: 'sites',
-                method: 'GET',
-                params: {},
-            });
-            (0, node_assert_1.default)(listResult.ok && listResult.status >= 200 && listResult.status < 300, 'Live list discovery failed');
-            const listArr = unwrapListData(listResult.data);
-            if (null == listArr || listArr.length === 0) {
-                throw new Error('Live load blocked: discovery returned no entities');
-            }
-            const candidateId = listArr[0]?.id ?? listArr[0]?.id;
-            if (null == candidateId) {
-                throw new Error('Live load blocked: discovery returned no usable identity');
-            }
-            params.id = candidateId;
+            params.id = "580e63e98c9a982ac9b8b741";
         }
         else {
             params.id = 'direct01';
@@ -96,11 +82,19 @@ const utility_1 = require("../../utility");
         const setup = directSetup([{ id: 'direct01' }, { id: 'direct02' }]);
         if ((0, utility_1.maybeSkipControl)(t, 'direct', 'direct-list-site', setup.live))
             return;
+        if ((0, utility_1.skipIfMissingIds)(t, setup, ["site01"]))
+            return;
         const { client, calls } = setup;
         const params = {};
         const query = {};
+        if (setup.live) {
+            params.id = setup.idmap['site01'];
+        }
+        else {
+            params.id = 'direct01';
+        }
         const result = await client.direct({
-            path: 'sites',
+            path: 'sites/{id}/custom_domains',
             method: 'GET',
             params,
             query,
@@ -127,6 +121,7 @@ const utility_1 = require("../../utility");
             (0, node_assert_1.default)(listArr.length === 2);
             (0, node_assert_1.default)(calls.length === 1);
             (0, node_assert_1.default)(calls[0].init.method === 'GET');
+            (0, node_assert_1.default)(calls[0].url.includes('direct01'));
         }
     });
 });

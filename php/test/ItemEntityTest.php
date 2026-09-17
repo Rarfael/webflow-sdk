@@ -62,7 +62,7 @@ class ItemEntityTest extends TestCase
         $setup = item_basic_setup(null);
         // Per-op sdk-test-control.json skip.
         $_live = !empty($setup["live"]);
-        foreach (["list", "load"] as $_op) {
+        foreach (["create", "list", "update", "load", "remove"] as $_op) {
             [$_shouldSkip, $_reason] = Runner::is_control_skipped("entityOp", "item." . $_op, $_live ? "live" : "unit");
             if ($_shouldSkip) {
                 $this->markTestSkipped($_reason ?? "skipped via sdk-test-control.json");
@@ -77,22 +77,44 @@ class ItemEntityTest extends TestCase
         }
         $client = $setup["client"];
 
-        // Bootstrap entity data from existing test data.
-        $item_ref01_data_raw = Vs::items(Helpers::to_map(
-            Vs::getpath($setup["data"], "existing.item")));
-        $item_ref01_data = null;
-        if (count($item_ref01_data_raw) > 0) {
-            $item_ref01_data = Helpers::to_map($item_ref01_data_raw[0][1]);
-        }
+        // CREATE
+        $item_ref01_ent = $client->Item(null);
+        $item_ref01_data = Helpers::to_map(Vs::getprop(
+            Vs::getpath($setup["data"], "new.item"), "item_ref01"));
+        $item_ref01_data["collection_id"] = $setup["idmap"]["collection01"];
+
+        $item_ref01_data_result = $item_ref01_ent->create($item_ref01_data, null);
+        $item_ref01_data = Helpers::to_map(is_object($item_ref01_data_result) && method_exists($item_ref01_data_result, 'data_get') ? $item_ref01_data_result->data_get() : $item_ref01_data_result);
+        $this->assertNotNull($item_ref01_data);
+        $this->assertNotNull($item_ref01_data["id"]);
 
         // LIST
-        $item_ref01_ent = $client->Item(null);
         $item_ref01_match = [
             "collection_id" => $setup["idmap"]["collection01"],
         ];
 
         $item_ref01_list_result = $item_ref01_ent->list($item_ref01_match, null);
         $this->assertIsArray($item_ref01_list_result);
+
+        $found_item = sdk_select(
+            Runner::entity_list_to_data($item_ref01_list_result),
+            ["id" => $item_ref01_data["id"]]);
+        $this->assertNotEmpty($found_item);
+
+        // UPDATE
+        $item_ref01_data_up0_up = [
+            "id" => $item_ref01_data["id"],
+        ];
+
+        $item_ref01_markdef_up0_name = "cmsLocaleId";
+        $item_ref01_markdef_up0_value = "Mark01-item_ref01_" . $setup["now"];
+        $item_ref01_data_up0_up[$item_ref01_markdef_up0_name] = $item_ref01_markdef_up0_value;
+
+        $item_ref01_resdata_up0_result = $item_ref01_ent->update($item_ref01_data_up0_up, null);
+        $item_ref01_resdata_up0 = Helpers::to_map(is_object($item_ref01_resdata_up0_result) && method_exists($item_ref01_resdata_up0_result, 'data_get') ? $item_ref01_resdata_up0_result->data_get() : $item_ref01_resdata_up0_result);
+        $this->assertNotNull($item_ref01_resdata_up0);
+        $this->assertEquals($item_ref01_resdata_up0["id"], $item_ref01_data_up0_up["id"]);
+        $this->assertEquals($item_ref01_resdata_up0[$item_ref01_markdef_up0_name], $item_ref01_markdef_up0_value);
 
         // LOAD
         $item_ref01_match_dt0 = [
@@ -102,6 +124,25 @@ class ItemEntityTest extends TestCase
         $item_ref01_data_dt0_load_result = Helpers::to_map(is_object($item_ref01_data_dt0_loaded) && method_exists($item_ref01_data_dt0_loaded, 'data_get') ? $item_ref01_data_dt0_loaded->data_get() : $item_ref01_data_dt0_loaded);
         $this->assertNotNull($item_ref01_data_dt0_load_result);
         $this->assertEquals($item_ref01_data_dt0_load_result["id"], $item_ref01_data["id"]);
+
+        // REMOVE
+        $item_ref01_match_rm0 = [
+            "id" => $item_ref01_data["id"],
+        ];
+        $item_ref01_ent->remove($item_ref01_match_rm0, null);
+
+        // LIST
+        $item_ref01_match_rt0 = [
+            "collection_id" => $setup["idmap"]["collection01"],
+        ];
+
+        $item_ref01_list_rt0_result = $item_ref01_ent->list($item_ref01_match_rt0, null);
+        $this->assertIsArray($item_ref01_list_rt0_result);
+
+        $not_found_item = sdk_select(
+            Runner::entity_list_to_data($item_ref01_list_rt0_result),
+            ["id" => $item_ref01_data["id"]]);
+        $this->assertEmpty($not_found_item);
 
     }
 }

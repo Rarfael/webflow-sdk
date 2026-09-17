@@ -27,11 +27,11 @@ Tool-call arguments (what an agent sends):
 
 ```jsonc
 // webflow_list: first page of records
-{ "entity": "collection" }
-{ "entity": "collection", "query": { } }
+{ "entity": "analyze" }
+{ "entity": "analyze", "query": { } }
 
 // webflow_load: one record by id
-{ "entity": "collection", "query": { "id": 1 } }
+{ "entity": "asset", "query": { "id": 1 } }
 ```
 
 > The rest of this guide follows the [Diátaxis](https://diataxis.fr) framework:
@@ -60,8 +60,8 @@ Tool-call arguments (what an agent sends):
    ```
 
 4. **Restart Claude Code.** The `webflow_list` and `webflow_load` tools now appear
-   in new sessions. Ask the agent to *"list collection using webflow"*
-   and it calls `webflow_list` with `{"entity":"collection"}`.
+   in new sessions. Ask the agent to *"list analyze using webflow"*
+   and it calls `webflow_list` with `{"entity":"analyze"}`.
 
 ## How-to guides
 
@@ -92,7 +92,7 @@ Args: `entity` (required), `query` (optional filter map). Returns the first
 page of records as JSON:
 
 ```jsonc
-{ "entity": "collection" }
+{ "entity": "analyze" }
 ```
 
 ### Call the `webflow_load` tool
@@ -101,7 +101,7 @@ Args: `entity` (required), `query` = `{"id":N}` (required). Returns the single
 record as JSON:
 
 ```jsonc
-{ "entity": "collection", "query": { "id": 1 } }
+{ "entity": "asset", "query": { "id": 1 } }
 ```
 
 ### Cross-compile release binaries
@@ -129,7 +129,7 @@ Both tools take the same argument object:
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `entity` | string | One of the 3 supported entities (see below). |
+| `entity` | string | One of the 21 supported entities (see below). |
 | `query` | object | Optional match map. `{"id":N}` for load; omit or `{}` for list. |
 
 JSON schemas are emitted by the SDK from the `Args` struct's `json` /
@@ -151,9 +151,9 @@ JSON schemas are emitted by the SDK from the `Args` struct's `json` /
 
 ### Entities
 
-The 3 entities valid as the `entity` argument:
+The 21 entities valid as the `entity` argument:
 
-collection | item | site
+analyze | asset | asset_folder | collection | comment | component | custom_code | custom_font | form | inventory | item | meta | order | page | product | products__skus | setting | site | site_activity | webhook | workspce_audit_log
 
 ### Smoke test via HTTP (raw JSON-RPC)
 
@@ -173,7 +173,7 @@ curl -sN -X POST http://localhost:18080 \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -H "Mcp-Session-Id: $SESSION" \
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"webflow_load","arguments":{"entity":"collection","query":{"id":1}}}}'
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"webflow_load","arguments":{"entity":"asset","query":{"id":1}}}}'
 ```
 
 ## Explanation

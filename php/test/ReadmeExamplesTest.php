@@ -40,9 +40,27 @@ class ReadmeExamplesTest extends TestCase
 
     // Entity accessor (\$client->Name()) => fixture storage key (lowercase name).
     private const ENTITIES = [
+        "Analyze" => "analyze",
+        "Asset" => "asset",
+        "AssetFolder" => "asset_folder",
         "Collection" => "collection",
+        "Comment" => "comment",
+        "Component" => "component",
+        "CustomCode" => "custom_code",
+        "CustomFont" => "custom_font",
+        "Form" => "form",
+        "Inventory" => "inventory",
         "Item" => "item",
+        "Meta" => "meta",
+        "Order" => "order",
+        "Page" => "page",
+        "Product" => "product",
+        "ProductsSkus" => "products__skus",
+        "Setting" => "setting",
         "Site" => "site",
+        "SiteActivity" => "site_activity",
+        "Webhook" => "webhook",
+        "WorkspceAuditLog" => "workspce_audit_log",
     ];
 
     // Documented SDK method names — used only to recognise the NARROW

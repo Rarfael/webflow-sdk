@@ -4,21 +4,33 @@
 main: {
   kit: {
     info: {
-      description: "Read Webflow sites, their CMS collections, and collection items."
+      contact: {
+        email: "developers@webflow.com"
+        name: "Webflow Developer Relations"
+        url: "https://developers.webflow.com"
+      }
+      description: "Webflow's Data API v2"
+      license: {
+        name: "MIT"
+        url: "https://opensource.org/licenses/MIT"
+      }
       security: {
         in: "header"
         name: "Authorization"
         prefix: "Bearer"
-        scheme: "bearerAuth"
-        type: "http"
+        scheme: "OAuth2"
+        type: "oauth2"
       }
       servers: [
         {
+          description: "Webflow API v2"
           url: "https://api.webflow.com/v2"
+          "x-fern-server-name": "Data API"
         }
       ]
-      summary: "Read Webflow sites, their CMS collections, and collection items."
-      title: "Webflow Sites/Collections/Items API"
+      summary: "Webflow's Data API v2"
+      termsOfService: "https://webflow.com/legal/terms"
+      title: "Data API"
       version: "2.0.0"
       website: "https://webflow.com"
     }

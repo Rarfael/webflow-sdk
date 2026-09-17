@@ -1,0 +1,85 @@
+# BasicCommentFlow
+
+main: kit: flow: BasicCommentFlow:
+{
+  entity: "comment",
+  kind: "basic",
+  name: "BasicCommentFlow",
+  step: [
+    {
+      input: {
+        ref: "comment_ref01"
+      }
+
+      match: {
+        comment_thread_id: "comment_thread01",
+        site_id: "site01"
+      }
+
+      op: "create"
+    }
+
+    {
+      match: {
+        site_id: "site01"
+      }
+
+      op: "list",
+      valid: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "comment_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      data: {
+        site_id: "site01"
+      }
+
+      input: {
+        ref: "comment_ref01",
+        srcdatavar: "comment_ref01_data",
+        suffix: "_up0",
+        textfield: "breakpoint"
+      }
+
+      op: "update",
+      spec: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-comment_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      input: {
+        ref: "comment_ref01",
+        srcdatavar: "comment_ref01_data",
+        suffix: "_dt0"
+      }
+
+      match: {
+        id: "comment01",
+        site_id: "site01"
+      }
+
+      op: "load",
+      valid: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-comment_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicCommentFlow"
+}

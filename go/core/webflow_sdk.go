@@ -338,11 +338,83 @@ func (sdk *WebflowSDK) Graphql(
 }
 
 
+// Analyze returns a Analyze entity bound to this client.
+// Idiomatic usage: client.Analyze(nil).List(nil, nil) or
+// client.Analyze(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Analyze(data map[string]any) WebflowEntity {
+	return NewAnalyzeEntityFunc(sdk, data)
+}
+
+
+// Asset returns a Asset entity bound to this client.
+// Idiomatic usage: client.Asset(nil).List(nil, nil) or
+// client.Asset(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Asset(data map[string]any) WebflowEntity {
+	return NewAssetEntityFunc(sdk, data)
+}
+
+
+// AssetFolder returns a AssetFolder entity bound to this client.
+// Idiomatic usage: client.AssetFolder(nil).List(nil, nil) or
+// client.AssetFolder(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) AssetFolder(data map[string]any) WebflowEntity {
+	return NewAssetFolderEntityFunc(sdk, data)
+}
+
+
 // Collection returns a Collection entity bound to this client.
 // Idiomatic usage: client.Collection(nil).List(nil, nil) or
 // client.Collection(nil).Load(map[string]any{"id": ...}, nil).
 func (sdk *WebflowSDK) Collection(data map[string]any) WebflowEntity {
 	return NewCollectionEntityFunc(sdk, data)
+}
+
+
+// Comment returns a Comment entity bound to this client.
+// Idiomatic usage: client.Comment(nil).List(nil, nil) or
+// client.Comment(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Comment(data map[string]any) WebflowEntity {
+	return NewCommentEntityFunc(sdk, data)
+}
+
+
+// Component returns a Component entity bound to this client.
+// Idiomatic usage: client.Component(nil).List(nil, nil) or
+// client.Component(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Component(data map[string]any) WebflowEntity {
+	return NewComponentEntityFunc(sdk, data)
+}
+
+
+// CustomCode returns a CustomCode entity bound to this client.
+// Idiomatic usage: client.CustomCode(nil).List(nil, nil) or
+// client.CustomCode(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) CustomCode(data map[string]any) WebflowEntity {
+	return NewCustomCodeEntityFunc(sdk, data)
+}
+
+
+// CustomFont returns a CustomFont entity bound to this client.
+// Idiomatic usage: client.CustomFont(nil).List(nil, nil) or
+// client.CustomFont(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) CustomFont(data map[string]any) WebflowEntity {
+	return NewCustomFontEntityFunc(sdk, data)
+}
+
+
+// Form returns a Form entity bound to this client.
+// Idiomatic usage: client.Form(nil).List(nil, nil) or
+// client.Form(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Form(data map[string]any) WebflowEntity {
+	return NewFormEntityFunc(sdk, data)
+}
+
+
+// Inventory returns a Inventory entity bound to this client.
+// Idiomatic usage: client.Inventory(nil).List(nil, nil) or
+// client.Inventory(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Inventory(data map[string]any) WebflowEntity {
+	return NewInventoryEntityFunc(sdk, data)
 }
 
 
@@ -354,11 +426,83 @@ func (sdk *WebflowSDK) Item(data map[string]any) WebflowEntity {
 }
 
 
+// Meta returns a Meta entity bound to this client.
+// Idiomatic usage: client.Meta(nil).List(nil, nil) or
+// client.Meta(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Meta(data map[string]any) WebflowEntity {
+	return NewMetaEntityFunc(sdk, data)
+}
+
+
+// Order returns a Order entity bound to this client.
+// Idiomatic usage: client.Order(nil).List(nil, nil) or
+// client.Order(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Order(data map[string]any) WebflowEntity {
+	return NewOrderEntityFunc(sdk, data)
+}
+
+
+// Page returns a Page entity bound to this client.
+// Idiomatic usage: client.Page(nil).List(nil, nil) or
+// client.Page(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Page(data map[string]any) WebflowEntity {
+	return NewPageEntityFunc(sdk, data)
+}
+
+
+// Product returns a Product entity bound to this client.
+// Idiomatic usage: client.Product(nil).List(nil, nil) or
+// client.Product(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Product(data map[string]any) WebflowEntity {
+	return NewProductEntityFunc(sdk, data)
+}
+
+
+// ProductsSkus returns a ProductsSkus entity bound to this client.
+// Idiomatic usage: client.ProductsSkus(nil).List(nil, nil) or
+// client.ProductsSkus(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) ProductsSkus(data map[string]any) WebflowEntity {
+	return NewProductsSkusEntityFunc(sdk, data)
+}
+
+
+// Setting returns a Setting entity bound to this client.
+// Idiomatic usage: client.Setting(nil).List(nil, nil) or
+// client.Setting(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Setting(data map[string]any) WebflowEntity {
+	return NewSettingEntityFunc(sdk, data)
+}
+
+
 // Site returns a Site entity bound to this client.
 // Idiomatic usage: client.Site(nil).List(nil, nil) or
 // client.Site(nil).Load(map[string]any{"id": ...}, nil).
 func (sdk *WebflowSDK) Site(data map[string]any) WebflowEntity {
 	return NewSiteEntityFunc(sdk, data)
+}
+
+
+// SiteActivity returns a SiteActivity entity bound to this client.
+// Idiomatic usage: client.SiteActivity(nil).List(nil, nil) or
+// client.SiteActivity(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) SiteActivity(data map[string]any) WebflowEntity {
+	return NewSiteActivityEntityFunc(sdk, data)
+}
+
+
+// Webhook returns a Webhook entity bound to this client.
+// Idiomatic usage: client.Webhook(nil).List(nil, nil) or
+// client.Webhook(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) Webhook(data map[string]any) WebflowEntity {
+	return NewWebhookEntityFunc(sdk, data)
+}
+
+
+// WorkspceAuditLog returns a WorkspceAuditLog entity bound to this client.
+// Idiomatic usage: client.WorkspceAuditLog(nil).List(nil, nil) or
+// client.WorkspceAuditLog(nil).Load(map[string]any{"id": ...}, nil).
+func (sdk *WebflowSDK) WorkspceAuditLog(data map[string]any) WebflowEntity {
+	return NewWorkspceAuditLogEntityFunc(sdk, data)
 }
 
 

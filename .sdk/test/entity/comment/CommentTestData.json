@@ -1,0 +1,4234 @@
+{
+  "existing": {
+    "comment": {
+      "COMMENT00": {
+        "author": {},
+        "breakpoint": "s8d",
+        "content": "s8e",
+        "createdOn": "s8f",
+        "id": "COMMENT00",
+        "isResolved": false,
+        "itemId": "s92",
+        "lastUpdated": "s93",
+        "localeId": "s94",
+        "mentionedUsers": [],
+        "pageId": "s96",
+        "resolved": false,
+        "siteId": "s98",
+        "url": "s99",
+        "site_id": "SITE01"
+      },
+      "COMMENT01": {
+        "author": {},
+        "breakpoint": "s119",
+        "content": "s11a",
+        "createdOn": "s11b",
+        "id": "COMMENT01",
+        "isResolved": false,
+        "itemId": "s11e",
+        "lastUpdated": "s11f",
+        "localeId": "s120",
+        "mentionedUsers": [],
+        "pageId": "s122",
+        "resolved": false,
+        "siteId": "s124",
+        "url": "s125",
+        "site_id": "SITE01"
+      },
+      "COMMENT02": {
+        "author": {},
+        "breakpoint": "s1a5",
+        "content": "s1a6",
+        "createdOn": "s1a7",
+        "id": "COMMENT02",
+        "isResolved": false,
+        "itemId": "s1aa",
+        "lastUpdated": "s1ab",
+        "localeId": "s1ac",
+        "mentionedUsers": [],
+        "pageId": "s1ae",
+        "resolved": false,
+        "siteId": "s1b0",
+        "url": "s1b1",
+        "site_id": "SITE01"
+      }
+    }
+  },
+  "new": {
+    "comment": {
+      "comment_ref01": {
+        "author": {},
+        "breakpoint": "s231",
+        "content": "s232",
+        "createdOn": "s233",
+        "isResolved": false,
+        "itemId": "s236",
+        "lastUpdated": "s237",
+        "localeId": "s238",
+        "mentionedUsers": [],
+        "pageId": "s23a",
+        "resolved": false,
+        "siteId": "s23c",
+        "url": "s23d"
+      }
+    }
+  },
+  "requests": {
+    "POST /sites/{site_id}/comments/{comment_thread_id}/replies": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "create-comment-reply",
+        "parameters": [
+          {
+            "description": "Unique identifier for a Site",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "default": null,
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Unique identifier for a Comment Thread",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "comment_thread_id",
+            "required": true,
+            "schema": {
+              "format": "objectid",
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "The request body for creating a comment reply",
+                "properties": {
+                  "content": {
+                    "description": "The text content of the reply. To @mention a user, include their user ID in double square brackets, as in `[[userId]]`.\n",
+                    "example": "Thanks for the feedback [[6287ec36a841b25637c663df]]!",
+                    "maxLength": 2040,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "content"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "description": "The content of the reply",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "CreateCommentReply": {
+                    "summary": "Example created comment reply",
+                    "value": {
+                      "author": {
+                        "email": "ford.prefect@heartofgold.spaceship",
+                        "id": "6287ec36a841b25637c663df",
+                        "name": "Ford Prefect"
+                      },
+                      "breakpoint": "main",
+                      "commentId": "679d2ddb5196117ad04d1ffd",
+                      "content": "Thanks for the feedback [[6287ec36a841b25637c663df]]!",
+                      "createdOn": "2025-01-31T20:08:59.759Z",
+                      "id": "679d2ddb5196117ad04d1ffa",
+                      "isResolved": false,
+                      "lastUpdated": "2025-01-31T20:08:59.759Z",
+                      "mentionedUsers": [
+                        {
+                          "email": "arthur.dent@heartofgold.spaceship",
+                          "id": "6287ec36a841b25637c663df",
+                          "name": "Arthur Dent"
+                        }
+                      ],
+                      "pageId": "679826b3b20b045e176bc4bc",
+                      "siteId": "679826b3b20b045e176bc4b5"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "A comment thread represents a conversation between users on a specific page. Each comment thread has a unique identifier and can contain multiple comments.\n",
+                  "properties": {
+                    "author": {
+                      "example": {
+                        "email": "email",
+                        "id": "6287ec36a841b25637c663df",
+                        "name": "name"
+                      },
+                      "properties": {
+                        "email": {
+                          "description": "Email of the author",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "The unique identifier of the author",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Name of the author",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "breakpoint": {
+                      "description": "The breakpoint the comment was left on",
+                      "example": "main",
+                      "type": "string"
+                    },
+                    "commentId": {
+                      "description": "The comment reply unique identifier",
+                      "example": "679d2ddb5196117ad04d1ff8",
+                      "type": "string"
+                    },
+                    "content": {
+                      "description": "The content of the comment reply",
+                      "example": "This is a comment reply",
+                      "type": "string"
+                    },
+                    "createdOn": {
+                      "description": "The date the item was created",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-string",
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "Unique identifier for the comment thread",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "isResolved": {
+                      "default": false,
+                      "description": "Boolean determining if the comment thread is resolved",
+                      "type": "boolean"
+                    },
+                    "lastUpdated": {
+                      "description": "The date the item was last updated",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-string",
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "localeId": {
+                      "description": "The locale unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "mentionedUsers": {
+                      "description": "List of mentioned users is an empty array until email notifications are sent.",
+                      "items": {
+                        "example": {
+                          "email": "arthur.dent@example.com",
+                          "id": "6287ec36a841b25637c663df",
+                          "name": "Arthur Dent"
+                        },
+                        "properties": {
+                          "email": {
+                            "description": "Email of the user",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "The unique identifier of the mentioned user",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "Name of the  User",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "email",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "pageId": {
+                      "description": "The page unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "siteId": {
+                      "description": "The site unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "commentId",
+                    "siteId",
+                    "pageId",
+                    "breakpoint",
+                    "content",
+                    "isResolved",
+                    "author",
+                    "lastUpdated",
+                    "createdOn"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Reply created successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "bad_request",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Bad Request: Request is malformed"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body was incorrectly formatted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "not_authorized",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Request not authorized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is invalid or does not have access to requested resource"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "resource_not_found",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Requested resource not found: The site cannot be found"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Requested resource not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "too_many_requests",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Too many requests"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Contains your current overall rate limit per minute",
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Contains the number of available requests remaining in the current minute",
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "internal_error",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "An Internal Error occurred"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "We had a problem with our server. Try again later."
+          }
+        },
+        "security": [
+          {
+            "OAuth2": [
+              "comments:write"
+            ]
+          }
+        ],
+        "securitySchemes": {
+          "ApiKey": {
+            "scheme": "bearer",
+            "type": "http"
+          },
+          "OAuth2": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "https://webflow.com/oauth/authorize",
+                "scopes": {
+                  "assets:read": "read assets on the site",
+                  "assets:write": "write assets on a site",
+                  "authorized_user:read": "read details about the authorized user",
+                  "cms:read": "read collections and items for a site",
+                  "cms:write": "write to collections and items for a site",
+                  "comments:read": "read comments on the site",
+                  "comments:write": "write comments on the site",
+                  "components:read": "read component data",
+                  "components:write": "write component data",
+                  "custom_code:read": "read custom code on the site",
+                  "custom_code:write": "modify custom code on the site",
+                  "ecommerce:read": "read ecommerce data",
+                  "ecommerce:write": "edit ecommerce data",
+                  "forms:read": "read form data",
+                  "forms:write": "write form data",
+                  "pages:read": "read pages on the site",
+                  "pages:write": "write to pages on the site",
+                  "site_activity:read": "read site activity logs",
+                  "site_config:read": "read site configuration data",
+                  "site_config:write": "write site configuration data",
+                  "sites:read": "read sites on the site",
+                  "sites:write": "modify pages on the site",
+                  "users:read": "read users on the site",
+                  "users:write": "modify users on the site",
+                  "workspace:read": "read workspace resource data",
+                  "workspace:write": "write workspace resource data"
+                },
+                "tokenUrl": "https://api.webflow.com/oauth/token"
+              }
+            },
+            "type": "oauth2"
+          }
+        },
+        "securitySource": "operation"
+      }
+    },
+    "GET /sites/{site_id}/comments/{comment_thread_id}/replies": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "list-comment-replies",
+        "parameters": [
+          {
+            "description": "Unique identifier for a Site",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "default": null,
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Unique identifier for a Comment Thread",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "comment_thread_id",
+            "required": true,
+            "schema": {
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Unique identifier for a specific Locale.\n\n[Learn more about localization.](/data/v2.0.0/docs/working-with-localization)\n",
+            "example": "65427cf400e02b306eaa04a0",
+            "in": "query",
+            "name": "localeId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Offset used for pagination if the results have more than limit records",
+            "example": 0,
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Maximum number of records to be returned (max limit: 100)",
+            "example": 100,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Sort results by the provided value. Only allowed when sortOrder is provided.",
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "enum": [
+                "createdOn",
+                "lastUpdated"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Sorts the results by asc or desc",
+            "in": "query",
+            "name": "sortOrder",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "A list of comment replies.\n",
+                  "example": {
+                    "comments": [
+                      {
+                        "author": {
+                          "email": "email",
+                          "name": "name",
+                          "userId": "6287ec36a841b25637c663df"
+                        },
+                        "breakpoint": "main",
+                        "commentId": "679d2ddb5196117ad04d1ff8",
+                        "content": "This comment mentions another user [[6287ec36a841b25637c663df]] ",
+                        "createdOn": "2025-01-31T20:08:59.759Z",
+                        "id": "679d2ddb5196117ad04d1ffa",
+                        "isResolved": false,
+                        "itemId": null,
+                        "lastUpdated": "2025-01-31T20:08:59.759Z",
+                        "localeId": "67993753d910db250db64b3e",
+                        "mentionedUsers": [
+                          {
+                            "email": "arthur.dent@example.com",
+                            "name": "Arthur Dent",
+                            "userId": "6287ec36a841b25637c663df"
+                          }
+                        ],
+                        "pageId": "679826b3b20b045e176bc4bc",
+                        "siteId": "679826b3b20b045e176bc4b5",
+                        "url": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc"
+                      }
+                    ],
+                    "pagination": {
+                      "limit": 2,
+                      "offset": 0,
+                      "total": 1
+                    }
+                  },
+                  "properties": {
+                    "comments": {
+                      "items": {
+                        "description": "A comment thread represents a conversation between users on a specific page. Each comment thread has a unique identifier and can contain multiple comments.\n",
+                        "properties": {
+                          "author": {
+                            "example": {
+                              "email": "email",
+                              "id": "6287ec36a841b25637c663df",
+                              "name": "name"
+                            },
+                            "properties": {
+                              "email": {
+                                "description": "Email of the author",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "The unique identifier of the author",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Name of the author",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "email",
+                              "name"
+                            ],
+                            "type": "object"
+                          },
+                          "breakpoint": {
+                            "description": "The breakpoint the comment was left on",
+                            "example": "main",
+                            "type": "string"
+                          },
+                          "commentId": {
+                            "description": "The comment reply unique identifier",
+                            "example": "679d2ddb5196117ad04d1ff8",
+                            "type": "string"
+                          },
+                          "content": {
+                            "description": "The content of the comment reply",
+                            "example": "This is a comment reply",
+                            "type": "string"
+                          },
+                          "createdOn": {
+                            "description": "The date the item was created",
+                            "example": "2023-03-17T18:47:35.560Z",
+                            "format": "date-string",
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Unique identifier for the comment thread",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "type": "string"
+                          },
+                          "isResolved": {
+                            "default": false,
+                            "description": "Boolean determining if the comment thread is resolved",
+                            "type": "boolean"
+                          },
+                          "lastUpdated": {
+                            "description": "The date the item was last updated",
+                            "example": "2023-03-17T18:47:35.560Z",
+                            "format": "date-string",
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "localeId": {
+                            "description": "The locale unique identifier",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "mentionedUsers": {
+                            "description": "List of mentioned users is an empty array until email notifications are sent.",
+                            "items": {
+                              "example": {
+                                "email": "arthur.dent@example.com",
+                                "id": "6287ec36a841b25637c663df",
+                                "name": "Arthur Dent"
+                              },
+                              "properties": {
+                                "email": {
+                                  "description": "Email of the user",
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "description": "The unique identifier of the mentioned user",
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "description": "Name of the  User",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "email",
+                                "name"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "pageId": {
+                            "description": "The page unique identifier",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "type": "string"
+                          },
+                          "siteId": {
+                            "description": "The site unique identifier",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "commentId",
+                          "siteId",
+                          "pageId",
+                          "breakpoint",
+                          "content",
+                          "isResolved",
+                          "author",
+                          "lastUpdated",
+                          "createdOn"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "pagination": {
+                      "properties": {
+                        "limit": {
+                          "default": 100,
+                          "description": "The limit specified in the request (default 100)",
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "default": 0,
+                          "description": "The offset specified for pagination",
+                          "type": "integer"
+                        },
+                        "total": {
+                          "description": "Total number of comment replies",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "limit",
+                        "offset",
+                        "total"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "comments",
+                    "pagination"
+                  ]
+                }
+              }
+            },
+            "description": "Request was successful"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "bad_request",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Bad Request: Request is malformed"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body was incorrectly formatted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "not_authorized",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Request not authorized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is invalid or does not have access to requested resource"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "resource_not_found",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Requested resource not found: The site cannot be found"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Requested resource not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "too_many_requests",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Too many requests"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Contains your current overall rate limit per minute",
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Contains the number of available requests remaining in the current minute",
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "internal_error",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "An Internal Error occurred"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "We had a problem with our server. Try again later."
+          }
+        },
+        "security": [
+          {
+            "OAuth2": [
+              "comments:read"
+            ]
+          }
+        ],
+        "securitySchemes": {
+          "ApiKey": {
+            "scheme": "bearer",
+            "type": "http"
+          },
+          "OAuth2": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "https://webflow.com/oauth/authorize",
+                "scopes": {
+                  "assets:read": "read assets on the site",
+                  "assets:write": "write assets on a site",
+                  "authorized_user:read": "read details about the authorized user",
+                  "cms:read": "read collections and items for a site",
+                  "cms:write": "write to collections and items for a site",
+                  "comments:read": "read comments on the site",
+                  "comments:write": "write comments on the site",
+                  "components:read": "read component data",
+                  "components:write": "write component data",
+                  "custom_code:read": "read custom code on the site",
+                  "custom_code:write": "modify custom code on the site",
+                  "ecommerce:read": "read ecommerce data",
+                  "ecommerce:write": "edit ecommerce data",
+                  "forms:read": "read form data",
+                  "forms:write": "write form data",
+                  "pages:read": "read pages on the site",
+                  "pages:write": "write to pages on the site",
+                  "site_activity:read": "read site activity logs",
+                  "site_config:read": "read site configuration data",
+                  "site_config:write": "write site configuration data",
+                  "sites:read": "read sites on the site",
+                  "sites:write": "modify pages on the site",
+                  "users:read": "read users on the site",
+                  "users:write": "modify users on the site",
+                  "workspace:read": "read workspace resource data",
+                  "workspace:write": "write workspace resource data"
+                },
+                "tokenUrl": "https://api.webflow.com/oauth/token"
+              }
+            },
+            "type": "oauth2"
+          }
+        },
+        "securitySource": "operation"
+      }
+    },
+    "GET /sites/{site_id}/comments": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "list-comment-threads",
+        "parameters": [
+          {
+            "description": "Unique identifier for a Site",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "default": null,
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Unique identifier for a specific Locale.\n\n[Learn more about localization.](/data/v2.0.0/docs/working-with-localization)\n",
+            "example": "65427cf400e02b306eaa04a0",
+            "in": "query",
+            "name": "localeId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Offset used for pagination if the results have more than limit records",
+            "example": 0,
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Maximum number of records to be returned (max limit: 100)",
+            "example": 100,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Sort results by the provided value. Only allowed when sortOrder is provided.",
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "enum": [
+                "createdOn",
+                "lastUpdated"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Sorts the results by asc or desc",
+            "in": "query",
+            "name": "sortOrder",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "A list of comment threads on the site. Contains the content of the first reply.\n",
+                  "example": {
+                    "comments": [
+                      {
+                        "author": {
+                          "email": "ford.prefect@heartofgold.spaceship",
+                          "name": "Ford Prefect",
+                          "userId": "6287ec36a841b25637c663df"
+                        },
+                        "breakpoint": "main",
+                        "content": "Let's go to the pub! [[6287ec36a841b25637c663df]] ",
+                        "createdOn": "2025-01-31T20:08:59.759Z",
+                        "id": "679d2ddb5196117ad04d1ffa",
+                        "isResolved": false,
+                        "itemId": null,
+                        "lastUpdated": "2025-01-31T20:08:59.759Z",
+                        "localeId": "67993753d910db250db64b3e",
+                        "mentionedUsers": [
+                          {
+                            "email": "arthur.dent@heartofgold.spaceship",
+                            "name": "Arthur Dent",
+                            "userId": "6287ec36a841b25637c663df"
+                          }
+                        ],
+                        "pageId": "679826b3b20b045e176bc4bc",
+                        "siteId": "679826b3b20b045e176bc4b5",
+                        "url": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc"
+                      },
+                      {
+                        "author": {
+                          "email": "ford.prefect@heartofgold.spaceship",
+                          "name": "Ford Prefect",
+                          "userId": "6287ec36a841b25637c663df"
+                        },
+                        "breakpoint": "main",
+                        "content": "You have five minutes left to drink it [[6287ec36a841b25637c663df]] ",
+                        "createdOn": "2025-01-31T20:08:59.759Z",
+                        "id": "679d2ddb5196117ad04d1ffc",
+                        "isResolved": false,
+                        "itemId": null,
+                        "lastUpdated": "2025-01-31T20:08:59.759Z",
+                        "localeId": "67993753d910db250db64b3e",
+                        "mentionedUsers": [
+                          {
+                            "email": "arthur.dent@heartofgold.spaceship",
+                            "name": "Arthur Dent",
+                            "userId": "6287ec36a841b25637c663df"
+                          }
+                        ],
+                        "pageId": "679826b3b20b045e176bc4bc",
+                        "siteId": "679826b3b20b045e176bc4b5",
+                        "url": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc"
+                      }
+                    ],
+                    "pagination": {
+                      "limit": 2,
+                      "offset": 0,
+                      "total": 2
+                    }
+                  },
+                  "properties": {
+                    "comments": {
+                      "items": {
+                        "description": "A comment thread represents a conversation between users on a specific page. Each comment thread has a unique identifier and can contain multiple comments. Retrieve comment replies using the replies API endpoint.\n",
+                        "example": {
+                          "value": {
+                            "author": {
+                              "email": "ford.prefect@heartofgold.spaceship",
+                              "name": "Ford Prefect",
+                              "userId": "6287ec36a841b25637c663df"
+                            },
+                            "breakpoint": "main",
+                            "content": "This comment mentions another user [[6287ec36a841b25637c663df]] ",
+                            "createdOn": "2025-01-31T20:08:59.759Z",
+                            "id": "679d2ddb5196117ad04d1ffa",
+                            "isResolved": false,
+                            "itemId": null,
+                            "lastUpdated": "2025-01-31T20:08:59.759Z",
+                            "localeId": "67993753d910db250db64b3e",
+                            "mentionedUsers": [
+                              {
+                                "email": "arthur.dent@heartofgold.spaceship",
+                                "name": "Arthur Dent",
+                                "userId": "6287ec36a841b25637c663df"
+                              }
+                            ],
+                            "pageId": "679826b3b20b045e176bc4bc",
+                            "siteId": "679826b3b20b045e176bc4b5",
+                            "url": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc"
+                          }
+                        },
+                        "properties": {
+                          "author": {
+                            "example": {
+                              "email": "email",
+                              "id": "6287ec36a841b25637c663df",
+                              "name": "name"
+                            },
+                            "properties": {
+                              "email": {
+                                "description": "Email of the author",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Name of the author",
+                                "type": "string"
+                              },
+                              "userId": {
+                                "description": "The unique identifier of the author",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "userId",
+                              "email",
+                              "name"
+                            ],
+                            "type": "object"
+                          },
+                          "breakpoint": {
+                            "description": "The breakpoint the comment was left on",
+                            "example": "main",
+                            "type": "string"
+                          },
+                          "content": {
+                            "description": "The content of the comment reply",
+                            "example": "This is a comment reply",
+                            "type": "string"
+                          },
+                          "createdOn": {
+                            "description": "The date the item was created",
+                            "example": "2023-03-17T18:47:35.560Z",
+                            "format": "date-string",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Unique identifier for the comment thread",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "type": "string"
+                          },
+                          "isResolved": {
+                            "default": false,
+                            "description": "Boolean determining if the comment thread is resolved",
+                            "type": "boolean"
+                          },
+                          "itemId": {
+                            "description": "The item unique identifier",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "nullable": true,
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "lastUpdated": {
+                            "description": "The date the item was last updated",
+                            "example": "2023-03-17T18:47:35.560Z",
+                            "format": "date-string",
+                            "type": "string"
+                          },
+                          "localeId": {
+                            "description": "The locale unique identifier",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "nullable": true,
+                            "readOnly": true,
+                            "type": "string"
+                          },
+                          "mentionedUsers": {
+                            "description": "List of mentioned users. This is an empty array until email notifications are sent, which can take up to 5 minutes after the comment is created.",
+                            "items": {
+                              "example": {
+                                "email": "arthur.dent@heartofgold.spaceship",
+                                "name": "Arthur Dent",
+                                "userId": "6287ec36a841b25637c663df"
+                              },
+                              "properties": {
+                                "email": {
+                                  "description": "Email of the user",
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "description": "Name of the  User",
+                                  "type": "string"
+                                },
+                                "userId": {
+                                  "description": "The unique identifier of the mentioned user",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "userId",
+                                "email",
+                                "name"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "pageId": {
+                            "description": "The page unique identifier",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "type": "string"
+                          },
+                          "siteId": {
+                            "description": "The site unique identifier",
+                            "example": "580e64008c9a982ac9b8b754",
+                            "type": "string"
+                          },
+                          "url": {
+                            "description": "The URL of the page the comment was left on",
+                            "example": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "siteId",
+                          "pageId",
+                          "localeId",
+                          "itemId",
+                          "breakpoint",
+                          "url",
+                          "content",
+                          "isResolved",
+                          "author",
+                          "mentionedUsers",
+                          "createdOn",
+                          "lastUpdated"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "pagination": {
+                      "properties": {
+                        "limit": {
+                          "default": 100,
+                          "description": "The limit specified in the request (default 100)",
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "default": 0,
+                          "description": "The offset specified for pagination",
+                          "type": "integer"
+                        },
+                        "total": {
+                          "description": "Total number of comment threads",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "limit",
+                        "offset",
+                        "total"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "comments",
+                    "pagination"
+                  ]
+                }
+              }
+            },
+            "description": "Request was successful"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "bad_request",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Bad Request: Request is malformed"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body was incorrectly formatted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "not_authorized",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Request not authorized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is invalid or does not have access to requested resource"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "resource_not_found",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Requested resource not found: The site cannot be found"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Requested resource not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "too_many_requests",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Too many requests"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Contains your current overall rate limit per minute",
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Contains the number of available requests remaining in the current minute",
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "internal_error",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "An Internal Error occurred"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "We had a problem with our server. Try again later."
+          }
+        },
+        "security": [
+          {
+            "OAuth2": [
+              "comments:read"
+            ]
+          }
+        ],
+        "securitySchemes": {
+          "ApiKey": {
+            "scheme": "bearer",
+            "type": "http"
+          },
+          "OAuth2": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "https://webflow.com/oauth/authorize",
+                "scopes": {
+                  "assets:read": "read assets on the site",
+                  "assets:write": "write assets on a site",
+                  "authorized_user:read": "read details about the authorized user",
+                  "cms:read": "read collections and items for a site",
+                  "cms:write": "write to collections and items for a site",
+                  "comments:read": "read comments on the site",
+                  "comments:write": "write comments on the site",
+                  "components:read": "read component data",
+                  "components:write": "write component data",
+                  "custom_code:read": "read custom code on the site",
+                  "custom_code:write": "modify custom code on the site",
+                  "ecommerce:read": "read ecommerce data",
+                  "ecommerce:write": "edit ecommerce data",
+                  "forms:read": "read form data",
+                  "forms:write": "write form data",
+                  "pages:read": "read pages on the site",
+                  "pages:write": "write to pages on the site",
+                  "site_activity:read": "read site activity logs",
+                  "site_config:read": "read site configuration data",
+                  "site_config:write": "write site configuration data",
+                  "sites:read": "read sites on the site",
+                  "sites:write": "modify pages on the site",
+                  "users:read": "read users on the site",
+                  "users:write": "modify users on the site",
+                  "workspace:read": "read workspace resource data",
+                  "workspace:write": "write workspace resource data"
+                },
+                "tokenUrl": "https://api.webflow.com/oauth/token"
+              }
+            },
+            "type": "oauth2"
+          }
+        },
+        "securitySource": "operation"
+      }
+    },
+    "GET /sites/{site_id}/comments/{comment_thread_id}": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "get-comment-thread",
+        "parameters": [
+          {
+            "description": "Unique identifier for a Site",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "default": null,
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Unique identifier for a Comment Thread",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "comment_thread_id",
+            "required": true,
+            "schema": {
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Unique identifier for a specific Locale.\n\n[Learn more about localization.](/data/v2.0.0/docs/working-with-localization)\n",
+            "example": "65427cf400e02b306eaa04a0",
+            "in": "query",
+            "name": "localeId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Offset used for pagination if the results have more than limit records",
+            "example": 0,
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Maximum number of records to be returned (max limit: 100)",
+            "example": 100,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Sort results by the provided value. Only allowed when sortOrder is provided.",
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "enum": [
+                "createdOn",
+                "lastUpdated"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "allowEmptyValue": true,
+            "description": "Sorts the results by asc or desc",
+            "in": "query",
+            "name": "sortOrder",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "A comment thread represents a conversation between users on a specific page. Each comment thread has a unique identifier and can contain multiple comments. Retrieve comment replies using the replies API endpoint.\n",
+                  "example": {
+                    "value": {
+                      "author": {
+                        "email": "ford.prefect@heartofgold.spaceship",
+                        "name": "Ford Prefect",
+                        "userId": "6287ec36a841b25637c663df"
+                      },
+                      "breakpoint": "main",
+                      "content": "This comment mentions another user [[6287ec36a841b25637c663df]] ",
+                      "createdOn": "2025-01-31T20:08:59.759Z",
+                      "id": "679d2ddb5196117ad04d1ffa",
+                      "isResolved": false,
+                      "itemId": null,
+                      "lastUpdated": "2025-01-31T20:08:59.759Z",
+                      "localeId": "67993753d910db250db64b3e",
+                      "mentionedUsers": [
+                        {
+                          "email": "arthur.dent@heartofgold.spaceship",
+                          "name": "Arthur Dent",
+                          "userId": "6287ec36a841b25637c663df"
+                        }
+                      ],
+                      "pageId": "679826b3b20b045e176bc4bc",
+                      "siteId": "679826b3b20b045e176bc4b5",
+                      "url": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc"
+                    }
+                  },
+                  "properties": {
+                    "author": {
+                      "example": {
+                        "email": "email",
+                        "id": "6287ec36a841b25637c663df",
+                        "name": "name"
+                      },
+                      "properties": {
+                        "email": {
+                          "description": "Email of the author",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Name of the author",
+                          "type": "string"
+                        },
+                        "userId": {
+                          "description": "The unique identifier of the author",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "breakpoint": {
+                      "description": "The breakpoint the comment was left on",
+                      "example": "main",
+                      "type": "string"
+                    },
+                    "content": {
+                      "description": "The content of the comment reply",
+                      "example": "This is a comment reply",
+                      "type": "string"
+                    },
+                    "createdOn": {
+                      "description": "The date the item was created",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-string",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "Unique identifier for the comment thread",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "isResolved": {
+                      "default": false,
+                      "description": "Boolean determining if the comment thread is resolved",
+                      "type": "boolean"
+                    },
+                    "itemId": {
+                      "description": "The item unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "nullable": true,
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "lastUpdated": {
+                      "description": "The date the item was last updated",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-string",
+                      "type": "string"
+                    },
+                    "localeId": {
+                      "description": "The locale unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "nullable": true,
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "mentionedUsers": {
+                      "description": "List of mentioned users. This is an empty array until email notifications are sent, which can take up to 5 minutes after the comment is created.",
+                      "items": {
+                        "example": {
+                          "email": "arthur.dent@heartofgold.spaceship",
+                          "name": "Arthur Dent",
+                          "userId": "6287ec36a841b25637c663df"
+                        },
+                        "properties": {
+                          "email": {
+                            "description": "Email of the user",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "Name of the  User",
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "The unique identifier of the mentioned user",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "email",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "pageId": {
+                      "description": "The page unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "siteId": {
+                      "description": "The site unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "url": {
+                      "description": "The URL of the page the comment was left on",
+                      "example": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "siteId",
+                    "pageId",
+                    "localeId",
+                    "itemId",
+                    "breakpoint",
+                    "url",
+                    "content",
+                    "isResolved",
+                    "author",
+                    "mentionedUsers",
+                    "createdOn",
+                    "lastUpdated"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request was successful"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "bad_request",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Bad Request: Request is malformed"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body was incorrectly formatted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "not_authorized",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Request not authorized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is invalid or does not have access to requested resource"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "resource_not_found",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Requested resource not found: The site cannot be found"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Requested resource not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "too_many_requests",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Too many requests"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Contains your current overall rate limit per minute",
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Contains the number of available requests remaining in the current minute",
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "internal_error",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "An Internal Error occurred"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "We had a problem with our server. Try again later."
+          }
+        },
+        "security": [
+          {
+            "OAuth2": [
+              "comments:read"
+            ]
+          }
+        ],
+        "securitySchemes": {
+          "ApiKey": {
+            "scheme": "bearer",
+            "type": "http"
+          },
+          "OAuth2": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "https://webflow.com/oauth/authorize",
+                "scopes": {
+                  "assets:read": "read assets on the site",
+                  "assets:write": "write assets on a site",
+                  "authorized_user:read": "read details about the authorized user",
+                  "cms:read": "read collections and items for a site",
+                  "cms:write": "write to collections and items for a site",
+                  "comments:read": "read comments on the site",
+                  "comments:write": "write comments on the site",
+                  "components:read": "read component data",
+                  "components:write": "write component data",
+                  "custom_code:read": "read custom code on the site",
+                  "custom_code:write": "modify custom code on the site",
+                  "ecommerce:read": "read ecommerce data",
+                  "ecommerce:write": "edit ecommerce data",
+                  "forms:read": "read form data",
+                  "forms:write": "write form data",
+                  "pages:read": "read pages on the site",
+                  "pages:write": "write to pages on the site",
+                  "site_activity:read": "read site activity logs",
+                  "site_config:read": "read site configuration data",
+                  "site_config:write": "write site configuration data",
+                  "sites:read": "read sites on the site",
+                  "sites:write": "modify pages on the site",
+                  "users:read": "read users on the site",
+                  "users:write": "modify users on the site",
+                  "workspace:read": "read workspace resource data",
+                  "workspace:write": "write workspace resource data"
+                },
+                "tokenUrl": "https://api.webflow.com/oauth/token"
+              }
+            },
+            "type": "oauth2"
+          }
+        },
+        "securitySource": "operation"
+      }
+    },
+    "PATCH /sites/{site_id}/comments/{comment_thread_id}": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "resolve-comment-thread",
+        "parameters": [
+          {
+            "description": "Unique identifier for a Site",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "default": null,
+              "format": "objectid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Unique identifier for a Comment Thread",
+            "example": "580e63e98c9a982ac9b8b741",
+            "in": "path",
+            "name": "comment_thread_id",
+            "required": true,
+            "schema": {
+              "format": "objectid",
+              "type": "string"
+            }
+          }
+        ],
+        "protocol": "http",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "The request body for resolving or unresolving a comment thread",
+                "properties": {
+                  "resolved": {
+                    "description": "Set to `true` to resolve the thread, or `false` to unresolve it",
+                    "example": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "resolved"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "description": "Set the resolved state of the comment thread",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "ResolveCommentThread": {
+                    "summary": "Example resolved comment thread",
+                    "value": {
+                      "author": {
+                        "email": "ford.prefect@heartofgold.spaceship",
+                        "name": "Ford Prefect",
+                        "userId": "6287ec36a841b25637c663df"
+                      },
+                      "breakpoint": "main",
+                      "content": "This comment mentions another user [[6287ec36a841b25637c663df]] ",
+                      "createdOn": "2025-01-31T20:08:59.759Z",
+                      "id": "679d2ddb5196117ad04d1ffa",
+                      "isResolved": true,
+                      "itemId": null,
+                      "lastUpdated": "2025-01-31T20:09:45.123Z",
+                      "localeId": "67993753d910db250db64b3e",
+                      "mentionedUsers": [
+                        {
+                          "email": "arthur.dent@heartofgold.spaceship",
+                          "name": "Arthur Dent",
+                          "userId": "6287ec36a841b25637c663df"
+                        }
+                      ],
+                      "pageId": "679826b3b20b045e176bc4bc",
+                      "siteId": "679826b3b20b045e176bc4b5",
+                      "url": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "A comment thread represents a conversation between users on a specific page. Each comment thread has a unique identifier and can contain multiple comments. Retrieve comment replies using the replies API endpoint.\n",
+                  "example": {
+                    "value": {
+                      "author": {
+                        "email": "ford.prefect@heartofgold.spaceship",
+                        "name": "Ford Prefect",
+                        "userId": "6287ec36a841b25637c663df"
+                      },
+                      "breakpoint": "main",
+                      "content": "This comment mentions another user [[6287ec36a841b25637c663df]] ",
+                      "createdOn": "2025-01-31T20:08:59.759Z",
+                      "id": "679d2ddb5196117ad04d1ffa",
+                      "isResolved": false,
+                      "itemId": null,
+                      "lastUpdated": "2025-01-31T20:08:59.759Z",
+                      "localeId": "67993753d910db250db64b3e",
+                      "mentionedUsers": [
+                        {
+                          "email": "arthur.dent@heartofgold.spaceship",
+                          "name": "Arthur Dent",
+                          "userId": "6287ec36a841b25637c663df"
+                        }
+                      ],
+                      "pageId": "679826b3b20b045e176bc4bc",
+                      "siteId": "679826b3b20b045e176bc4b5",
+                      "url": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc"
+                    }
+                  },
+                  "properties": {
+                    "author": {
+                      "example": {
+                        "email": "email",
+                        "id": "6287ec36a841b25637c663df",
+                        "name": "name"
+                      },
+                      "properties": {
+                        "email": {
+                          "description": "Email of the author",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Name of the author",
+                          "type": "string"
+                        },
+                        "userId": {
+                          "description": "The unique identifier of the author",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "breakpoint": {
+                      "description": "The breakpoint the comment was left on",
+                      "example": "main",
+                      "type": "string"
+                    },
+                    "content": {
+                      "description": "The content of the comment reply",
+                      "example": "This is a comment reply",
+                      "type": "string"
+                    },
+                    "createdOn": {
+                      "description": "The date the item was created",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-string",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "Unique identifier for the comment thread",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "isResolved": {
+                      "default": false,
+                      "description": "Boolean determining if the comment thread is resolved",
+                      "type": "boolean"
+                    },
+                    "itemId": {
+                      "description": "The item unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "nullable": true,
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "lastUpdated": {
+                      "description": "The date the item was last updated",
+                      "example": "2023-03-17T18:47:35.560Z",
+                      "format": "date-string",
+                      "type": "string"
+                    },
+                    "localeId": {
+                      "description": "The locale unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "nullable": true,
+                      "readOnly": true,
+                      "type": "string"
+                    },
+                    "mentionedUsers": {
+                      "description": "List of mentioned users. This is an empty array until email notifications are sent, which can take up to 5 minutes after the comment is created.",
+                      "items": {
+                        "example": {
+                          "email": "arthur.dent@heartofgold.spaceship",
+                          "name": "Arthur Dent",
+                          "userId": "6287ec36a841b25637c663df"
+                        },
+                        "properties": {
+                          "email": {
+                            "description": "Email of the user",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "Name of the  User",
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "The unique identifier of the mentioned user",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "email",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "pageId": {
+                      "description": "The page unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "siteId": {
+                      "description": "The site unique identifier",
+                      "example": "580e64008c9a982ac9b8b754",
+                      "type": "string"
+                    },
+                    "url": {
+                      "description": "The URL of the page the comment was left on",
+                      "example": "https://webflow.com/design/heartofgold?workflow=comment&commentId=679d2ddb5196117ad04d1ff8&pageId=679826b3b20b045e176bc4bc",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "siteId",
+                    "pageId",
+                    "localeId",
+                    "itemId",
+                    "breakpoint",
+                    "url",
+                    "content",
+                    "isResolved",
+                    "author",
+                    "mentionedUsers",
+                    "createdOn",
+                    "lastUpdated"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request was successful"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "bad_request",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Bad Request: Request is malformed"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body was incorrectly formatted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "not_authorized",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Request not authorized"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Provided access token is invalid or does not have access to requested resource"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "resource_not_found",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Requested resource not found: The site cannot be found"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Requested resource not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "too_many_requests",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "Too many requests"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Contains your current overall rate limit per minute",
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Contains the number of available requests remaining in the current minute",
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "internal_error",
+                  "details": [],
+                  "externalReference": null,
+                  "message": "An Internal Error occurred"
+                },
+                "schema": {
+                  "example": {
+                    "code": "not_authorized",
+                    "details": [],
+                    "externalReference": null,
+                    "message": "Request not authorized"
+                  },
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "enum": [
+                        "analyze_filter_conflict",
+                        "analyze_input_validation",
+                        "analyze_unsupported_filter",
+                        "bad_request",
+                        "before_historical_floor",
+                        "collection_not_found",
+                        "conflict",
+                        "duplicate_collection",
+                        "duplicate_user_email",
+                        "ecommerce_not_enabled",
+                        "forbidden",
+                        "forms_require_republish",
+                        "incompatible_webhook_filter",
+                        "internal_error",
+                        "invalid_auth_version",
+                        "invalid_credentials",
+                        "invalid_domain",
+                        "invalid_time_range",
+                        "invalid_user_email",
+                        "item_not_found",
+                        "missing_scopes",
+                        "no_domains",
+                        "not_authorized",
+                        "not_enterprise_plan_site",
+                        "not_enterprise_plan_workspace",
+                        "order_not_found",
+                        "resource_not_found",
+                        "service_unavailable",
+                        "time_range_too_wide",
+                        "too_many_requests",
+                        "unsupported_version",
+                        "unsupported_webhook_trigger_type",
+                        "user_limit_reached",
+                        "user_not_found",
+                        "users_not_enabled",
+                        "validation_error"
+                      ],
+                      "example": "not_authorized",
+                      "type": "string"
+                    },
+                    "details": {
+                      "description": "Array of errors",
+                      "example": [],
+                      "items": [
+                        {
+                          "description": "Error message",
+                          "example": "Invalid email address",
+                          "type": "string"
+                        },
+                        {
+                          "description": "Error message",
+                          "example": {
+                            "field": "email",
+                            "message": "Invalid email address"
+                          },
+                          "type": "object"
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "externalReference": {
+                      "description": "Link to more information",
+                      "example": "",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "example": "Request not authorized",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "We had a problem with our server. Try again later."
+          }
+        },
+        "security": [
+          {
+            "OAuth2": [
+              "comments:write"
+            ]
+          }
+        ],
+        "securitySchemes": {
+          "ApiKey": {
+            "scheme": "bearer",
+            "type": "http"
+          },
+          "OAuth2": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "https://webflow.com/oauth/authorize",
+                "scopes": {
+                  "assets:read": "read assets on the site",
+                  "assets:write": "write assets on a site",
+                  "authorized_user:read": "read details about the authorized user",
+                  "cms:read": "read collections and items for a site",
+                  "cms:write": "write to collections and items for a site",
+                  "comments:read": "read comments on the site",
+                  "comments:write": "write comments on the site",
+                  "components:read": "read component data",
+                  "components:write": "write component data",
+                  "custom_code:read": "read custom code on the site",
+                  "custom_code:write": "modify custom code on the site",
+                  "ecommerce:read": "read ecommerce data",
+                  "ecommerce:write": "edit ecommerce data",
+                  "forms:read": "read form data",
+                  "forms:write": "write form data",
+                  "pages:read": "read pages on the site",
+                  "pages:write": "write to pages on the site",
+                  "site_activity:read": "read site activity logs",
+                  "site_config:read": "read site configuration data",
+                  "site_config:write": "write site configuration data",
+                  "sites:read": "read sites on the site",
+                  "sites:write": "modify pages on the site",
+                  "users:read": "read users on the site",
+                  "users:write": "modify users on the site",
+                  "workspace:read": "read workspace resource data",
+                  "workspace:write": "write workspace resource data"
+                },
+                "tokenUrl": "https://api.webflow.com/oauth/token"
+              }
+            },
+            "type": "oauth2"
+          }
+        },
+        "securitySource": "operation"
+      }
+    }
+  }
+}

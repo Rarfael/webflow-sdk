@@ -1,15 +1,39 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Collection | Webflow Sites/Collections/Items API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Collection | Data API</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><a class="site-title" href="../index.html">Webflow Sites/Collections/Items API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/webflow-sdk">voxgig-sdk/webflow-sdk</a></div></header>
+<header class="site-header"><a class="site-title" href="../index.html">Data API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/webflow-sdk">voxgig-sdk/webflow-sdk</a></div></header>
 <div class="site-notice" role="note"></div>
-<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">Webflow Sites/Collections/Items API</a></details>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">Data API</a></details>
 <details open><summary>API</summary><a href="../api/index.html">API overview</a>
-<a aria-current="page" href="../api/collection.html">Collection</a><div class="nav-sections"><a class="nav-section" href="#get-sitessite_idcollections">GET /sites/{site_id}/collections</a>
-<a class="nav-section" href="#get-collectionscollection_id">GET /collections/{collection_id}</a></div>
+<a href="../api/analyze.html">Analyze</a>
+<a href="../api/asset.html">Asset</a>
+<a href="../api/asset_folder.html">AssetFolder</a>
+<a aria-current="page" href="../api/collection.html">Collection</a><div class="nav-sections"><a class="nav-section" href="#post-collectionscollection_idfields">POST /collections/{collection_id}/fields</a>
+<a class="nav-section" href="#post-sitessite_idcollections">POST /sites/{site_id}/collections</a>
+<a class="nav-section" href="#get-sitessite_idcollections">GET /sites/{site_id}/collections</a>
+<a class="nav-section" href="#get-collectionscollection_id">GET /collections/{collection_id}</a>
+<a class="nav-section" href="#delete-collectionscollection_idfieldsfield_id">DELETE /collections/{collection_id}/fields/{field_id}</a>
+<a class="nav-section" href="#delete-collectionscollection_id">DELETE /collections/{collection_id}</a>
+<a class="nav-section" href="#patch-collectionscollection_idfieldsfield_id">PATCH /collections/{collection_id}/fields/{field_id}</a>
+<a class="nav-section" href="#patch-collectionscollection_id">PATCH /collections/{collection_id}</a></div>
+<a href="../api/comment.html">Comment</a>
+<a href="../api/component.html">Component</a>
+<a href="../api/custom_code.html">CustomCode</a>
+<a href="../api/custom_font.html">CustomFont</a>
+<a href="../api/form.html">Form</a>
+<a href="../api/inventory.html">Inventory</a>
 <a href="../api/item.html">Item</a>
-<a href="../api/site.html">Site</a></details>
+<a href="../api/meta.html">Meta</a>
+<a href="../api/order.html">Order</a>
+<a href="../api/page.html">Page</a>
+<a href="../api/product.html">Product</a>
+<a href="../api/products__skus.html">ProductsSkus</a>
+<a href="../api/setting.html">Setting</a>
+<a href="../api/site.html">Site</a>
+<a href="../api/site_activity.html">SiteActivity</a>
+<a href="../api/webhook.html">Webhook</a>
+<a href="../api/workspce_audit_log.html">WorkspceAuditLog</a></details>
 <details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
 <a href="../guides/first-call.html">Make your first API call</a>
 <a href="../guides/errors.html">Handle errors</a>
@@ -43,16 +67,52 @@
 </thead>
 <tbody>
 <tr>
+<td><code>POST</code></td>
+<td><a href="#post-collectionscollection_idfields"><code>/collections/{collection_id}/fields</code></a></td>
+<td><code>create</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><a href="#post-sitessite_idcollections"><code>/sites/{site_id}/collections</code></a></td>
+<td><code>create</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
 <td><code>GET</code></td>
 <td><a href="#get-sitessite_idcollections"><code>/sites/{site_id}/collections</code></a></td>
 <td><code>list</code></td>
-<td>Collections</td>
+<td>Request was successful</td>
 </tr>
 <tr>
 <td><code>GET</code></td>
 <td><a href="#get-collectionscollection_id"><code>/collections/{collection_id}</code></a></td>
 <td><code>load</code></td>
-<td>The requested collection</td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><a href="#delete-collectionscollection_idfieldsfield_id"><code>/collections/{collection_id}/fields/{field_id}</code></a></td>
+<td><code>remove</code></td>
+<td>Request was successful. No Content is returned</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><a href="#delete-collectionscollection_id"><code>/collections/{collection_id}</code></a></td>
+<td><code>remove</code></td>
+<td>Request was successful. No Content is returned</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><a href="#patch-collectionscollection_idfieldsfield_id"><code>/collections/{collection_id}/fields/{field_id}</code></a></td>
+<td><code>update</code></td>
+<td>Request was successful</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><a href="#patch-collectionscollection_id"><code>/collections/{collection_id}</code></a></td>
+<td><code>update</code></td>
+<td>Request was successful</td>
 </tr>
 </tbody>
 </table>
@@ -68,41 +128,898 @@
 </thead>
 <tbody>
 <tr>
+<td><code>additionalProperties</code></td>
+<td><code>any</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
 <td><code>createdOn</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>The date the collection was created</td>
 </tr>
 <tr>
 <td><code>displayName</code></td>
 <td><code>string</code></td>
+<td>Yes</td>
+<td>Name given to the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups</code></td>
+<td><code>array</code></td>
 <td>No</td>
-<td></td>
+<td>The list of field groups in the Collection</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td><code>array</code></td>
+<td>Yes</td>
+<td>The list of fields in the Collection</td>
+</tr>
+<tr>
+<td><code>helpText</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Additional text to help anyone filling out this field</td>
 </tr>
 <tr>
 <td><code>id</code></td>
 <td><code>string</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Collection</td>
+</tr>
+<tr>
+<td><code>isRequired</code></td>
+<td><code>boolean</code></td>
 <td>No</td>
-<td></td>
+<td>Define whether a field is required in a collection</td>
+</tr>
+<tr>
+<td><code>lastUpdated</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The date the collection was last updated</td>
+</tr>
+<tr>
+<td><code>singularName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of one Item in Collection (for example</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Slug of Collection in Site URL structure</td>
 </tr>
 </tbody>
 </table>
-<h2 id="list">list</h2>
-<h3 id="get-sitessite_idcollections" class="operation" data-method="get"><code>GET</code> /sites/{site_id}/collections</h3>
-<p>Operation ID: <code>listCollections</code>.</p>
-<p>Authentication: bearer token (<code>bearerAuth</code>).</p>
+<h2 id="create">create</h2>
+<h3 id="post-collectionscollection_idfields" class="operation" data-method="post"><code>POST</code> /collections/{collection_id}/fields</h3>
+<p>Operation ID: <code>create-field</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
 <h4 id="parameters">Parameters</h4>
 <p>| Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>site_id</code> | <code>path</code> | <code>string</code> | Yes |  |</p>
+| <code>collection_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Collection |</p>
+<h4 id="request-body">Request body</h4>
+<p><code>application/json</code></p>
+<p>The request body is <code>object or object or object</code>.</p>
 <h4 id="responses">Responses</h4>
-<h5 id="200-collections" class="status" data-status="2xx">200: Collections</h5>
+<h5 id="200-request-was-successful" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<p>The response is <code>object or object or object</code>.</p>
+<h5 id="400-request-body-was-incorrectly-formatted" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="409-collection-already-exists" class="status" data-status="4xx">409: Collection already exists</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;duplicate_collection&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Collection already exists&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h3 id="post-sitessite_idcollections" class="operation" data-method="post"><code>POST</code> /sites/{site_id}/collections</h3>
+<p>Operation ID: <code>create-collection</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-1">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |</p>
+<h4 id="request-body-1">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name of the collection. Each collection name must be distinct.</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td><code>array of object or object or object</code></td>
+<td>No</td>
+<td>An array of custom fields to add to the collection</td>
+</tr>
+<tr>
+<td><code>singularName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Singular name of each item.</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Part of a URL that identifier</td>
+</tr>
+</tbody>
+</table>
+<p>Example request body:</p>
+<pre><code class="language-json">{
+  &quot;displayName&quot;: &quot;Blog Posts&quot;,
+  &quot;fields&quot;: [
+    {
+      &quot;displayName&quot;: &quot;Title&quot;,
+      &quot;helpText&quot;: &quot;The title of the blog post&quot;,
+      &quot;isRequired&quot;: true,
+      &quot;slug&quot;: &quot;title&quot;,
+      &quot;type&quot;: &quot;PlainText&quot;
+    },
+    {
+      &quot;displayName&quot;: &quot;Content&quot;,
+      &quot;helpText&quot;: &quot;The content of the blog post&quot;,
+      &quot;isRequired&quot;: true,
+      &quot;slug&quot;: &quot;content&quot;,
+      &quot;type&quot;: &quot;RichText&quot;
+    },
+    {
+      &quot;displayName&quot;: &quot;Author&quot;,
+      &quot;helpText&quot;: &quot;The author of the blog post&quot;,
+      &quot;isRequired&quot;: true,
+      &quot;metadata&quot;: {
+        &quot;collectionId&quot;: &quot;23cc2d952d4e4631ffd4345d2743db4e&quot;
+      },
+      &quot;slug&quot;: &quot;author&quot;,
+      &quot;type&quot;: &quot;Reference&quot;
+    }
+  ],
+  &quot;singularName&quot;: &quot;Blog Post&quot;,
+  &quot;slug&quot;: &quot;posts&quot;
+}
+</code></pre>
+<h4 id="responses-1">Responses</h4>
+<h5 id="200-request-was-successful-1" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createdOn</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the collection was created</td>
+</tr>
+<tr>
+<td><code>displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name given to the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The list of field groups in the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].description</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A description of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The display name of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].fieldIds</code></td>
+<td><code>array of string (objectid)</code></td>
+<td>Yes</td>
+<td>The IDs of the fields in this group</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The list of fields in the Collection</td>
+</tr>
+<tr>
+<td><code>fields[].displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of a field</td>
+</tr>
+<tr>
+<td><code>fields[].helpText</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Additional text to help anyone filling out this field</td>
+</tr>
+<tr>
+<td><code>fields[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Field</td>
+</tr>
+<tr>
+<td><code>fields[].isEditable</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Define whether the field is editable</td>
+</tr>
+<tr>
+<td><code>fields[].isRequired</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>define whether a field is required in a collection</td>
+</tr>
+<tr>
+<td><code>fields[].slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Slug of Field in Site URL structure. Slugs should be all lowercase with no spaces. Any spaces will be converted to &quot;-.&quot;</td>
+</tr>
+<tr>
+<td><code>fields[].type</code></td>
+<td><code>enum: Color, DateTime, Email, ExtFileRef, File, Image, ...</code></td>
+<td>Yes</td>
+<td>Choose these appropriate field type for your collection data</td>
+</tr>
+<tr>
+<td><code>fields[].validations</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The validations for the field</td>
+</tr>
+<tr>
+<td><code>fields[].validations.additionalProperties</code></td>
+<td><code>string or number or boolean or integer or object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Collection</td>
+</tr>
+<tr>
+<td><code>lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the collection was last updated</td>
+</tr>
+<tr>
+<td><code>singularName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of one Item in Collection (for example ”Blog Post” if the Collection is called “Blog Posts”)</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Slug of Collection in Site URL structure</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;createdOn&quot;: &quot;2016-10-24T19:41:48Z&quot;,
+  &quot;displayName&quot;: &quot;Blog Posts&quot;,
+  &quot;fields&quot;: [
+    {
+      &quot;displayName&quot;: &quot;Title&quot;,
+      &quot;helpText&quot;: &quot;The title of the blog post&quot;,
+      &quot;isRequired&quot;: true,
+      &quot;slug&quot;: &quot;title&quot;,
+      &quot;type&quot;: &quot;PlainText&quot;
+    },
+    {
+      &quot;displayName&quot;: &quot;Content&quot;,
+      &quot;helpText&quot;: &quot;The content of the blog post&quot;,
+      &quot;isRequired&quot;: true,
+      &quot;slug&quot;: &quot;content&quot;,
+      &quot;type&quot;: &quot;RichText&quot;
+    },
+    {
+      &quot;displayName&quot;: &quot;Author&quot;,
+      &quot;helpText&quot;: &quot;The author of the blog post&quot;,
+      &quot;isRequired&quot;: true,
+      &quot;metadata&quot;: {
+        &quot;collectionId&quot;: &quot;23cc2d952d4e4631ffd4345d2743db4e&quot;
+      },
+      &quot;slug&quot;: &quot;author&quot;,
+      &quot;type&quot;: &quot;Reference&quot;
+    }
+  ],
+  &quot;lastUpdated&quot;: &quot;2016-10-24T19:42:38Z&quot;,
+  &quot;singularName&quot;: &quot;Blog Post&quot;,
+  &quot;slug&quot;: &quot;posts&quot;
+}
+</code></pre>
+<h5 id="400-validation-failure" class="status" data-status="4xx">400: Validation failure</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;validation_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Validation Error: Provided ID is invalid&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-1" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-1" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="409-collection-already-exists-1" class="status" data-status="4xx">409: Collection already exists</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;duplicate_collection&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Collection already exists&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-1" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-1" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="list">list</h2>
+<h3 id="get-sitessite_idcollections" class="operation" data-method="get"><code>GET</code> /sites/{site_id}/collections</h3>
+<p>Operation ID: <code>list-collections</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-2">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>site_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Site |</p>
+<h4 id="responses-2">Responses</h4>
+<h5 id="200-request-was-successful-2" class="status" data-status="2xx">200: Request was successful</h5>
 <p><code>application/json</code></p>
 <table>
 <thead>
@@ -118,44 +1035,286 @@
 <td><code>collections</code></td>
 <td><code>array of object</code></td>
 <td>No</td>
-<td></td>
+<td>An array of Collections</td>
 </tr>
 <tr>
 <td><code>collections[].createdOn</code></td>
-<td><code>string</code></td>
+<td><code>string (date-time)</code></td>
 <td>No</td>
-<td></td>
+<td>The date the collection was created</td>
 </tr>
 <tr>
 <td><code>collections[].displayName</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Name given to the Collection</td>
 </tr>
 <tr>
 <td><code>collections[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Collection</td>
+</tr>
+<tr>
+<td><code>collections[].lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the collection was last updated</td>
+</tr>
+<tr>
+<td><code>collections[].singularName</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>The name of one Item in Collection (for example ”Blog Post” if the Collection is called “Blog Posts”)</td>
 </tr>
 <tr>
 <td><code>collections[].slug</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Slug of Collection in Site URL structure</td>
 </tr>
 </tbody>
 </table>
+<h5 id="400-request-body-was-incorrectly-formatted-1" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-2" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-2" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-2" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-2" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
 <h2 id="load">load</h2>
 <h3 id="get-collectionscollection_id" class="operation" data-method="get"><code>GET</code> /collections/{collection_id}</h3>
-<p>Operation ID: <code>getCollection</code>.</p>
-<p>Authentication: bearer token (<code>bearerAuth</code>).</p>
-<h4 id="parameters-1">Parameters</h4>
+<p>Operation ID: <code>collection-details</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-3">Parameters</h4>
 <p>| Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- |
-| <code>collection_id</code> | <code>path</code> | <code>string</code> | Yes |  |</p>
-<h4 id="responses-1">Responses</h4>
-<h5 id="200-the-requested-collection" class="status" data-status="2xx">200: The requested collection</h5>
+| <code>collection_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Collection |</p>
+<h4 id="responses-3">Responses</h4>
+<h5 id="200-request-was-successful-3" class="status" data-status="2xx">200: Request was successful</h5>
 <p><code>application/json</code></p>
 <table>
 <thead>
@@ -169,29 +1328,1603 @@
 <tbody>
 <tr>
 <td><code>createdOn</code></td>
-<td><code>string</code></td>
+<td><code>string (date-time)</code></td>
 <td>No</td>
-<td></td>
+<td>The date the collection was created</td>
 </tr>
 <tr>
 <td><code>displayName</code></td>
 <td><code>string</code></td>
+<td>Yes</td>
+<td>Name given to the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The list of field groups in the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].description</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A description of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The display name of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].fieldIds</code></td>
+<td><code>array of string (objectid)</code></td>
+<td>Yes</td>
+<td>The IDs of the fields in this group</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The list of fields in the Collection</td>
+</tr>
+<tr>
+<td><code>fields[].displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of a field</td>
+</tr>
+<tr>
+<td><code>fields[].helpText</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Additional text to help anyone filling out this field</td>
+</tr>
+<tr>
+<td><code>fields[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Field</td>
+</tr>
+<tr>
+<td><code>fields[].isEditable</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Define whether the field is editable</td>
+</tr>
+<tr>
+<td><code>fields[].isRequired</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>define whether a field is required in a collection</td>
+</tr>
+<tr>
+<td><code>fields[].slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Slug of Field in Site URL structure. Slugs should be all lowercase with no spaces. Any spaces will be converted to &quot;-.&quot;</td>
+</tr>
+<tr>
+<td><code>fields[].type</code></td>
+<td><code>enum: Color, DateTime, Email, ExtFileRef, File, Image, ...</code></td>
+<td>Yes</td>
+<td>Choose these appropriate field type for your collection data</td>
+</tr>
+<tr>
+<td><code>fields[].validations</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The validations for the field</td>
+</tr>
+<tr>
+<td><code>fields[].validations.additionalProperties</code></td>
+<td><code>string or number or boolean or integer or object</code></td>
 <td>No</td>
 <td></td>
 </tr>
 <tr>
 <td><code>id</code></td>
-<td><code>string</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Collection</td>
+</tr>
+<tr>
+<td><code>lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
 <td>No</td>
-<td></td>
+<td>The date the collection was last updated</td>
+</tr>
+<tr>
+<td><code>singularName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of one Item in Collection (for example ”Blog Post” if the Collection is called “Blog Posts”)</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
 <td><code>string</code></td>
 <td>No</td>
+<td>Slug of Collection in Site URL structure</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-request-body-was-incorrectly-formatted-2" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-3" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-3" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-3" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-3" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="remove">remove</h2>
+<h3 id="delete-collectionscollection_idfieldsfield_id" class="operation" data-method="delete"><code>DELETE</code> /collections/{collection_id}/fields/{field_id}</h3>
+<p>Operation ID: <code>delete-field</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-4">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>collection_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Collection |
+| <code>field_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Field in a collection |</p>
+<h4 id="responses-4">Responses</h4>
+<h5 id="204-request-was-successful-no-content-is-returned" class="status" data-status="2xx">204: Request was successful. No Content is returned</h5>
+<h5 id="400-request-body-was-incorrectly-formatted-3" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-4" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-4" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-4" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-4" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h3 id="delete-collectionscollection_id" class="operation" data-method="delete"><code>DELETE</code> /collections/{collection_id}</h3>
+<p>Operation ID: <code>delete-collection</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-5">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>collection_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Collection |</p>
+<h4 id="responses-5">Responses</h4>
+<h5 id="204-request-was-successful-no-content-is-returned-1" class="status" data-status="2xx">204: Request was successful. No Content is returned</h5>
+<h5 id="400-request-body-was-incorrectly-formatted-4" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-5" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-5" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-5" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-5" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h2 id="update">update</h2>
+<h3 id="patch-collectionscollection_idfieldsfield_id" class="operation" data-method="patch"><code>PATCH</code> /collections/{collection_id}/fields/{field_id}</h3>
+<p>Operation ID: <code>update-field</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-6">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>collection_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Collection |
+| <code>field_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Field in a collection |</p>
+<h4 id="request-body-2">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>displayName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The name of a field</td>
+</tr>
+<tr>
+<td><code>helpText</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Additional text to help anyone filling out this field</td>
+</tr>
+<tr>
+<td><code>isRequired</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Define whether a field is required in a collection</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-6">Responses</h4>
+<h5 id="200-request-was-successful-4" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of a field</td>
+</tr>
+<tr>
+<td><code>helpText</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Additional text to help anyone filling out this field</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Field</td>
+</tr>
+<tr>
+<td><code>isEditable</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Define whether the field is editable</td>
+</tr>
+<tr>
+<td><code>isRequired</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>define whether a field is required in a collection</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Slug of Field in Site URL structure. Slugs should be all lowercase with no spaces. Any spaces will be converted to &quot;-.&quot;</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>enum: Color, DateTime, Email, ExtFileRef, File, Image, ...</code></td>
+<td>Yes</td>
+<td>Choose these appropriate field type for your collection data</td>
+</tr>
+<tr>
+<td><code>validations</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The validations for the field</td>
+</tr>
+<tr>
+<td><code>validations.additionalProperties</code></td>
+<td><code>string or number or boolean or integer or object</code></td>
+<td>No</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<h5 id="400-request-body-was-incorrectly-formatted-5" class="status" data-status="4xx">400: Request body was incorrectly formatted</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;bad_request&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Bad Request: Request is malformed&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-6" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-6" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-6" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-6" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
+<h3 id="patch-collectionscollection_id" class="operation" data-method="patch"><code>PATCH</code> /collections/{collection_id}</h3>
+<p>Operation ID: <code>patch-collection</code>.</p>
+<p>Authentication: oauth2 (<code>OAuth2</code>).</p>
+<h4 id="parameters-7">Parameters</h4>
+<p>| Parameter | In | Type | Required | Description |
+| --- | --- | --- | --- |
+| <code>collection_id</code> | <code>path</code> | <code>string (objectid)</code> | Yes | Unique identifier for a Collection |</p>
+<h4 id="request-body-3">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>displayName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Name given to the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The list of field groups in the Collection. Replaces the existing field groups.</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].description</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A description of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The display name of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].fieldIds</code></td>
+<td><code>array of string (objectid)</code></td>
+<td>Yes</td>
+<td>The IDs of the fields in this group</td>
+</tr>
+<tr>
+<td><code>singularName</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The name of one Item in Collection (for example ”Blog Post” if the Collection is called “Blog Posts”)</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Slug of Collection in Site URL structure</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-7">Responses</h4>
+<h5 id="200-request-was-successful-5" class="status" data-status="2xx">200: Request was successful</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createdOn</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the collection was created</td>
+</tr>
+<tr>
+<td><code>displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name given to the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The list of field groups in the Collection</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].description</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A description of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The display name of the field group</td>
+</tr>
+<tr>
+<td><code>fieldGroups[].fieldIds</code></td>
+<td><code>array of string (objectid)</code></td>
+<td>Yes</td>
+<td>The IDs of the fields in this group</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The list of fields in the Collection</td>
+</tr>
+<tr>
+<td><code>fields[].displayName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of a field</td>
+</tr>
+<tr>
+<td><code>fields[].helpText</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Additional text to help anyone filling out this field</td>
+</tr>
+<tr>
+<td><code>fields[].id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Field</td>
+</tr>
+<tr>
+<td><code>fields[].isEditable</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Define whether the field is editable</td>
+</tr>
+<tr>
+<td><code>fields[].isRequired</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>define whether a field is required in a collection</td>
+</tr>
+<tr>
+<td><code>fields[].slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Slug of Field in Site URL structure. Slugs should be all lowercase with no spaces. Any spaces will be converted to &quot;-.&quot;</td>
+</tr>
+<tr>
+<td><code>fields[].type</code></td>
+<td><code>enum: Color, DateTime, Email, ExtFileRef, File, Image, ...</code></td>
+<td>Yes</td>
+<td>Choose these appropriate field type for your collection data</td>
+</tr>
+<tr>
+<td><code>fields[].validations</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The validations for the field</td>
+</tr>
+<tr>
+<td><code>fields[].validations.additionalProperties</code></td>
+<td><code>string or number or boolean or integer or object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string (objectid)</code></td>
+<td>Yes</td>
+<td>Unique identifier for a Collection</td>
+</tr>
+<tr>
+<td><code>lastUpdated</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>The date the collection was last updated</td>
+</tr>
+<tr>
+<td><code>singularName</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The name of one Item in Collection (for example ”Blog Post” if the Collection is called “Blog Posts”)</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Slug of Collection in Site URL structure</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-validation-failure-1" class="status" data-status="4xx">400: Validation failure</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;validation_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Validation Error: Provided ID is invalid&quot;
+}
+</code></pre>
+<h5 id="401-provided-access-token-is-invalid-or-does-not-have-access-to-requested-resource-7" class="status" data-status="4xx">401: Provided access token is invalid or does not have access to requested resource</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;not_authorized&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Request not authorized&quot;
+}
+</code></pre>
+<h5 id="404-requested-resource-not-found-7" class="status" data-status="4xx">404: Requested resource not found</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;resource_not_found&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Requested resource not found: The site cannot be found&quot;
+}
+</code></pre>
+<h5 id="429-the-rate-limit-of-the-provided-access_token-has-been-reached-please-have-your-application-respect-the-x-ratelimit-remaining-header-we-include-on-api-responses-7" class="status" data-status="4xx">429: The rate limit of the provided access_token has been reached. Please have your application respect the X-RateLimit-Remaining header we include on API responses</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;too_many_requests&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;Too many requests&quot;
+}
+</code></pre>
+<h5 id="500-we-had-a-problem-with-our-server-try-again-later-7" class="status" data-status="5xx">500: We had a problem with our server. Try again later</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>enum: analyze_filter_conflict, analyze_input_validation, analyze_unsupported_filter, bad_request, before_historical_floor, collection_not_found, ...</code></td>
+<td>No</td>
+<td>Error code</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td><code>array of any</code></td>
+<td>No</td>
+<td>Array of errors</td>
+</tr>
+<tr>
+<td><code>externalReference</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Link to more information</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Error message</td>
+</tr>
+</tbody>
+</table>
+<p>Example response:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;internal_error&quot;,
+  &quot;details&quot;: [],
+  &quot;externalReference&quot;: null,
+  &quot;message&quot;: &quot;An Internal Error occurred&quot;
+}
+</code></pre>
 </main></div>
 <script src="../assets/search.js" defer></script></body></html>

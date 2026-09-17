@@ -309,10 +309,106 @@ class ItemEntity
 
 
     
+    /**
+     * Create a new Item.
+     *
+     * @param ItemCreateData|array|null $reqdata Body data as an assoc-array;
+     *   a typed ItemCreateData names the shape.
+     * @param mixed $ctrl Optional per-call control overrides.
+     * @return Item|array The created Item as an assoc-array at the
+     *   SDK boundary; throws WebflowError on failure (item-5 convention).
+     */
+    public function create(?array $reqdata = null, $ctrl = null): mixed
+    {
+        $utility = $this->_utility;
+        $ctx = ($utility->make_context)([
+            "opname" => "create",
+            "ctrl" => $ctrl,
+            "match" => $this->_match,
+            "data" => $this->_data,
+            "reqdata" => $reqdata,
+        ], $this->_entctx);
+
+        return $this->_run_op($ctx, function () use ($ctx) {
+            if ($ctx->result) {
+                if ($ctx->result->resdata) {
+                    $this->_data = WebflowHelpers::to_map(Struct::clone($ctx->result->resdata)) ?? [];
+                }
+            }
+        });
+    }
+
+
 
     
+    /**
+     * Update an existing Item.
+     *
+     * @param ItemUpdateData|array|null $reqdata Body data as an assoc-array;
+     *   a typed ItemUpdateData names the shape.
+     * @param mixed $ctrl Optional per-call control overrides.
+     * @return Item|array The updated Item as an assoc-array at the
+     *   SDK boundary; throws WebflowError on failure (item-5 convention).
+     */
+    public function update(?array $reqdata = null, $ctrl = null): mixed
+    {
+        $utility = $this->_utility;
+        $ctx = ($utility->make_context)([
+            "opname" => "update",
+            "ctrl" => $ctrl,
+            "match" => $this->_match,
+            "data" => $this->_data,
+            "reqdata" => $reqdata,
+        ], $this->_entctx);
+
+        return $this->_run_op($ctx, function () use ($ctx) {
+            if ($ctx->result) {
+                if ($ctx->result->resmatch) {
+                    $this->_match = $ctx->result->resmatch;
+                }
+                if ($ctx->result->resdata) {
+                    $this->_data = WebflowHelpers::to_map(Struct::clone($ctx->result->resdata)) ?? [];
+                }
+            }
+        });
+    }
+
+
 
     
+    /**
+     * Remove an Item matching the given criteria.
+     *
+     * @param ItemRemoveMatch|array|null $reqmatch Match criteria (id/query
+     *   fields) as an assoc-array; ItemRemoveMatch names the shape.
+     * @param mixed $ctrl Optional per-call control overrides.
+     * @return Item|array The removed Item as an assoc-array at the
+     *   SDK boundary; throws WebflowError on failure (item-5 convention).
+     */
+    public function remove(?array $reqmatch = null, $ctrl = null): mixed
+    {
+        $utility = $this->_utility;
+        $ctx = ($utility->make_context)([
+            "opname" => "remove",
+            "ctrl" => $ctrl,
+            "match" => $this->_match,
+            "data" => $this->_data,
+            "reqmatch" => $reqmatch,
+        ], $this->_entctx);
+
+        return $this->_run_op($ctx, function () use ($ctx) {
+            if ($ctx->result) {
+                if ($ctx->result->resmatch) {
+                    $this->_match = $ctx->result->resmatch;
+                }
+                if ($ctx->result->resdata) {
+                    $this->_data = WebflowHelpers::to_map(Struct::clone($ctx->result->resdata)) ?? [];
+                }
+            }
+        });
+    }
+
+
 
     private function _run_op($ctx, callable $post_done): mixed
     {

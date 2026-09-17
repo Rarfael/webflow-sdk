@@ -307,10 +307,64 @@ class WebflowSDK:
         return res
 
 
+    def Analyze(self, data=None) -> "AnalyzeEntity":
+        """Entity factory: client.Analyze().list() / client.Analyze().load({"id": ...})."""
+        from webflow_sdk.entity.analyze_entity import AnalyzeEntity
+        return AnalyzeEntity(self, data)
+
+
+    def Asset(self, data=None) -> "AssetEntity":
+        """Entity factory: client.Asset().list() / client.Asset().load({"id": ...})."""
+        from webflow_sdk.entity.asset_entity import AssetEntity
+        return AssetEntity(self, data)
+
+
+    def AssetFolder(self, data=None) -> "AssetFolderEntity":
+        """Entity factory: client.AssetFolder().list() / client.AssetFolder().load({"id": ...})."""
+        from webflow_sdk.entity.asset_folder_entity import AssetFolderEntity
+        return AssetFolderEntity(self, data)
+
+
     def Collection(self, data=None) -> "CollectionEntity":
         """Entity factory: client.Collection().list() / client.Collection().load({"id": ...})."""
         from webflow_sdk.entity.collection_entity import CollectionEntity
         return CollectionEntity(self, data)
+
+
+    def Comment(self, data=None) -> "CommentEntity":
+        """Entity factory: client.Comment().list() / client.Comment().load({"id": ...})."""
+        from webflow_sdk.entity.comment_entity import CommentEntity
+        return CommentEntity(self, data)
+
+
+    def Component(self, data=None) -> "ComponentEntity":
+        """Entity factory: client.Component().list() / client.Component().load({"id": ...})."""
+        from webflow_sdk.entity.component_entity import ComponentEntity
+        return ComponentEntity(self, data)
+
+
+    def CustomCode(self, data=None) -> "CustomCodeEntity":
+        """Entity factory: client.CustomCode().list() / client.CustomCode().load({"id": ...})."""
+        from webflow_sdk.entity.custom_code_entity import CustomCodeEntity
+        return CustomCodeEntity(self, data)
+
+
+    def CustomFont(self, data=None) -> "CustomFontEntity":
+        """Entity factory: client.CustomFont().list() / client.CustomFont().load({"id": ...})."""
+        from webflow_sdk.entity.custom_font_entity import CustomFontEntity
+        return CustomFontEntity(self, data)
+
+
+    def Form(self, data=None) -> "FormEntity":
+        """Entity factory: client.Form().list() / client.Form().load({"id": ...})."""
+        from webflow_sdk.entity.form_entity import FormEntity
+        return FormEntity(self, data)
+
+
+    def Inventory(self, data=None) -> "InventoryEntity":
+        """Entity factory: client.Inventory().list() / client.Inventory().load({"id": ...})."""
+        from webflow_sdk.entity.inventory_entity import InventoryEntity
+        return InventoryEntity(self, data)
 
 
     def Item(self, data=None) -> "ItemEntity":
@@ -319,10 +373,64 @@ class WebflowSDK:
         return ItemEntity(self, data)
 
 
+    def Meta(self, data=None) -> "MetaEntity":
+        """Entity factory: client.Meta().list() / client.Meta().load({"id": ...})."""
+        from webflow_sdk.entity.meta_entity import MetaEntity
+        return MetaEntity(self, data)
+
+
+    def Order(self, data=None) -> "OrderEntity":
+        """Entity factory: client.Order().list() / client.Order().load({"id": ...})."""
+        from webflow_sdk.entity.order_entity import OrderEntity
+        return OrderEntity(self, data)
+
+
+    def Page(self, data=None) -> "PageEntity":
+        """Entity factory: client.Page().list() / client.Page().load({"id": ...})."""
+        from webflow_sdk.entity.page_entity import PageEntity
+        return PageEntity(self, data)
+
+
+    def Product(self, data=None) -> "ProductEntity":
+        """Entity factory: client.Product().list() / client.Product().load({"id": ...})."""
+        from webflow_sdk.entity.product_entity import ProductEntity
+        return ProductEntity(self, data)
+
+
+    def ProductsSkus(self, data=None) -> "ProductsSkusEntity":
+        """Entity factory: client.ProductsSkus().list() / client.ProductsSkus().load({"id": ...})."""
+        from webflow_sdk.entity.products__skus_entity import ProductsSkusEntity
+        return ProductsSkusEntity(self, data)
+
+
+    def Setting(self, data=None) -> "SettingEntity":
+        """Entity factory: client.Setting().list() / client.Setting().load({"id": ...})."""
+        from webflow_sdk.entity.setting_entity import SettingEntity
+        return SettingEntity(self, data)
+
+
     def Site(self, data=None) -> "SiteEntity":
         """Entity factory: client.Site().list() / client.Site().load({"id": ...})."""
         from webflow_sdk.entity.site_entity import SiteEntity
         return SiteEntity(self, data)
+
+
+    def SiteActivity(self, data=None) -> "SiteActivityEntity":
+        """Entity factory: client.SiteActivity().list() / client.SiteActivity().load({"id": ...})."""
+        from webflow_sdk.entity.site_activity_entity import SiteActivityEntity
+        return SiteActivityEntity(self, data)
+
+
+    def Webhook(self, data=None) -> "WebhookEntity":
+        """Entity factory: client.Webhook().list() / client.Webhook().load({"id": ...})."""
+        from webflow_sdk.entity.webhook_entity import WebhookEntity
+        return WebhookEntity(self, data)
+
+
+    def WorkspceAuditLog(self, data=None) -> "WorkspceAuditLogEntity":
+        """Entity factory: client.WorkspceAuditLog().list() / client.WorkspceAuditLog().load({"id": ...})."""
+        from webflow_sdk.entity.workspce_audit_log_entity import WorkspceAuditLogEntity
+        return WorkspceAuditLogEntity(self, data)
 
 
 
@@ -352,6 +460,24 @@ class WebflowSDK:
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from webflow_sdk.entity.analyze_entity import AnalyzeEntity
+    from webflow_sdk.entity.asset_entity import AssetEntity
+    from webflow_sdk.entity.asset_folder_entity import AssetFolderEntity
     from webflow_sdk.entity.collection_entity import CollectionEntity
+    from webflow_sdk.entity.comment_entity import CommentEntity
+    from webflow_sdk.entity.component_entity import ComponentEntity
+    from webflow_sdk.entity.custom_code_entity import CustomCodeEntity
+    from webflow_sdk.entity.custom_font_entity import CustomFontEntity
+    from webflow_sdk.entity.form_entity import FormEntity
+    from webflow_sdk.entity.inventory_entity import InventoryEntity
     from webflow_sdk.entity.item_entity import ItemEntity
+    from webflow_sdk.entity.meta_entity import MetaEntity
+    from webflow_sdk.entity.order_entity import OrderEntity
+    from webflow_sdk.entity.page_entity import PageEntity
+    from webflow_sdk.entity.product_entity import ProductEntity
+    from webflow_sdk.entity.products__skus_entity import ProductsSkusEntity
+    from webflow_sdk.entity.setting_entity import SettingEntity
     from webflow_sdk.entity.site_entity import SiteEntity
+    from webflow_sdk.entity.site_activity_entity import SiteActivityEntity
+    from webflow_sdk.entity.webhook_entity import WebhookEntity
+    from webflow_sdk.entity.workspce_audit_log_entity import WorkspceAuditLogEntity

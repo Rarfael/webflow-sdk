@@ -2,6 +2,7 @@ package sdktest
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -80,7 +81,7 @@ func TestCollectionEntity(t *testing.T) {
 		if setup.live {
 			_mode = "live"
 		}
-		for _, _op := range []string{"list", "load"} {
+		for _, _op := range []string{"create", "list", "update", "load", "remove"} {
 			if _shouldSkip, _reason := isControlSkipped("entityOp", "collection." + _op, _mode); _shouldSkip {
 				if _reason == "" {
 					_reason = "skipped via sdk-test-control.json"
@@ -97,18 +98,25 @@ func TestCollectionEntity(t *testing.T) {
 		}
 		client := setup.client
 
-		// Bootstrap entity data from existing test data (no create step in flow).
-		collectionRef01DataRaw := vs.Items(core.ToMapAny(vs.GetPath(setup.data, "existing.collection")))
-		var collectionRef01Data map[string]any
-		if len(collectionRef01DataRaw) > 0 {
-			collectionRef01Data = core.ToMapAny(collectionRef01DataRaw[0][1])
+		// CREATE
+		collectionRef01Ent := client.Collection(nil)
+		collectionRef01Data := core.ToMapAny(vs.GetProp(
+			vs.GetPath(setup.data, []any{"new", "collection"}), "collection_ref01"))
+		collectionRef01Data["site_id"] = setup.idmap["site01"]
+
+		collectionRef01DataResult, err := collectionRef01Ent.Create(collectionRef01Data, nil)
+		if err != nil {
+			t.Fatalf("create failed: %v", err)
 		}
-		// Discard guards against Go's unused-var check when the flow's steps
-		// happen not to consume the bootstrap data (e.g. list-only flows).
-		_ = collectionRef01Data
+		collectionRef01Data = core.ToMapAny(entityData(collectionRef01DataResult))
+		if collectionRef01Data == nil {
+			t.Fatal("expected create result to be a map")
+		}
+		if collectionRef01Data["id"] == nil {
+			t.Fatal("expected created entity to have an id")
+		}
 
 		// LIST
-		collectionRef01Ent := client.Collection(nil)
 		collectionRef01Match := map[string]any{
 			"site_id": setup.idmap["site01"],
 		}
@@ -117,9 +125,38 @@ func TestCollectionEntity(t *testing.T) {
 		if err != nil {
 			t.Fatalf("list failed: %v", err)
 		}
-		_, collectionRef01ListOk := collectionRef01ListResult.([]any)
+		collectionRef01List, collectionRef01ListOk := collectionRef01ListResult.([]any)
 		if !collectionRef01ListOk {
 			t.Fatalf("expected list result to be an array, got %T", collectionRef01ListResult)
+		}
+
+		foundItem := vs.Select(entityListToData(collectionRef01List), map[string]any{"id": collectionRef01Data["id"]})
+		if vs.IsEmpty(foundItem) {
+			t.Fatal("expected to find created entity in list")
+		}
+
+		// UPDATE
+		collectionRef01DataUp0Up := map[string]any{
+			"id": collectionRef01Data["id"],
+		}
+
+		collectionRef01MarkdefUp0Name := "displayName"
+		collectionRef01MarkdefUp0Value := fmt.Sprintf("Mark01-collection_ref01_%d", setup.now)
+		collectionRef01DataUp0Up[collectionRef01MarkdefUp0Name] = collectionRef01MarkdefUp0Value
+
+		collectionRef01ResdataUp0Result, err := collectionRef01Ent.Update(collectionRef01DataUp0Up, nil)
+		if err != nil {
+			t.Fatalf("update failed: %v", err)
+		}
+		collectionRef01ResdataUp0 := core.ToMapAny(entityData(collectionRef01ResdataUp0Result))
+		if collectionRef01ResdataUp0 == nil {
+			t.Fatal("expected update result to be a map")
+		}
+		if collectionRef01ResdataUp0["id"] != collectionRef01DataUp0Up["id"] {
+			t.Fatal("expected update result id to match")
+		}
+		if collectionRef01ResdataUp0[collectionRef01MarkdefUp0Name] != collectionRef01MarkdefUp0Value {
+			t.Fatalf("expected %s to be updated, got %v", collectionRef01MarkdefUp0Name, collectionRef01ResdataUp0[collectionRef01MarkdefUp0Name])
 		}
 
 		// LOAD
@@ -136,6 +173,34 @@ func TestCollectionEntity(t *testing.T) {
 		}
 		if collectionRef01DataDt0LoadResult["id"] != collectionRef01Data["id"] {
 			t.Fatal("expected load result id to match")
+		}
+
+		// REMOVE
+		collectionRef01MatchRm0 := map[string]any{
+			"id": collectionRef01Data["id"],
+		}
+		_, err = collectionRef01Ent.Remove(collectionRef01MatchRm0, nil)
+		if err != nil {
+			t.Fatalf("remove failed: %v", err)
+		}
+
+		// LIST
+		collectionRef01MatchRt0 := map[string]any{
+			"site_id": setup.idmap["site01"],
+		}
+
+		collectionRef01ListRt0Result, err := collectionRef01Ent.List(collectionRef01MatchRt0, nil)
+		if err != nil {
+			t.Fatalf("list failed: %v", err)
+		}
+		collectionRef01ListRt0, collectionRef01ListRt0Ok := collectionRef01ListRt0Result.([]any)
+		if !collectionRef01ListRt0Ok {
+			t.Fatalf("expected list result to be an array, got %T", collectionRef01ListRt0Result)
+		}
+
+		notFoundItem := vs.Select(entityListToData(collectionRef01ListRt0), map[string]any{"id": collectionRef01Data["id"]})
+		if !vs.IsEmpty(notFoundItem) {
+			t.Fatal("expected removed entity to not be in list")
 		}
 
 	})
@@ -166,7 +231,7 @@ func collectionBasicSetup(extra map[string]any) *entityTestSetup {
 
 	// Generate idmap via transform, matching TS pattern.
 	idmap, _ := vs.Transform(
-		[]any{"collection01", "collection02", "collection03", "site01", "site02", "site03"},
+		[]any{"collection01", "collection02", "collection03", "field01", "field02", "field03", "site01", "site02", "site03"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
 				"`$KEY`": "`$COPY`",

@@ -115,40 +115,12 @@ func TestCollectionDirect(t *testing.T) {
 			t.Skip(_reason)
 			return
 		}
-		if setup.live {
-			for _, _liveKey := range []string{"site01"} {
-				if v := setup.idmap[_liveKey]; v == nil {
-					t.Skipf("live test needs %s via *_ENTID env var (synthetic IDs only)", _liveKey)
-					return
-				}
-			}
-		}
 		client := setup.client
 
 		params := map[string]any{}
 		query := map[string]any{}
 		if setup.live {
-			listParams := map[string]any{}
-			listParams["site_id"] = setup.idmap["site01"]
-			listResult, listErr := client.Direct(map[string]any{
-				"path":   "sites/{site_id}/collections",
-				"method": "GET",
-				"params": listParams,
-			})
-			if listErr != nil {
-				t.Fatalf("list call failed (likely synthetic IDs against live API): %v", listErr)
-			}
-			if listResult["ok"] != true {
-				t.Fatalf("list call not ok (likely synthetic IDs against live API): %v", listResult)
-			}
-
-			// Get first entity ID from list
-			listData, _ := listResult["data"].([]any)
-			if len(listData) == 0 {
-				t.Skip("no entities to load in live mode")
-			}
-			firstEnt := core.ToMapAny(listData[0])
-			params["id"] = firstEnt["id"]
+			params["id"] = "580e63fc8c9a982ac9b8b745"
 		} else {
 			params["id"] = "direct01"
 		}

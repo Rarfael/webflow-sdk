@@ -353,6 +353,48 @@ end
 
 
 
+-- Idiomatic facade: client:Analyze():list() / client:Analyze():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Analyze(data)
+  local EntityMod = require("entity.analyze_entity")
+  if data == nil then
+    if self._analyze == nil then
+      self._analyze = EntityMod.new(self, nil)
+    end
+    return self._analyze
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Asset():list() / client:Asset():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Asset(data)
+  local EntityMod = require("entity.asset_entity")
+  if data == nil then
+    if self._asset == nil then
+      self._asset = EntityMod.new(self, nil)
+    end
+    return self._asset
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:AssetFolder():list() / client:AssetFolder():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:AssetFolder(data)
+  local EntityMod = require("entity.asset_folder_entity")
+  if data == nil then
+    if self._asset_folder == nil then
+      self._asset_folder = EntityMod.new(self, nil)
+    end
+    return self._asset_folder
+  end
+  return EntityMod.new(self, data)
+end
+
+
 -- Idiomatic facade: client:Collection():list() / client:Collection():load({ id = ... })
 -- Entity access is capitalised (PascalCase) for parity with the other SDKs.
 function WebflowSDK:Collection(data)
@@ -362,6 +404,90 @@ function WebflowSDK:Collection(data)
       self._collection = EntityMod.new(self, nil)
     end
     return self._collection
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Comment():list() / client:Comment():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Comment(data)
+  local EntityMod = require("entity.comment_entity")
+  if data == nil then
+    if self._comment == nil then
+      self._comment = EntityMod.new(self, nil)
+    end
+    return self._comment
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Component():list() / client:Component():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Component(data)
+  local EntityMod = require("entity.component_entity")
+  if data == nil then
+    if self._component == nil then
+      self._component = EntityMod.new(self, nil)
+    end
+    return self._component
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:CustomCode():list() / client:CustomCode():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:CustomCode(data)
+  local EntityMod = require("entity.custom_code_entity")
+  if data == nil then
+    if self._custom_code == nil then
+      self._custom_code = EntityMod.new(self, nil)
+    end
+    return self._custom_code
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:CustomFont():list() / client:CustomFont():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:CustomFont(data)
+  local EntityMod = require("entity.custom_font_entity")
+  if data == nil then
+    if self._custom_font == nil then
+      self._custom_font = EntityMod.new(self, nil)
+    end
+    return self._custom_font
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Form():list() / client:Form():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Form(data)
+  local EntityMod = require("entity.form_entity")
+  if data == nil then
+    if self._form == nil then
+      self._form = EntityMod.new(self, nil)
+    end
+    return self._form
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Inventory():list() / client:Inventory():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Inventory(data)
+  local EntityMod = require("entity.inventory_entity")
+  if data == nil then
+    if self._inventory == nil then
+      self._inventory = EntityMod.new(self, nil)
+    end
+    return self._inventory
   end
   return EntityMod.new(self, data)
 end
@@ -381,6 +507,90 @@ function WebflowSDK:Item(data)
 end
 
 
+-- Idiomatic facade: client:Meta():list() / client:Meta():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Meta(data)
+  local EntityMod = require("entity.meta_entity")
+  if data == nil then
+    if self._meta == nil then
+      self._meta = EntityMod.new(self, nil)
+    end
+    return self._meta
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Order():list() / client:Order():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Order(data)
+  local EntityMod = require("entity.order_entity")
+  if data == nil then
+    if self._order == nil then
+      self._order = EntityMod.new(self, nil)
+    end
+    return self._order
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Page():list() / client:Page():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Page(data)
+  local EntityMod = require("entity.page_entity")
+  if data == nil then
+    if self._page == nil then
+      self._page = EntityMod.new(self, nil)
+    end
+    return self._page
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Product():list() / client:Product():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Product(data)
+  local EntityMod = require("entity.product_entity")
+  if data == nil then
+    if self._product == nil then
+      self._product = EntityMod.new(self, nil)
+    end
+    return self._product
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:ProductsSkus():list() / client:ProductsSkus():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:ProductsSkus(data)
+  local EntityMod = require("entity.products__skus_entity")
+  if data == nil then
+    if self._products__skus == nil then
+      self._products__skus = EntityMod.new(self, nil)
+    end
+    return self._products__skus
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Setting():list() / client:Setting():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Setting(data)
+  local EntityMod = require("entity.setting_entity")
+  if data == nil then
+    if self._setting == nil then
+      self._setting = EntityMod.new(self, nil)
+    end
+    return self._setting
+  end
+  return EntityMod.new(self, data)
+end
+
+
 -- Idiomatic facade: client:Site():list() / client:Site():load({ id = ... })
 -- Entity access is capitalised (PascalCase) for parity with the other SDKs.
 function WebflowSDK:Site(data)
@@ -390,6 +600,48 @@ function WebflowSDK:Site(data)
       self._site = EntityMod.new(self, nil)
     end
     return self._site
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:SiteActivity():list() / client:SiteActivity():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:SiteActivity(data)
+  local EntityMod = require("entity.site_activity_entity")
+  if data == nil then
+    if self._site_activity == nil then
+      self._site_activity = EntityMod.new(self, nil)
+    end
+    return self._site_activity
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:Webhook():list() / client:Webhook():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:Webhook(data)
+  local EntityMod = require("entity.webhook_entity")
+  if data == nil then
+    if self._webhook == nil then
+      self._webhook = EntityMod.new(self, nil)
+    end
+    return self._webhook
+  end
+  return EntityMod.new(self, data)
+end
+
+
+-- Idiomatic facade: client:WorkspceAuditLog():list() / client:WorkspceAuditLog():load({ id = ... })
+-- Entity access is capitalised (PascalCase) for parity with the other SDKs.
+function WebflowSDK:WorkspceAuditLog(data)
+  local EntityMod = require("entity.workspce_audit_log_entity")
+  if data == nil then
+    if self._workspce_audit_log == nil then
+      self._workspce_audit_log = EntityMod.new(self, nil)
+    end
+    return self._workspce_audit_log
   end
   return EntityMod.new(self, data)
 end

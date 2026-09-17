@@ -1,14 +1,32 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go MCP server | Webflow Sites/Collections/Items API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go MCP server | Data API</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><a class="site-title" href="../index.html">Webflow Sites/Collections/Items API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/webflow-sdk">voxgig-sdk/webflow-sdk</a></div></header>
+<header class="site-header"><a class="site-title" href="../index.html">Data API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/webflow-sdk">voxgig-sdk/webflow-sdk</a></div></header>
 <div class="site-notice" role="note"></div>
-<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">Webflow Sites/Collections/Items API</a></details>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">Data API</a></details>
 <details><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/analyze.html">Analyze</a>
+<a href="../api/asset.html">Asset</a>
+<a href="../api/asset_folder.html">AssetFolder</a>
 <a href="../api/collection.html">Collection</a>
+<a href="../api/comment.html">Comment</a>
+<a href="../api/component.html">Component</a>
+<a href="../api/custom_code.html">CustomCode</a>
+<a href="../api/custom_font.html">CustomFont</a>
+<a href="../api/form.html">Form</a>
+<a href="../api/inventory.html">Inventory</a>
 <a href="../api/item.html">Item</a>
-<a href="../api/site.html">Site</a></details>
+<a href="../api/meta.html">Meta</a>
+<a href="../api/order.html">Order</a>
+<a href="../api/page.html">Page</a>
+<a href="../api/product.html">Product</a>
+<a href="../api/products__skus.html">ProductsSkus</a>
+<a href="../api/setting.html">Setting</a>
+<a href="../api/site.html">Site</a>
+<a href="../api/site_activity.html">SiteActivity</a>
+<a href="../api/webhook.html">Webhook</a>
+<a href="../api/workspce_audit_log.html">WorkspceAuditLog</a></details>
 <details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
 <a href="../guides/first-call.html">Make your first API call</a>
 <a href="../guides/errors.html">Handle errors</a>
@@ -45,16 +63,88 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../api/analyze.html">Analyze</a></td>
+<td><code>list</code></td>
+</tr>
+<tr>
+<td><a href="../api/asset.html">Asset</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/asset_folder.html">AssetFolder</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code></td>
+</tr>
+<tr>
 <td><a href="../api/collection.html">Collection</a></td>
-<td><code>list</code>, <code>load</code></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/comment.html">Comment</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/component.html">Component</a></td>
+<td><code>create</code>, <code>list</code></td>
+</tr>
+<tr>
+<td><a href="../api/custom_code.html">CustomCode</a></td>
+<td><code>create</code>, <code>list</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/custom_font.html">CustomFont</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/form.html">Form</a></td>
+<td><code>list</code>, <code>load</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/inventory.html">Inventory</a></td>
+<td><code>load</code>, <code>update</code></td>
 </tr>
 <tr>
 <td><a href="../api/item.html">Item</a></td>
-<td><code>list</code>, <code>load</code></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/meta.html">Meta</a></td>
+<td><code>load</code></td>
+</tr>
+<tr>
+<td><a href="../api/order.html">Order</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/page.html">Page</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/product.html">Product</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/products__skus.html">ProductsSkus</a></td>
+<td><code>create</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/setting.html">Setting</a></td>
+<td><code>load</code></td>
 </tr>
 <tr>
 <td><a href="../api/site.html">Site</a></td>
-<td><code>list</code>, <code>load</code></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>remove</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><a href="../api/site_activity.html">SiteActivity</a></td>
+<td><code>list</code></td>
+</tr>
+<tr>
+<td><a href="../api/webhook.html">Webhook</a></td>
+<td><code>create</code>, <code>list</code>, <code>load</code>, <code>remove</code></td>
+</tr>
+<tr>
+<td><a href="../api/workspce_audit_log.html">WorkspceAuditLog</a></td>
+<td><code>list</code></td>
 </tr>
 </tbody>
 </table>
@@ -82,7 +172,7 @@
   &quot;properties&quot;: {
     &quot;entity&quot;: {
       &quot;type&quot;: &quot;string&quot;,
-      &quot;description&quot;: &quot;collection | item | site&quot;
+      &quot;description&quot;: &quot;analyze | asset | asset_folder | collection | comment | component | custom_code | custom_font | form | inventory | item | meta | order | page | product | products__skus | setting | site | site_activity | webhook | workspce_audit_log&quot;
     },
     &quot;query&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -91,7 +181,7 @@
   }
 }
 </code></pre>
-<p>Supported entities: <code>collection</code>, <code>item</code>, <code>site</code>.</p>
+<p>Supported entities: <code>analyze</code>, <code>asset</code>, <code>asset_folder</code>, <code>collection</code>, <code>comment</code>, <code>component</code>, <code>custom_code</code>, <code>custom_font</code>, <code>form</code>, <code>item</code>, <code>order</code>, <code>page</code>, <code>product</code>, <code>site</code>, <code>site_activity</code>, <code>webhook</code>, <code>workspce_audit_log</code>.</p>
 <h3 id="webflow_load"><code>webflow_load</code></h3>
 <p>Load one record for an entity.</p>
 <pre><code class="language-json">{
@@ -102,7 +192,7 @@
   &quot;properties&quot;: {
     &quot;entity&quot;: {
       &quot;type&quot;: &quot;string&quot;,
-      &quot;description&quot;: &quot;collection | item | site&quot;
+      &quot;description&quot;: &quot;analyze | asset | asset_folder | collection | comment | component | custom_code | custom_font | form | inventory | item | meta | order | page | product | products__skus | setting | site | site_activity | webhook | workspce_audit_log&quot;
     },
     &quot;query&quot;: {
       &quot;type&quot;: &quot;object&quot;,
@@ -111,6 +201,6 @@
   }
 }
 </code></pre>
-<p>Supported entities: <code>collection</code>, <code>item</code>, <code>site</code>.</p>
+<p>Supported entities: <code>asset</code>, <code>asset_folder</code>, <code>collection</code>, <code>comment</code>, <code>custom_font</code>, <code>form</code>, <code>inventory</code>, <code>item</code>, <code>meta</code>, <code>order</code>, <code>page</code>, <code>product</code>, <code>setting</code>, <code>site</code>, <code>webhook</code>.</p>
 </main></div>
 <script src="../assets/search.js" defer></script></body></html>

@@ -40,23 +40,7 @@ const utility_1 = require("../../utility");
         const params = {};
         const query = {};
         if (setup.live) {
-            const listResult = await client.direct({
-                path: 'sites/{site_id}/collections',
-                method: 'GET',
-                params: {
-                    site_id: setup.idmap['site01'],
-                },
-            });
-            (0, node_assert_1.default)(listResult.ok && listResult.status >= 200 && listResult.status < 300, 'Live list discovery failed');
-            const listArr = unwrapListData(listResult.data);
-            if (null == listArr || listArr.length === 0) {
-                throw new Error('Live load blocked: discovery returned no entities');
-            }
-            const candidateId = listArr[0]?.id ?? listArr[0]?.id;
-            if (null == candidateId) {
-                throw new Error('Live load blocked: discovery returned no usable identity');
-            }
-            params.id = candidateId;
+            params.id = "580e63fc8c9a982ac9b8b745";
         }
         else {
             params.id = 'direct01';
