@@ -1,0 +1,99 @@
+# Entity: site_activity
+
+main: kit: entity: site_activity: {
+
+  alias: field: {}
+
+  fields: {
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "site_activity"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/activity_logs"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/activity_logs"
+          q: {
+            "$action": "activity_logs"
+            exist: [
+              "id"
+              "limit"
+              "offset"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "activity_logs"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

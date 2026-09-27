@@ -1,0 +1,285 @@
+# Entity: webhook
+
+main: kit: entity: webhook: {
+
+  alias: field: {}
+
+  fields: {
+    createdOn: {
+      fo: "date-time"
+      h: "Created On"
+      n: "createdOn"
+      r: false
+      ro: true
+      sh: "Date the Webhook registration was created"
+      t: "`$STRING`"
+    }
+    filter: {
+      h: "Filter"
+      n: "filter"
+      r: false
+      sh: "Only supported for the `form_submission` trigger type."
+      t: "`$OBJECT`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: false
+      ro: true
+      sh: "Unique identifier for the Webhook registration"
+      t: "`$STRING`"
+    }
+    lastTriggered: {
+      fo: "date-time"
+      h: "Last Triggered"
+      n: "lastTriggered"
+      r: false
+      ro: true
+      sh: "Date the Webhook instance was last triggered"
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      sh: "The name of the form you'd like to recieve notifications for."
+      t: "`$STRING`"
+    }
+    siteId: {
+      fo: "objectid"
+      h: "Site Id"
+      n: "siteId"
+      r: false
+      ro: true
+      sh: "Unique identifier for the Site the Webhook is registered in"
+      t: "`$STRING`"
+    }
+    triggerType: {
+      h: "Trigger Type"
+      n: "triggerType"
+      r: false
+      sh: "The type of event that triggered the request."
+      t: "`$STRING`"
+    }
+    url: {
+      h: "Url"
+      n: "url"
+      r: false
+      sh: "URL to send the Webhook payload to"
+      t: "`$STRING`"
+    }
+    workspaceId: {
+      fo: "objectid"
+      h: "Workspace Id"
+      n: "workspaceId"
+      r: false
+      ro: true
+      sh: "Unique identifier for the Workspace the Webhook is registered in"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "webhook"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/webhooks"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/webhooks"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "webhooks"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.filter`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/webhooks"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/webhooks"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "webhooks"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /webhooks/{webhook_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "webhook_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/webhooks/{webhook_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              webhook_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "webhooks"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.filter`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /webhooks/{webhook_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "webhook_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/webhooks/{webhook_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              webhook_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "webhooks"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

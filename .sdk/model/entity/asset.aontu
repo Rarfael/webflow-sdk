@@ -1,0 +1,518 @@
+# Entity: asset
+
+main: kit: entity: asset: {
+
+  alias: field: {}
+
+  fields: {
+    CacheControl: {
+      h: "Cache Control"
+      n: "CacheControl"
+      r: false
+      t: "`$STRING`"
+    }
+    Policy: {
+      h: "Policy"
+      n: "Policy"
+      r: false
+      t: "`$STRING`"
+    }
+    XAmzAlgorithm: {
+      h: "X Amz Algorithm"
+      n: "XAmzAlgorithm"
+      r: false
+      t: "`$STRING`"
+    }
+    XAmzCredential: {
+      h: "X Amz Credential"
+      n: "XAmzCredential"
+      r: false
+      t: "`$STRING`"
+    }
+    XAmzDate: {
+      h: "X Amz Date"
+      n: "XAmzDate"
+      r: false
+      t: "`$STRING`"
+    }
+    XAmzSignature: {
+      h: "X Amz Signature"
+      n: "XAmzSignature"
+      r: false
+      t: "`$STRING`"
+    }
+    acl: {
+      h: "Acl"
+      n: "acl"
+      r: false
+      t: "`$STRING`"
+    }
+    altText: {
+      h: "Alt Text"
+      n: "altText"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "The visual description of the asset"
+      t: "`$STRING`"
+    }
+    bucket: {
+      h: "Bucket"
+      n: "bucket"
+      r: false
+      t: "`$STRING`"
+    }
+    contentType: {
+      fo: "mime-type"
+      h: "Content Type"
+      n: "contentType"
+      r: true
+      ro: true
+      sh: "File format type"
+      t: "`$STRING`"
+    }
+    contenttype: {
+      fo: "mime-type"
+      h: "Contenttype"
+      n: "contenttype"
+      r: false
+      t: "`$STRING`"
+    }
+    createdOn: {
+      fo: "date-time"
+      h: "Created On"
+      n: "createdOn"
+      r: true
+      ro: true
+      sh: "Date the asset metadata was created"
+      t: "`$STRING`"
+    }
+    displayName: {
+      h: "Display Name"
+      n: "displayName"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "Display name of the asset"
+      t: "`$STRING`"
+    }
+    fileHash: {
+      h: "File Hash"
+      n: "fileHash"
+      r: true
+      sh: "MD5 hash of the file"
+      t: "`$STRING`"
+    }
+    fileName: {
+      h: "File Name"
+      n: "fileName"
+      r: true
+      sh: "File name including file extension."
+      t: "`$STRING`"
+    }
+    folderId: {
+      fo: "objectid"
+      h: "Folder Id"
+      n: "folderId"
+      r: false
+      sh: "The ID of the folder the asset belongs to, or `null` if the asset is at the site root."
+      t: "`$STRING`"
+    }
+    hostedUrl: {
+      fo: "uri"
+      h: "Hosted Url"
+      n: "hostedUrl"
+      r: true
+      ro: true
+      sh: "Link to the asset"
+      t: "`$STRING`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: true
+      ro: true
+      sh: "Unique identifier for this asset"
+      t: "`$STRING`"
+    }
+    key: {
+      h: "Key"
+      n: "key"
+      r: false
+      t: "`$STRING`"
+    }
+    lastUpdated: {
+      fo: "date-time"
+      h: "Last Updated"
+      n: "lastUpdated"
+      r: true
+      ro: true
+      sh: "Date the asset metadata was last updated"
+      t: "`$STRING`"
+    }
+    originalFileName: {
+      h: "Original File Name"
+      n: "originalFileName"
+      r: true
+      ro: true
+      sh: "Original file name at the time of upload"
+      t: "`$STRING`"
+    }
+    parentFolder: {
+      h: "Parent Folder"
+      n: "parentFolder"
+      r: false
+      sh: "ID of the Asset folder (optional)"
+      t: "`$STRING`"
+    }
+    siteId: {
+      fo: "objectid"
+      h: "Site Id"
+      n: "siteId"
+      r: true
+      ro: true
+      sh: "Unique identifier for the site that hosts this asset"
+      t: "`$STRING`"
+    }
+    size: {
+      h: "Size"
+      n: "size"
+      r: true
+      ro: true
+      sh: "size in bytes"
+      t: "`$INTEGER`"
+    }
+    success_action_status: {
+      h: "Success Action Status"
+      n: "success_action_status"
+      r: false
+      t: "`$STRING`"
+    }
+    variants: {
+      h: "Variants"
+      n: "variants"
+      r: true
+      sh: "A list of [asset variants](https://help.webflow.com/hc/en-us/articles/33961378697107-Responsive-images) created by Webflow to serve your site responsively."
+      t: "`$ARRAY`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "asset"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/assets"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/assets"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "assets"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.uploadDetails`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/assets"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "folder_id"
+                or: "folder_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/assets"
+          q: {
+            exist: [
+              "folder_id"
+              "limit"
+              "locale_id"
+              "offset"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "assets"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /assets/{asset_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "asset_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/assets/{asset_id}"
+          q: {
+            exist: [
+              "id"
+              "locale_id"
+            ]
+          }
+          r: {
+            param: {
+              asset_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "assets"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /assets/{asset_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "asset_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/assets/{asset_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              asset_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "assets"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /assets/{asset_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "asset_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/assets/{asset_id}"
+          q: {
+            exist: [
+              "id"
+              "locale_id"
+            ]
+          }
+          r: {
+            param: {
+              asset_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "assets"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

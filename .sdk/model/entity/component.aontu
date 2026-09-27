@@ -1,0 +1,525 @@
+# Entity: component
+
+main: kit: entity: component: {
+
+  alias: field: {}
+
+  fields: {
+    description: {
+      h: "Description"
+      n: "description"
+      r: false
+      ro: true
+      sh: "Component Description"
+      t: "`$STRING`"
+    }
+    group: {
+      h: "Group"
+      n: "group"
+      r: false
+      ro: true
+      sh: "The group that the component belongs to"
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "Unique identifier for the Component"
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      ro: true
+      sh: "Component Name"
+      t: "`$STRING`"
+    }
+    readonly: {
+      h: "Readonly"
+      n: "readonly"
+      r: false
+      ro: true
+      sh: "Indicates whether the component is read-only."
+      t: "`$BOOLEAN`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "component"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/components/{component_id}/dom"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                k: "param"
+                n: "id"
+                or: "component_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "68026fa68ef6dc744c75b833"
+                k: "query"
+                n: "branch_id"
+                or: "branch_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/components/{component_id}/dom"
+          q: {
+            "$action": "dom"
+            exist: [
+              "branch_id"
+              "id"
+              "locale_id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              component_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "components"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "dom"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /sites/{site_id}/components/{component_id}/properties"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                k: "param"
+                n: "id"
+                or: "component_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "68026fa68ef6dc744c75b833"
+                k: "query"
+                n: "branch_id"
+                or: "branch_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/components/{component_id}/properties"
+          q: {
+            "$action": "property"
+            exist: [
+              "branch_id"
+              "id"
+              "locale_id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              component_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "components"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "properties"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/components/{component_id}/dom"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                k: "param"
+                n: "id"
+                or: "component_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "68026fa68ef6dc744c75b833"
+                k: "query"
+                n: "branch_id"
+                or: "branch_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/components/{component_id}/dom"
+          q: {
+            "$action": "dom"
+            exist: [
+              "branch_id"
+              "id"
+              "limit"
+              "locale_id"
+              "offset"
+              "site_id"
+              "translatable"
+            ]
+          }
+          r: {
+            param: {
+              component_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "components"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "dom"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/components/{component_id}/properties"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                k: "param"
+                n: "id"
+                or: "component_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "68026fa68ef6dc744c75b833"
+                k: "query"
+                n: "branch_id"
+                or: "branch_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/components/{component_id}/properties"
+          q: {
+            "$action": "property"
+            exist: [
+              "branch_id"
+              "id"
+              "limit"
+              "locale_id"
+              "offset"
+              "site_id"
+              "translatable"
+            ]
+          }
+          r: {
+            param: {
+              component_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "components"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "properties"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/components"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "68026fa68ef6dc744c75b833"
+                k: "query"
+                n: "branch_id"
+                or: "branch_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/components"
+          q: {
+            exist: [
+              "branch_id"
+              "limit"
+              "offset"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "components"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

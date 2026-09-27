@@ -43,14 +43,14 @@
 <a href="../sdks/ts.html">TypeScript</a></details>
 <details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
 <a href="../tools/go-mcp.html">Go MCP server</a></details>
-<details><summary>Features</summary><a href="../features/debug.html">Request/response capture ring buffer for debugging</a>
-<a href="../features/idempotency.html">Idempotency keys for safe retries of mutating operations</a>
-<a href="../features/metrics.html">Statistics capture: per-operation counters and latency</a>
-<a href="../features/paging.html">Pagination signals for list operations</a>
-<a href="../features/ratelimit.html">Client-side rate limiting via a token bucket</a>
-<a href="../features/retry.html">Automatic retry of transient failures with exponential backoff</a>
-<a href="../features/test.html">In-memory mock transport for testing without a live server</a>
-<a href="../features/timeout.html">Per-request timeout with transport abort</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="asset">Asset</h1>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="asset">Asset</h1>
 <h2 id="operations">Operations</h2>
 <p>Every route this entity exposes. Each route links to its own reference on this page.</p>
 <table>
@@ -95,6 +95,76 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="golang">Golang</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Golang setup</a>, then call the operations:</p>
+<pre><code class="language-go">assets, err := client.Asset(nil).List(map[string]any{&quot;site_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(assets)
+asset, err := client.Asset(nil).Load(map[string]any{&quot;id&quot;: &quot;example_id&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(asset)
+created, err := client.Asset(nil).Create(map[string]any{&quot;site_id&quot;: &quot;example&quot;, &quot;altText&quot;: &quot;example&quot;, &quot;contentType&quot;: &quot;example&quot;, &quot;createdOn&quot;: &quot;example&quot;, &quot;displayName&quot;: &quot;example&quot;, &quot;fileHash&quot;: &quot;example&quot;, &quot;fileName&quot;: &quot;example&quot;, &quot;hostedUrl&quot;: &quot;example&quot;, &quot;id&quot;: &quot;example&quot;, &quot;lastUpdated&quot;: &quot;example&quot;, &quot;originalFileName&quot;: &quot;example&quot;, &quot;siteId&quot;: &quot;example&quot;, &quot;size&quot;: 1, &quot;variants&quot;: []any{}}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(created)
+updated, err := client.Asset(nil).Update(map[string]any{&quot;id&quot;: &quot;example_id&quot;, &quot;locale_id&quot;: &quot;example&quot;, &quot;CacheControl&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(updated)
+removed, err := client.Asset(nil).Remove(map[string]any{&quot;id&quot;: &quot;example_id&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(removed)
+</code></pre>
+<h3 id="javascript">JavaScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/js.html#set-up-the-client">JavaScript setup</a>, then call the operations:</p>
+<pre><code class="language-js">const assets = await client.Asset().list({ site_id: &quot;example&quot; })
+const asset = await client.Asset().load({ id: &quot;example_id&quot; })
+const created = await client.Asset().create({ site_id: &quot;example&quot;, altText: &quot;example&quot;, contentType: &quot;example&quot;, createdOn: &quot;example&quot;, displayName: &quot;example&quot;, fileHash: &quot;example&quot;, fileName: &quot;example&quot;, hostedUrl: &quot;example&quot;, id: &quot;example&quot;, lastUpdated: &quot;example&quot;, originalFileName: &quot;example&quot;, siteId: &quot;example&quot;, size: 1, variants: [] })
+const updated = await client.Asset().update({ id: &quot;example_id&quot;, locale_id: &quot;example&quot;, CacheControl: &quot;example&quot; })
+await client.Asset().remove({ id: &quot;example_id&quot; })
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local assets, err = client:Asset():list({ site_id = &quot;example&quot; })
+local asset, err = client:Asset():load({ id = &quot;example_id&quot; })
+local created, err = client:Asset():create({ site_id = &quot;example&quot;, altText = &quot;example&quot;, contentType = &quot;example&quot;, createdOn = &quot;example&quot;, displayName = &quot;example&quot;, fileHash = &quot;example&quot;, fileName = &quot;example&quot;, hostedUrl = &quot;example&quot;, id = &quot;example&quot;, lastUpdated = &quot;example&quot;, originalFileName = &quot;example&quot;, siteId = &quot;example&quot;, size = 1, variants = {} })
+local updated, err = client:Asset():update({ id = &quot;example_id&quot;, locale_id = &quot;example&quot;, CacheControl = &quot;example&quot; })
+local removed, err = client:Asset():remove({ id = &quot;example_id&quot; })
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$assets = $client-&gt;Asset()-&gt;list([&quot;site_id&quot; =&gt; &quot;example&quot;]);
+$asset = $client-&gt;Asset()-&gt;load([&quot;id&quot; =&gt; &quot;example_id&quot;]);
+$created = $client-&gt;Asset()-&gt;create([&quot;site_id&quot; =&gt; &quot;example&quot;, &quot;altText&quot; =&gt; &quot;example&quot;, &quot;contentType&quot; =&gt; &quot;example&quot;, &quot;createdOn&quot; =&gt; &quot;example&quot;, &quot;displayName&quot; =&gt; &quot;example&quot;, &quot;fileHash&quot; =&gt; &quot;example&quot;, &quot;fileName&quot; =&gt; &quot;example&quot;, &quot;hostedUrl&quot; =&gt; &quot;example&quot;, &quot;id&quot; =&gt; &quot;example&quot;, &quot;lastUpdated&quot; =&gt; &quot;example&quot;, &quot;originalFileName&quot; =&gt; &quot;example&quot;, &quot;siteId&quot; =&gt; &quot;example&quot;, &quot;size&quot; =&gt; 1, &quot;variants&quot; =&gt; []]);
+$updated = $client-&gt;Asset()-&gt;update([&quot;id&quot; =&gt; &quot;example_id&quot;, &quot;locale_id&quot; =&gt; &quot;example&quot;, &quot;CacheControl&quot; =&gt; &quot;example&quot;]);
+$client-&gt;Asset()-&gt;remove([&quot;id&quot; =&gt; &quot;example_id&quot;]);
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">assets = client.Asset().list({&quot;site_id&quot;: &quot;example&quot;})
+asset = client.Asset().load({&quot;id&quot;: &quot;example_id&quot;})
+created = client.Asset().create({ &quot;site_id&quot;: &quot;example&quot;, &quot;altText&quot;: &quot;example&quot;, &quot;contentType&quot;: &quot;example&quot;, &quot;createdOn&quot;: &quot;example&quot;, &quot;displayName&quot;: &quot;example&quot;, &quot;fileHash&quot;: &quot;example&quot;, &quot;fileName&quot;: &quot;example&quot;, &quot;hostedUrl&quot;: &quot;example&quot;, &quot;id&quot;: &quot;example&quot;, &quot;lastUpdated&quot;: &quot;example&quot;, &quot;originalFileName&quot;: &quot;example&quot;, &quot;siteId&quot;: &quot;example&quot;, &quot;size&quot;: 1, &quot;variants&quot;: [] })
+updated = client.Asset().update({&quot;id&quot;: &quot;example_id&quot;, &quot;locale_id&quot;: &quot;example&quot;, &quot;CacheControl&quot;: &quot;example&quot;})
+client.Asset().remove({&quot;id&quot;: &quot;example_id&quot;})
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const assets = await client.Asset().list({ site_id: &quot;example&quot; })
+const asset = await client.Asset().load({ id: &quot;example_id&quot; })
+const created = await client.Asset().create({ site_id: &quot;example&quot;, altText: &quot;example&quot;, contentType: &quot;example&quot;, createdOn: &quot;example&quot;, displayName: &quot;example&quot;, fileHash: &quot;example&quot;, fileName: &quot;example&quot;, hostedUrl: &quot;example&quot;, id: &quot;example&quot;, lastUpdated: &quot;example&quot;, originalFileName: &quot;example&quot;, siteId: &quot;example&quot;, size: 1, variants: [] })
+const updated = await client.Asset().update({ id: &quot;example_id&quot;, locale_id: &quot;example&quot;, CacheControl: &quot;example&quot; })
+await client.Asset().remove({ id: &quot;example_id&quot; })
+</code></pre>
 <h2 id="fields">Fields</h2>
 <table>
 <thead>
@@ -110,43 +180,43 @@
 <td><code>CacheControl</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Cache Control</td>
 </tr>
 <tr>
 <td><code>Policy</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Policy</td>
 </tr>
 <tr>
 <td><code>XAmzAlgorithm</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>X Amz Algorithm</td>
 </tr>
 <tr>
 <td><code>XAmzCredential</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>X Amz Credential</td>
 </tr>
 <tr>
 <td><code>XAmzDate</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>X Amz Date</td>
 </tr>
 <tr>
 <td><code>XAmzSignature</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>X Amz Signature</td>
 </tr>
 <tr>
 <td><code>acl</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Acl</td>
 </tr>
 <tr>
 <td><code>altText</code></td>
@@ -158,7 +228,7 @@
 <td><code>bucket</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Bucket</td>
 </tr>
 <tr>
 <td><code>contentType</code></td>
@@ -170,7 +240,7 @@
 <td><code>contenttype</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Contenttype</td>
 </tr>
 <tr>
 <td><code>createdOn</code></td>
@@ -218,7 +288,7 @@
 <td><code>key</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Key</td>
 </tr>
 <tr>
 <td><code>lastUpdated</code></td>
@@ -254,7 +324,7 @@
 <td><code>success_action_status</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Success Action Status</td>
 </tr>
 <tr>
 <td><code>variants</code></td>
@@ -734,7 +804,7 @@
 <td><code>assets[].folderId</code></td>
 <td><code>string (objectid)</code></td>
 <td>No</td>
-<td>The ID of the folder the asset belongs to, or <code>null</code> if the asset is at the site root. This field is present only in list responses (<code>GET /sites/&amp;#123;site_id&amp;#125;/assets</code>).</td>
+<td>The ID of the folder the asset belongs to, or <code>null</code> if the asset is at the site root. This field is present only in list responses (<code>GET /sites/&amp;#123;</code>site_id<code>&amp;#125;/assets</code>).</td>
 </tr>
 <tr>
 <td><code>assets[].hostedUrl</code></td>
@@ -1132,7 +1202,7 @@
 <td><code>folderId</code></td>
 <td><code>string (objectid)</code></td>
 <td>No</td>
-<td>The ID of the folder the asset belongs to, or <code>null</code> if the asset is at the site root. This field is present only in list responses (<code>GET /sites/&amp;#123;site_id&amp;#125;/assets</code>).</td>
+<td>The ID of the folder the asset belongs to, or <code>null</code> if the asset is at the site root. This field is present only in list responses (<code>GET /sites/&amp;#123;</code>site_id<code>&amp;#125;/assets</code>).</td>
 </tr>
 <tr>
 <td><code>hostedUrl</code></td>
@@ -1772,7 +1842,7 @@
 <td><code>folderId</code></td>
 <td><code>string (objectid)</code></td>
 <td>No</td>
-<td>The ID of the folder the asset belongs to, or <code>null</code> if the asset is at the site root. This field is present only in list responses (<code>GET /sites/&amp;#123;site_id&amp;#125;/assets</code>).</td>
+<td>The ID of the folder the asset belongs to, or <code>null</code> if the asset is at the site root. This field is present only in list responses (<code>GET /sites/&amp;#123;</code>site_id<code>&amp;#125;/assets</code>).</td>
 </tr>
 <tr>
 <td><code>hostedUrl</code></td>

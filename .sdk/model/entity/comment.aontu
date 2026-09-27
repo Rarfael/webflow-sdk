@@ -1,0 +1,561 @@
+# Entity: comment
+
+main: kit: entity: comment: {
+
+  alias: field: {}
+
+  fields: {
+    author: {
+      h: "Author"
+      n: "author"
+      r: true
+      t: "`$OBJECT`"
+    }
+    breakpoint: {
+      h: "Breakpoint"
+      n: "breakpoint"
+      r: true
+      sh: "The breakpoint the comment was left on"
+      t: "`$STRING`"
+    }
+    content: {
+      h: "Content"
+      n: "content"
+      r: true
+      sh: "The content of the comment reply"
+      t: "`$STRING`"
+    }
+    createdOn: {
+      fo: "date-string"
+      h: "Created On"
+      n: "createdOn"
+      r: true
+      sh: "The date the item was created"
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "Unique identifier for the comment thread"
+      t: "`$STRING`"
+    }
+    isResolved: {
+      h: "Is Resolved"
+      n: "isResolved"
+      r: true
+      sh: "Boolean determining if the comment thread is resolved"
+      t: "`$BOOLEAN`"
+    }
+    itemId: {
+      h: "Item Id"
+      n: "itemId"
+      r: true
+      ro: true
+      sh: "The item unique identifier"
+      t: "`$STRING`"
+    }
+    lastUpdated: {
+      fo: "date-string"
+      h: "Last Updated"
+      n: "lastUpdated"
+      r: true
+      sh: "The date the item was last updated"
+      t: "`$STRING`"
+    }
+    localeId: {
+      h: "Locale Id"
+      n: "localeId"
+      r: true
+      ro: true
+      sh: "The locale unique identifier"
+      t: "`$STRING`"
+    }
+    mentionedUsers: {
+      h: "Mentioned Users"
+      n: "mentionedUsers"
+      r: true
+      sh: "List of mentioned users."
+      t: "`$ARRAY`"
+    }
+    pageId: {
+      h: "Page Id"
+      n: "pageId"
+      r: true
+      sh: "The page unique identifier"
+      t: "`$STRING`"
+    }
+    resolved: {
+      h: "Resolved"
+      n: "resolved"
+      r: true
+      sh: "Set to `true` to resolve the thread, or `false` to unresolve it"
+      t: "`$BOOLEAN`"
+    }
+    siteId: {
+      h: "Site Id"
+      n: "siteId"
+      r: true
+      sh: "The site unique identifier"
+      t: "`$STRING`"
+    }
+    url: {
+      h: "Url"
+      n: "url"
+      r: true
+      sh: "The URL of the page the comment was left on"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "comment"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/comments/{comment_thread_id}/replies"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "comment_thread_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/comments/{comment_thread_id}/replies"
+          q: {
+            "$action": "reply"
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              comment_thread_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "comments"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "replies"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/comments/{comment_thread_id}/replies"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "comment_thread_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "sort_by"
+                or: "sort_by"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "sort_order"
+                or: "sort_order"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/comments/{comment_thread_id}/replies"
+          q: {
+            "$action": "reply"
+            exist: [
+              "id"
+              "limit"
+              "locale_id"
+              "offset"
+              "site_id"
+              "sort_by"
+              "sort_order"
+            ]
+          }
+          r: {
+            param: {
+              comment_thread_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "comments"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "replies"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/comments"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "sort_by"
+                or: "sort_by"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "sort_order"
+                or: "sort_order"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/comments"
+          q: {
+            exist: [
+              "limit"
+              "locale_id"
+              "offset"
+              "site_id"
+              "sort_by"
+              "sort_order"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "comments"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/comments/{comment_thread_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "comment_thread_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "sort_by"
+                or: "sort_by"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "sort_order"
+                or: "sort_order"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/comments/{comment_thread_id}"
+          q: {
+            exist: [
+              "id"
+              "limit"
+              "locale_id"
+              "offset"
+              "site_id"
+              "sort_by"
+              "sort_order"
+            ]
+          }
+          r: {
+            param: {
+              comment_thread_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "comments"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/comments/{comment_thread_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "comment_thread_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/comments/{comment_thread_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              comment_thread_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "comments"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

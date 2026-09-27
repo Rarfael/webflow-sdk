@@ -162,7 +162,7 @@ function collection_basic_setup($extra)
 
     // Generate idmap.
     $idmap = [];
-    foreach (["collection01", "collection02", "collection03", "field01", "field02", "field03", "site01", "site02", "site03"] as $k) {
+    foreach (["collection01", "collection02", "collection03", "site01", "site02", "site03"] as $k) {
         $idmap[$k] = strtoupper($k);
     }
 

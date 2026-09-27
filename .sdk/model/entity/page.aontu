@@ -1,0 +1,610 @@
+# Entity: page
+
+main: kit: entity: page: {
+
+  alias: field: {}
+
+  fields: {
+    archived: {
+      h: "Archived"
+      n: "archived"
+      r: false
+      ro: true
+      sh: "Whether the Page has been archived"
+      t: "`$BOOLEAN`"
+    }
+    branchId: {
+      fo: "objectid"
+      h: "Branch Id"
+      n: "branchId"
+      r: false
+      sh: "If the Page is a Branch of another Page, this is the ID of the Branch"
+      t: "`$STRING`"
+    }
+    canBranch: {
+      h: "Can Branch"
+      n: "canBranch"
+      r: false
+      ro: true
+      sh: "Indicates whether the Page supports [Page Branching](https://university.webflow.com/lesson/page-branching)."
+      t: "`$BOOLEAN`"
+    }
+    collectionId: {
+      fo: "objectid"
+      h: "Collection Id"
+      n: "collectionId"
+      r: false
+      ro: true
+      sh: "Unique identifier for a linked Collection, value will be null if the Page is not part of a Collection."
+      t: "`$STRING`"
+    }
+    createdOn: {
+      fo: "date-time"
+      h: "Created On"
+      n: "createdOn"
+      r: false
+      ro: true
+      sh: "The date the Page was created"
+      t: "`$STRING`"
+    }
+    draft: {
+      h: "Draft"
+      n: "draft"
+      r: false
+      ro: true
+      sh: "Whether the Page is a draft"
+      t: "`$BOOLEAN`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "Unique identifier for the Page"
+      t: "`$STRING`"
+    }
+    isBranch: {
+      h: "Is Branch"
+      n: "isBranch"
+      r: false
+      ro: true
+      sh: "Indicates whether the Page is a Branch of another Page [Page Branching](https://university.webflow.com/lesson/page-branching)"
+      t: "`$BOOLEAN`"
+    }
+    lastUpdated: {
+      fo: "date-time"
+      h: "Last Updated"
+      n: "lastUpdated"
+      r: false
+      ro: true
+      sh: "The date the Page was most recently updated"
+      t: "`$STRING`"
+    }
+    localeId: {
+      fo: "objectid"
+      h: "Locale Id"
+      n: "localeId"
+      r: false
+      ro: true
+      sh: "Unique ID of the page locale"
+      t: "`$STRING`"
+    }
+    openGraph: {
+      h: "Open Graph"
+      n: "openGraph"
+      r: false
+      sh: "Open Graph fields for the Page"
+      t: "`$OBJECT`"
+    }
+    parentId: {
+      fo: "objectid"
+      h: "Parent Id"
+      n: "parentId"
+      r: false
+      ro: true
+      sh: "Identifier of the parent folder"
+      t: "`$STRING`"
+    }
+    publishedPath: {
+      h: "Published Path"
+      n: "publishedPath"
+      r: false
+      ro: true
+      sh: "Relative path of the published page URL"
+      t: "`$STRING`"
+    }
+    seo: {
+      h: "Seo"
+      n: "seo"
+      r: false
+      sh: "SEO-related fields for the Page"
+      t: "`$OBJECT`"
+    }
+    siteId: {
+      fo: "objectid"
+      h: "Site Id"
+      n: "siteId"
+      r: false
+      ro: true
+      sh: "Unique identifier for the Site"
+      t: "`$STRING`"
+    }
+    slug: {
+      h: "Slug"
+      n: "slug"
+      r: false
+      sh: "slug of the Page (derived from title)"
+      t: "`$STRING`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      r: false
+      sh: "Title of the Page"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "page"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /pages/{page_id}/dom"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "63c720f9347c2139b248e552"
+                k: "param"
+                n: "id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/pages/{page_id}/dom"
+          q: {
+            "$action": "dom"
+            exist: [
+              "id"
+              "locale_id"
+            ]
+          }
+          r: {
+            param: {
+              page_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "dom"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /pages/{page_id}/dom"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "63c720f9347c2139b248e552"
+                k: "param"
+                n: "id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/pages/{page_id}/dom"
+          q: {
+            "$action": "dom"
+            exist: [
+              "id"
+              "limit"
+              "locale_id"
+              "offset"
+              "translatable"
+            ]
+          }
+          r: {
+            param: {
+              page_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "dom"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/pages"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/pages"
+          q: {
+            exist: [
+              "limit"
+              "locale_id"
+              "offset"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "pages"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /pages/{page_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "63c720f9347c2139b248e552"
+                k: "param"
+                n: "id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/pages/{page_id}"
+          q: {
+            exist: [
+              "id"
+              "locale_id"
+              "translatable"
+            ]
+          }
+          r: {
+            param: {
+              page_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /pages/{page_id}/custom_code"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "63c720f9347c2139b248e552"
+                k: "param"
+                n: "id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/pages/{page_id}/custom_code"
+          q: {
+            "$action": "custom_code"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              page_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "custom_code"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PUT /pages/{page_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "63c720f9347c2139b248e552"
+                k: "param"
+                n: "id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "locale_id"
+                or: "locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/pages/{page_id}"
+          q: {
+            exist: [
+              "id"
+              "locale_id"
+            ]
+          }
+          r: {
+            param: {
+              page_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "PUT /pages/{page_id}/custom_code"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "63c720f9347c2139b248e552"
+                k: "param"
+                n: "id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/pages/{page_id}/custom_code"
+          q: {
+            "$action": "custom_code"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              page_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "custom_code"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

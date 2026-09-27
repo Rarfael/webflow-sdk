@@ -1,0 +1,1308 @@
+# Entity: item
+
+main: kit: entity: item: {
+
+  alias: field: {}
+
+  fields: {
+    cmsLocaleId: {
+      h: "Cms Locale Id"
+      n: "cmsLocaleId"
+      r: false
+      sh: "Identifier for the locale of the CMS item"
+      t: "`$STRING`"
+    }
+    createdOn: {
+      fo: "date-string"
+      h: "Created On"
+      n: "createdOn"
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      ro: true
+      sh: "The date the item was created"
+      t: "`$STRING`"
+    }
+    fieldData: {
+      h: "Field Data"
+      n: "fieldData"
+      op: {
+        list: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
+      t: "`$OBJECT`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      ro: true
+      sh: "Unique identifier for the Item"
+      t: "`$STRING`"
+    }
+    isArchived: {
+      h: "Is Archived"
+      n: "isArchived"
+      r: false
+      sh: "Boolean determining if the Item is set to archived"
+      t: "`$BOOLEAN`"
+    }
+    isDraft: {
+      h: "Is Draft"
+      n: "isDraft"
+      r: false
+      sh: "Sets the item's draft state."
+      t: "`$BOOLEAN`"
+    }
+    items: {
+      h: "Items"
+      n: "items"
+      r: false
+      t: "`$ARRAY`"
+    }
+    lastPublished: {
+      fo: "date-string"
+      h: "Last Published"
+      n: "lastPublished"
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      ro: true
+      sh: "The date the item was last published"
+      t: "`$STRING`"
+    }
+    lastUpdated: {
+      fo: "date-string"
+      h: "Last Updated"
+      n: "lastUpdated"
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      ro: true
+      sh: "The date the item was last updated"
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      sh: "Name of the Item"
+      t: "`$STRING`"
+    }
+    slug: {
+      h: "Slug"
+      n: "slug"
+      r: true
+      sh: "URL structure of the Item in your site."
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "item"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /collections/{collection_id}/items"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: true
+                k: "query"
+                n: "skip_invalid_file"
+                or: "skip_invalid_file"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/collections/{collection_id}/items"
+          q: {
+            exist: [
+              "collection_id"
+              "skip_invalid_file"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /collections/{collection_id}/items/bulk"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: true
+                k: "query"
+                n: "skip_invalid_file"
+                or: "skip_invalid_file"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/collections/{collection_id}/items/bulk"
+          q: {
+            "$action": "bulk"
+            exist: [
+              "collection_id"
+              "skip_invalid_file"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              lit: "bulk"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /collections/{collection_id}/items/live"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: true
+                k: "query"
+                n: "skip_invalid_file"
+                or: "skip_invalid_file"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/collections/{collection_id}/items/live"
+          q: {
+            "$action": "live"
+            exist: [
+              "collection_id"
+              "skip_invalid_file"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              lit: "live"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /collections/{collection_id}/items/publish"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/collections/{collection_id}/items/publish"
+          q: {
+            "$action": "publish"
+            exist: [
+              "collection_id"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              lit: "publish"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /collections/{collection_id}/items"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "cms_locale_id"
+                or: "cms_locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "created_on"
+                or: "created_on"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "last_published"
+                or: "last_published"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "last_updated"
+                or: "last_updated"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "name"
+                or: "name"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "slug"
+                or: "slug"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "sort_by"
+                or: "sort_by"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "sort_order"
+                or: "sort_order"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/collections/{collection_id}/items"
+          q: {
+            exist: [
+              "cms_locale_id"
+              "collection_id"
+              "created_on"
+              "filter"
+              "last_published"
+              "last_updated"
+              "limit"
+              "name"
+              "offset"
+              "slug"
+              "sort"
+              "sort_by"
+              "sort_order"
+              "translatable"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /collections/{collection_id}/items/live"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "cms_locale_id"
+                or: "cms_locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "created_on"
+                or: "created_on"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "last_published"
+                or: "last_published"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "last_updated"
+                or: "last_updated"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "name"
+                or: "name"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "slug"
+                or: "slug"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "query"
+                n: "sort_by"
+                or: "sort_by"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "sort_order"
+                or: "sort_order"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/collections/{collection_id}/items/live"
+          q: {
+            "$action": "live"
+            exist: [
+              "cms_locale_id"
+              "collection_id"
+              "created_on"
+              "filter"
+              "last_published"
+              "last_updated"
+              "limit"
+              "name"
+              "offset"
+              "slug"
+              "sort"
+              "sort_by"
+              "sort_order"
+              "translatable"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              lit: "live"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /collections/{collection_id}/items/{item_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "item_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "cms_locale_id"
+                or: "cms_locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/collections/{collection_id}/items/{item_id}"
+          q: {
+            exist: [
+              "cms_locale_id"
+              "collection_id"
+              "id"
+              "translatable"
+            ]
+          }
+          r: {
+            param: {
+              item_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.fieldData`"
+          }
+        }
+        {
+          co: {
+            id: "GET /collections/{collection_id}/items/{item_id}/live"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "item_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "cms_locale_id"
+                or: "cms_locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "65427cf400e02b306eaa04a0"
+                k: "query"
+                n: "translatable"
+                or: "translatable"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/collections/{collection_id}/items/{item_id}/live"
+          q: {
+            "$action": "live"
+            exist: [
+              "cms_locale_id"
+              "collection_id"
+              "id"
+              "translatable"
+            ]
+          }
+          r: {
+            param: {
+              item_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "live"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.fieldData`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /collections/{collection_id}/items/{item_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "item_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "cms_locale_id"
+                or: "cms_locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/collections/{collection_id}/items/{item_id}"
+          q: {
+            exist: [
+              "cms_locale_id"
+              "collection_id"
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              item_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /collections/{collection_id}/items/{item_id}/live"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "item_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                k: "query"
+                n: "cms_locale_id"
+                or: "cms_locale_id"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/collections/{collection_id}/items/{item_id}/live"
+          q: {
+            "$action": "live"
+            exist: [
+              "cms_locale_id"
+              "collection_id"
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              item_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "live"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /collections/{collection_id}/items"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/collections/{collection_id}/items"
+          q: {
+            exist: [
+              "collection_id"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /collections/{collection_id}/items/live"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/collections/{collection_id}/items/live"
+          q: {
+            "$action": "live"
+            exist: [
+              "collection_id"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              lit: "live"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /collections/{collection_id}/items/{item_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "item_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: true
+                k: "query"
+                n: "skip_invalid_file"
+                or: "skip_invalid_file"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/collections/{collection_id}/items/{item_id}"
+          q: {
+            exist: [
+              "collection_id"
+              "id"
+              "skip_invalid_file"
+            ]
+          }
+          r: {
+            param: {
+              item_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.fieldData`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /collections/{collection_id}/items/{item_id}/live"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e64008c9a982ac9b8b754"
+                k: "param"
+                n: "id"
+                or: "item_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: true
+                k: "query"
+                n: "skip_invalid_file"
+                or: "skip_invalid_file"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/collections/{collection_id}/items/{item_id}/live"
+          q: {
+            "$action": "live"
+            exist: [
+              "collection_id"
+              "id"
+              "skip_invalid_file"
+            ]
+          }
+          r: {
+            param: {
+              item_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "live"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.fieldData`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /collections/{collection_id}/items"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: true
+                k: "query"
+                n: "skip_invalid_file"
+                or: "skip_invalid_file"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/collections/{collection_id}/items"
+          q: {
+            exist: [
+              "collection_id"
+              "skip_invalid_file"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /collections/{collection_id}/items/live"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "collection_id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: true
+                k: "query"
+                n: "skip_invalid_file"
+                or: "skip_invalid_file"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/collections/{collection_id}/items/live"
+          q: {
+            "$action": "live"
+            exist: [
+              "collection_id"
+              "skip_invalid_file"
+            ]
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              lit: "live"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.collection")]
+  ]
+
+}

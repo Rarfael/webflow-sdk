@@ -112,7 +112,7 @@ function workspce_audit_log_basic_setup($extra)
 
     // Generate idmap.
     $idmap = [];
-    foreach (["workspce_audit_log01", "workspce_audit_log02", "workspce_audit_log03", "workspace01", "workspace02", "workspace03", "workspace_or_slug01"] as $k) {
+    foreach (["workspce_audit_log01", "workspce_audit_log02", "workspce_audit_log03", "workspace_or_slug01"] as $k) {
         $idmap[$k] = strtoupper($k);
     }
 

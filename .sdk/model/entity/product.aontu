@@ -1,0 +1,376 @@
+# Entity: product
+
+main: kit: entity: product: {
+
+  alias: field: {}
+
+  fields: {
+    category: {
+      h: "Category"
+      n: "category"
+      r: false
+      sh: "The category your product belongs to."
+      t: "`$ARRAY`"
+    }
+    defaultsku: {
+      fo: "objectid"
+      h: "Defaultsku"
+      n: "defaultsku"
+      r: false
+      sh: "The default SKU associated with this product."
+      t: "`$STRING`"
+    }
+    description: {
+      h: "Description"
+      n: "description"
+      r: false
+      sh: "A description of your product"
+      t: "`$STRING`"
+    }
+    ecproducttype: {
+      h: "Ecproducttype"
+      n: "ecproducttype"
+      r: false
+      sh: "<a href=\"https://university.webflow.com/lesson/add-and-manage-products-and-categories?topics=ecommerce#how-to-understand-product-types\">Product types.</a> Enums reflect the following values in order: Physical, Digital, Service, Advanced\""
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      sh: "Name of the Product"
+      t: "`$STRING`"
+    }
+    product: {
+      h: "Product"
+      n: "product"
+      op: {
+        create: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
+      sh: "The Product object"
+      t: "`$OBJECT`"
+    }
+    publishStatus: {
+      h: "Publish Status"
+      n: "publishStatus"
+      r: false
+      sh: "Indicate whether your Product should be set as \"staging\" or \"live\""
+      t: "`$STRING`"
+    }
+    shippable: {
+      h: "Shippable"
+      n: "shippable"
+      r: false
+      sh: "Boolean determining if the Product is shippable"
+      t: "`$BOOLEAN`"
+    }
+    sku: {
+      h: "Sku"
+      n: "sku"
+      op: {
+        update: {
+          req: false
+          type: "`$OBJECT`"
+        }
+      }
+      r: true
+      sh: "The SKU object"
+      t: "`$OBJECT`"
+    }
+    skuproperties: {
+      h: "Skuproperties"
+      n: "skuproperties"
+      r: false
+      sh: "Variant types to include in SKUs"
+      t: "`$ARRAY`"
+    }
+    skus: {
+      h: "Skus"
+      n: "skus"
+      r: false
+      sh: "A list of SKU Objects"
+      t: "`$ARRAY`"
+    }
+    slug: {
+      h: "Slug"
+      n: "slug"
+      r: false
+      sh: "URL structure of the Product in your site."
+      t: "`$STRING`"
+    }
+    taxcategory: {
+      h: "Taxcategory"
+      n: "taxcategory"
+      r: false
+      sh: "Product tax class"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "product"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/products"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/products"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "products"
+            }
+          ]
+          t: {
+            req: {
+              product: "`reqdata`"
+            }
+            res: "`body.product`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/products"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/products"
+          q: {
+            exist: [
+              "limit"
+              "offset"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "products"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/products/{product_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "product_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/products/{product_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              product_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "products"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.product`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/products/{product_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "product_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/products/{product_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              product_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "products"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: {
+              product: "`reqdata`"
+            }
+            res: "`body.fieldData`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

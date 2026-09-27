@@ -1,0 +1,461 @@
+# Generated from the API definition and overwritten on every build: do not
+# edit this file. Put customizations in the guide entry file, which includes
+# this one and overrides its defaults:
+#   guide.aontu
+
+guide: {
+  metrics: count: entity: 21
+  metrics: count: path: 75
+  metrics: count: method: 126
+
+  entity: analyze: {
+    path: "/sites/{site_id}/analyze/reports/time_on_page": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/analyze/reports/top_dimensions": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/analyze/reports/top_events": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/analyze/reports/top_pages": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/analyze/reports/traffic": {
+      op: list: method: *GET
+    }
+  }
+
+  entity: asset: {
+    path: "/assets/{asset_id}": {
+      rename: param: "asset_id": *"id"
+      op: load: method: *GET
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/assets": {
+      op: create: method: *POST
+      op: create: transform: res: *("`body.uploadDetails`")|top
+      op: list: method: *GET
+    }
+  }
+
+  entity: asset_folder: {
+    path: "/asset_folders/{asset_folder_id}": {
+      rename: param: "asset_folder_id": *"id"
+      op: load: method: *GET
+    }
+    path: "/sites/{site_id}/asset_folders": {
+      op: create: method: *POST
+      op: list: method: *GET
+    }
+  }
+
+  entity: collection: {
+    path: "/collections/{collection_id}": {
+      rename: param: "collection_id": *"id"
+      op: load: method: *GET
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/collections/{collection_id}/fields": {
+      action: "field": {}
+      rename: param: "collection_id": *"id"
+      op: create: method: *POST
+    }
+    path: "/collections/{collection_id}/fields/{field_id}": {
+      rename: param: "collection_id": *"id"
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.validations`")|top
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/collections": {
+      op: create: method: *POST
+      op: list: method: *GET
+      op: list: transform: res: *("`body.collections`")|top
+    }
+  }
+
+  entity: comment: {
+    path: "/sites/{site_id}/comments": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/comments/{comment_thread_id}": {
+      rename: param: "comment_thread_id": *"id"
+      op: load: method: *GET
+      op: patch: method: *PATCH
+    }
+    path: "/sites/{site_id}/comments/{comment_thread_id}/replies": {
+      action: "reply": {}
+      rename: param: "comment_thread_id": *"id"
+      op: create: method: *POST
+      op: list: method: *GET
+    }
+  }
+
+  entity: component: {
+    path: "/sites/{site_id}/components": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/components/{component_id}/dom": {
+      action: "dom": {}
+      rename: param: "component_id": *"id"
+      op: create: method: *POST
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/components/{component_id}/properties": {
+      action: "property": {}
+      rename: param: "component_id": *"id"
+      op: create: method: *POST
+      op: list: method: *GET
+    }
+  }
+
+  entity: custom_code: {
+    path: "/pages/{page_id}/custom_code": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.scripts`")|top
+    }
+    path: "/sites/{site_id}/custom_code": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.scripts`")|top
+      op: remove: method: *DELETE
+      op: update: method: *PUT
+    }
+    path: "/sites/{site_id}/custom_code/blocks": {
+      action: "block": {}
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/registered_scripts": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/registered_scripts/hosted": {
+      op: create: method: *POST
+    }
+    path: "/sites/{site_id}/registered_scripts/inline": {
+      op: create: method: *POST
+    }
+  }
+
+  entity: custom_font: {
+    path: "/sites/{site_id}/custom_fonts": {
+      op: create: method: *POST
+      op: create: transform: req: "axes": *("`reqdata.axis`")|top
+      op: create: transform: req: "fileHash": *("`reqdata.file_hash`")|top
+      op: create: transform: req: "fileName": *("`reqdata.file_name`")|top
+      op: create: transform: req: "fontDisplay": *("`reqdata.font_display`")|top
+      op: create: transform: req: "fontFamily": *("`reqdata.font_family`")|top
+      op: create: transform: req: "italic": *("`reqdata.italic`")|top
+      op: create: transform: req: "weight": *("`reqdata.weight`")|top
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/custom_fonts/batchCreate": {
+      action: "batch_create": {}
+      op: create: method: *POST
+      op: create: transform: req: "items": *("`reqdata.item`")|top
+    }
+    path: "/sites/{site_id}/custom_fonts/batchDelete": {
+      action: "batch_delete": {}
+      op: create: method: *POST
+      op: create: transform: req: "items": *("`reqdata.item`")|top
+    }
+    path: "/sites/{site_id}/custom_fonts/{font_id}": {
+      rename: param: "font_id": *"id"
+      op: load: method: *GET
+      op: load: transform: res: *("`body.customFont`")|top
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.customFont`")|top
+      op: patch: transform: req: "fontDisplay": *("`reqdata.font_display`")|top
+      op: patch: transform: req: "fontFamily": *("`reqdata.font_family`")|top
+      op: patch: transform: req: "italic": *("`reqdata.italic`")|top
+      op: patch: transform: req: "weight": *("`reqdata.weight`")|top
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/custom_fonts/{font_id}/file": {
+      action: "file": {}
+      rename: param: "font_id": *"id"
+      op: update: method: *PUT
+      op: update: transform: req: "axes": *("`reqdata.axis`")|top
+      op: update: transform: req: "fileHash": *("`reqdata.file_hash`")|top
+      op: update: transform: req: "fileName": *("`reqdata.file_name`")|top
+    }
+  }
+
+  entity: form: {
+    path: "/form_submissions/{form_submission_id}": {
+      op: load: method: *GET
+      op: load: transform: res: *("`body.formResponse`")|top
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.formResponse`")|top
+      op: remove: method: *DELETE
+    }
+    path: "/forms/{form_id}": {
+      rename: param: "form_id": *"id"
+      op: load: method: *GET
+    }
+    path: "/forms/{form_id}/submissions": {
+      action: "submission": {}
+      rename: param: "form_id": *"id"
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/form_submissions": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/form_submissions/{form_submission_id}": {
+      op: load: method: *GET
+      op: load: transform: res: *("`body.formResponse`")|top
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.formResponse`")|top
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/forms": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/forms/{form_id}/submissions": {
+      action: "submission": {}
+      rename: param: "form_id": *"id"
+      op: list: method: *GET
+    }
+  }
+
+  entity: inventory: {
+    path: "/collections/{sku_collection_id}/items/{sku_id}/inventory": {
+      rename: param: "sku_collection_id": *"collection_id"
+      rename: param: "sku_id": *"item_id"
+      op: load: method: *GET
+      op: patch: method: *PATCH
+    }
+  }
+
+  entity: item: {
+    path: "/collections/{collection_id}/items": {
+      op: create: method: *POST
+      op: list: method: *GET
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/collections/{collection_id}/items/bulk": {
+      action: "bulk": {}
+      op: create: method: *POST
+    }
+    path: "/collections/{collection_id}/items/live": {
+      action: "live": {}
+      op: create: method: *POST
+      op: list: method: *GET
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/collections/{collection_id}/items/publish": {
+      action: "publish": {}
+      op: create: method: *POST
+    }
+    path: "/collections/{collection_id}/items/{item_id}": {
+      rename: param: "item_id": *"id"
+      op: load: method: *GET
+      op: load: transform: res: *("`body.fieldData`")|top
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.fieldData`")|top
+      op: remove: method: *DELETE
+    }
+    path: "/collections/{collection_id}/items/{item_id}/live": {
+      action: "live": {}
+      rename: param: "item_id": *"id"
+      op: load: method: *GET
+      op: load: transform: res: *("`body.fieldData`")|top
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.fieldData`")|top
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: meta: {
+    path: "/token/authorized_by": {
+      op: load: method: *GET
+    }
+    path: "/token/introspect": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: order: {
+    path: "/sites/{site_id}/orders": {
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/orders/{order_id}": {
+      rename: param: "order_id": *"id"
+      op: load: method: *GET
+      op: patch: method: *PATCH
+    }
+    path: "/sites/{site_id}/orders/{order_id}/fulfill": {
+      action: "fulfill": {}
+      rename: param: "order_id": *"id"
+      op: create: method: *POST
+    }
+    path: "/sites/{site_id}/orders/{order_id}/refund": {
+      action: "refund": {}
+      rename: param: "order_id": *"id"
+      op: create: method: *POST
+    }
+    path: "/sites/{site_id}/orders/{order_id}/unfulfill": {
+      action: "unfulfill": {}
+      rename: param: "order_id": *"id"
+      op: create: method: *POST
+    }
+  }
+
+  entity: page: {
+    path: "/pages/{page_id}": {
+      rename: param: "page_id": *"id"
+      op: load: method: *GET
+      op: update: method: *PUT
+    }
+    path: "/pages/{page_id}/custom_code": {
+      action: "custom_code": {}
+      rename: param: "page_id": *"id"
+      op: remove: method: *DELETE
+      op: update: method: *PUT
+    }
+    path: "/pages/{page_id}/dom": {
+      action: "dom": {}
+      rename: param: "page_id": *"id"
+      op: create: method: *POST
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/pages": {
+      op: list: method: *GET
+    }
+  }
+
+  entity: product: {
+    path: "/sites/{site_id}/products": {
+      op: create: method: *POST
+      op: create: transform: res: *("`body.product`")|top
+      op: create: transform: req: "product": *("`reqdata`")|top
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/products/{product_id}": {
+      rename: param: "product_id": *"id"
+      op: load: method: *GET
+      op: load: transform: res: *("`body.product`")|top
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.fieldData`")|top
+      op: patch: transform: req: "product": *("`reqdata`")|top
+    }
+  }
+
+  entity: products__skus: {
+    path: "/sites/{site_id}/products/{product_id}/skus": {
+      op: create: method: *POST
+    }
+    path: "/sites/{site_id}/products/{product_id}/skus/{sku_id}": {
+      rename: param: "sku_id": *"id"
+      op: patch: method: *PATCH
+      op: patch: transform: res: *("`body.fieldData`")|top
+    }
+  }
+
+  entity: setting: {
+    path: "/sites/{site_id}/ecommerce/settings": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: site: {
+    path: "/sites": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.sites`")|top
+    }
+    path: "/sites/{site_id}": {
+      rename: param: "site_id": *"id"
+      op: load: method: *GET
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/custom_domains": {
+      action: "custom_domain": {}
+      rename: param: "site_id": *"id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.customDomains`")|top
+    }
+    path: "/sites/{site_id}/integrations/google_tags": {
+      action: "integration_google_tag": {}
+      rename: param: "site_id": *"id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.googleTagIds`")|top
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/integrations/google_tags/{tag_id}": {
+      rename: param: "site_id": *"id"
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/plan": {
+      action: "plan": {}
+      rename: param: "site_id": *"id"
+      op: load: method: *GET
+    }
+    path: "/sites/{site_id}/publish": {
+      action: "publish": {}
+      rename: param: "site_id": *"id"
+      op: create: method: *POST
+    }
+    path: "/sites/{site_id}/redirects": {
+      action: "redirect": {}
+      rename: param: "site_id": *"id"
+      op: create: method: *POST
+      op: list: method: *GET
+    }
+    path: "/sites/{site_id}/redirects/{redirect_id}": {
+      rename: param: "site_id": *"id"
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/sites/{site_id}/robots_txt": {
+      action: "robots_txt": {}
+      rename: param: "site_id": *"id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.rules`")|top
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+      op: update: method: *PUT
+    }
+    path: "/sites/{site_id}/well_known": {
+      action: "well_known": {}
+      rename: param: "site_id": *"id"
+      op: remove: method: *DELETE
+      op: update: method: *PUT
+    }
+    path: "/workspaces/{workspace_id}/sites": {
+      op: create: method: *POST
+    }
+  }
+
+  entity: site_activity: {
+    path: "/sites/{site_id}/activity_logs": {
+      action: "activity_logs": {}
+      rename: param: "site_id": *"id"
+      op: list: method: *GET
+    }
+  }
+
+  entity: webhook: {
+    path: "/sites/{site_id}/webhooks": {
+      op: create: method: *POST
+      op: create: transform: res: *("`body.filter`")|top
+      op: list: method: *GET
+    }
+    path: "/webhooks/{webhook_id}": {
+      rename: param: "webhook_id": *"id"
+      op: load: method: *GET
+      op: load: transform: res: *("`body.filter`")|top
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: workspce_audit_log: {
+    path: "/workspaces/{workspace_id_or_slug}/audit_logs": {
+      op: list: method: *GET
+    }
+  }
+
+}

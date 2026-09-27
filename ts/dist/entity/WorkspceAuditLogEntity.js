@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WorkspceAuditLogEntity = void 0;
 const WebflowEntityBase_1 = require("../WebflowEntityBase");
-// TODO: needs Entity superclass
 class WorkspceAuditLogEntity extends WebflowEntityBase_1.WebflowEntityBase {
     constructor(client, entopts) {
         super(client, entopts);

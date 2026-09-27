@@ -231,7 +231,7 @@ func collectionBasicSetup(extra map[string]any) *entityTestSetup {
 
 	// Generate idmap via transform, matching TS pattern.
 	idmap, _ := vs.Transform(
-		[]any{"collection01", "collection02", "collection03", "field01", "field02", "field03", "site01", "site02", "site03"},
+		[]any{"collection01", "collection02", "collection03", "site01", "site02", "site03"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
 				"`$KEY`": "`$COPY`",

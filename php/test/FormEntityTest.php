@@ -136,7 +136,7 @@ function form_basic_setup($extra)
 
     // Generate idmap.
     $idmap = [];
-    foreach (["form01", "form02", "form03", "site01", "site02", "site03", "form_submission01", "form_submission02", "form_submission03"] as $k) {
+    foreach (["form01", "form02", "form03", "site01", "site02", "site03"] as $k) {
         $idmap[$k] = strtoupper($k);
     }
 

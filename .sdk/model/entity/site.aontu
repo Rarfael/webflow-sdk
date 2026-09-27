@@ -1,0 +1,1222 @@
+# Entity: site
+
+main: kit: entity: site: {
+
+  alias: field: {}
+
+  fields: {
+    createdOn: {
+      fo: "date-time"
+      h: "Created On"
+      n: "createdOn"
+      r: false
+      sh: "Date the Site was created"
+      t: "`$STRING`"
+    }
+    customDomains: {
+      h: "Custom Domains"
+      n: "customDomains"
+      r: false
+      t: "`$ARRAY`"
+    }
+    dataCollectionEnabled: {
+      h: "Data Collection Enabled"
+      n: "dataCollectionEnabled"
+      r: false
+      sh: "Indicates if data collection is enabled for the site."
+      t: "`$BOOLEAN`"
+    }
+    dataCollectionType: {
+      h: "Data Collection Type"
+      n: "dataCollectionType"
+      r: false
+      sh: "The type of data collection enabled for the site."
+      t: "`$STRING`"
+    }
+    displayName: {
+      h: "Display Name"
+      n: "displayName"
+      r: false
+      sh: "Name given to Site"
+      t: "`$STRING`"
+    }
+    fromUrl: {
+      h: "From Url"
+      n: "fromUrl"
+      r: false
+      sh: "The source URL path that will be redirected."
+      t: "`$STRING`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      ro: true
+      sh: "Unique identifier for the Site"
+      t: "`$STRING`"
+    }
+    lastPublished: {
+      fo: "date-time"
+      h: "Last Published"
+      n: "lastPublished"
+      r: false
+      sh: "Date the Site was last published"
+      t: "`$STRING`"
+    }
+    lastUpdated: {
+      fo: "date-time"
+      h: "Last Updated"
+      n: "lastUpdated"
+      r: false
+      sh: "Date the Site was last updated"
+      t: "`$STRING`"
+    }
+    locales: {
+      h: "Locales"
+      n: "locales"
+      r: false
+      t: "`$OBJECT`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "The name of the site"
+      t: "`$STRING`"
+    }
+    parentFolderId: {
+      fo: "objectid"
+      h: "Parent Folder Id"
+      n: "parentFolderId"
+      r: false
+      sh: "The ID of the parent folder the Site exists in"
+      t: "`$STRING`"
+    }
+    previewUrl: {
+      fo: "uri"
+      h: "Preview Url"
+      n: "previewUrl"
+      r: false
+      sh: "URL of a generated image for the given Site"
+      t: "`$STRING`"
+    }
+    shortName: {
+      h: "Short Name"
+      n: "shortName"
+      r: false
+      sh: "Slugified version of name"
+      t: "`$STRING`"
+    }
+    templateName: {
+      h: "Template Name"
+      n: "templateName"
+      r: false
+      sh: "The workspace or marketplace template to use"
+      t: "`$STRING`"
+    }
+    timeZone: {
+      h: "Time Zone"
+      n: "timeZone"
+      r: false
+      sh: "Site timezone set under Site Settings"
+      t: "`$STRING`"
+    }
+    toUrl: {
+      h: "To Url"
+      n: "toUrl"
+      r: false
+      sh: "The target URL path where the user or client will be redirected."
+      t: "`$STRING`"
+    }
+    workspaceId: {
+      fo: "objectid"
+      h: "Workspace Id"
+      n: "workspaceId"
+      r: false
+      sh: "Unique identifier for the Workspace"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "site"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/publish"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/publish"
+          q: {
+            "$action": "publish"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "publish"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /sites/{site_id}/redirects"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/redirects"
+          q: {
+            "$action": "redirect"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "redirects"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /workspaces/{workspace_id}/sites"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "workspace_id"
+                or: "workspace_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/workspaces/{workspace_id}/sites"
+          q: {
+            exist: [
+              "workspace_id"
+            ]
+          }
+          s: [
+            {
+              lit: "workspaces"
+            }
+            {
+              var: "workspace_id"
+            }
+            {
+              lit: "sites"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/custom_domains"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/custom_domains"
+          q: {
+            "$action": "custom_domain"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "custom_domains"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.customDomains`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/integrations/google_tags"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/integrations/google_tags"
+          q: {
+            "$action": "integration_google_tag"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "integrations"
+            }
+            {
+              lit: "google_tags"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.googleTagIds`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/redirects"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/redirects"
+          q: {
+            "$action": "redirect"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "redirects"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/robots_txt"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/robots_txt"
+          q: {
+            "$action": "robots_txt"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "robots_txt"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.rules`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites"
+            source: "openapi3"
+            version: 2
+          }
+          m: "GET"
+          o: "/sites"
+          s: [
+            {
+              lit: "sites"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.sites`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/plan"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/plan"
+          q: {
+            "$action": "plan"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "plan"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /sites/{site_id}/redirects/{redirect_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "66c4cb9a20cac35ed19500e6"
+                k: "param"
+                n: "redirect_id"
+                or: "redirect_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}/redirects/{redirect_id}"
+          q: {
+            exist: [
+              "id"
+              "redirect_id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "redirects"
+            }
+            {
+              var: "redirect_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /sites/{site_id}/integrations/google_tags/{tag_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "G-XXXXXXXXXX"
+                k: "param"
+                n: "tag_id"
+                or: "tag_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}/integrations/google_tags/{tag_id}"
+          q: {
+            exist: [
+              "id"
+              "tag_id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "integrations"
+            }
+            {
+              lit: "google_tags"
+            }
+            {
+              var: "tag_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /sites/{site_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /sites/{site_id}/integrations/google_tags"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}/integrations/google_tags"
+          q: {
+            "$action": "integration_google_tag"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "integrations"
+            }
+            {
+              lit: "google_tags"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /sites/{site_id}/robots_txt"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}/robots_txt"
+          q: {
+            "$action": "robots_txt"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "robots_txt"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /sites/{site_id}/well_known"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}/well_known"
+          q: {
+            "$action": "well_known"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "well_known"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/redirects/{redirect_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "66c4cb9a20cac35ed19500e6"
+                k: "param"
+                n: "redirect_id"
+                or: "redirect_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/redirects/{redirect_id}"
+          q: {
+            exist: [
+              "id"
+              "redirect_id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "redirects"
+            }
+            {
+              var: "redirect_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /sites/{site_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/integrations/google_tags"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/integrations/google_tags"
+          q: {
+            "$action": "integration_google_tag"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "integrations"
+            }
+            {
+              lit: "google_tags"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/robots_txt"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/robots_txt"
+          q: {
+            "$action": "robots_txt"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "robots_txt"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "PUT /sites/{site_id}/robots_txt"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/sites/{site_id}/robots_txt"
+          q: {
+            "$action": "robots_txt"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "robots_txt"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "PUT /sites/{site_id}/well_known"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/sites/{site_id}/well_known"
+          q: {
+            "$action": "well_known"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              site_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "well_known"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

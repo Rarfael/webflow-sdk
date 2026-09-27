@@ -1,0 +1,1097 @@
+# Entity: analyze
+
+main: kit: entity: analyze: {
+
+  alias: field: {}
+
+  fields: {
+    attributeKey: {
+      h: "Attribute Key"
+      n: "attributeKey"
+      r: true
+      sh: "Identifier for the dimension value."
+      t: "`$STRING`"
+    }
+    averageSeconds: {
+      h: "Average Seconds"
+      n: "averageSeconds"
+      r: true
+      sh: "Average time on page for this bucket, in seconds, in units of the request's `metricScope`."
+      t: "`$NUMBER`"
+    }
+    cmsContext: {
+      h: "Cms Context"
+      n: "cmsContext"
+      r: false
+      sh: "CMS collection-list rendering context for the event."
+      t: "`$ARRAY`"
+    }
+    collectionId: {
+      h: "Collection Id"
+      n: "collectionId"
+      r: false
+      sh: "Identifier of the CMS collection this page belongs to."
+      t: "`$STRING`"
+    }
+    componentContext: {
+      h: "Component Context"
+      n: "componentContext"
+      r: false
+      sh: "Component rendering context for the event."
+      t: "`$ARRAY`"
+    }
+    count: {
+      h: "Count"
+      n: "count"
+      r: true
+      sh: "Non-negative count for this dimension value, in units of the request's `metricScope`."
+      t: "`$INTEGER`"
+    }
+    eventId: {
+      h: "Event Id"
+      n: "eventId"
+      r: true
+      sh: "Opaque identifier of the event."
+      t: "`$STRING`"
+    }
+    itemSlug: {
+      h: "Item Slug"
+      n: "itemSlug"
+      r: false
+      sh: "Slug of the CMS item this row represents."
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      op: {
+        list: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "Display label for the dimension value."
+      t: "`$STRING`"
+    }
+    pageId: {
+      h: "Page Id"
+      n: "pageId"
+      op: {
+        list: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "Identifier of the Webflow page."
+      t: "`$STRING`"
+    }
+    pageName: {
+      h: "Page Name"
+      n: "pageName"
+      r: false
+      sh: "Display name of the associated page."
+      t: "`$STRING`"
+    }
+    pageviewCount: {
+      h: "Pageview Count"
+      n: "pageviewCount"
+      r: true
+      sh: "Pageviews recorded for this page during the requested window."
+      t: "`$INTEGER`"
+    }
+    sessionCount: {
+      h: "Session Count"
+      n: "sessionCount"
+      r: true
+      sh: "Sessions attributed to this page during the requested window."
+      t: "`$INTEGER`"
+    }
+    timeseries: {
+      h: "Timeseries"
+      n: "timeseries"
+      r: false
+      sh: "Daily pageview timeseries for this page over the requested window."
+      t: "`$ARRAY`"
+    }
+    timestamp: {
+      fo: "date-time"
+      h: "Timestamp"
+      n: "timestamp"
+      r: true
+      sh: "Start of the daily bucket, in ISO 8601 / RFC 3339 format."
+      t: "`$STRING`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      r: true
+      sh: "Display title for the page."
+      t: "`$STRING`"
+    }
+    userCount: {
+      h: "User Count"
+      n: "userCount"
+      r: true
+      sh: "Unique users that visited this page during the requested window."
+      t: "`$INTEGER`"
+    }
+  }
+
+  name: "analyze"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/analyze/reports/top_dimensions"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "Chrome"
+                k: "query"
+                n: "browser"
+                or: "browser"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "US"
+                k: "query"
+                n: "country"
+                or: "country"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "desktop"
+                k: "query"
+                n: "device_type"
+                or: "device_type"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "region"
+                k: "query"
+                n: "dimension"
+                or: "dimension"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-08T00:00:00Z"
+                k: "query"
+                n: "end_time"
+                or: "end_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  country: {
+                    eq: "US"
+                  }
+                  deviceType: {
+                    in: [
+                      "desktop"
+                      "tablet"
+                    ]
+                  }
+                }
+                k: "query"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: 10
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "session"
+                k: "query"
+                n: "metric_scope"
+                or: "metric_scope"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "/towels"
+                k: "query"
+                n: "page_path"
+                or: "page_path"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "google.com"
+                k: "query"
+                n: "referrer"
+                or: "referrer"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-01T00:00:00Z"
+                k: "query"
+                n: "start_time"
+                or: "start_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "SO"
+                k: "query"
+                n: "traffic_source"
+                or: "traffic_source"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "dont-panic-2026"
+                k: "query"
+                n: "utm_campaign"
+                or: "utm_campaign"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "email"
+                k: "query"
+                n: "utm_medium"
+                or: "utm_medium"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "hitchhikers-guide"
+                k: "query"
+                n: "utm_source"
+                or: "utm_source"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/analyze/reports/top_dimensions"
+          q: {
+            exist: [
+              "browser"
+              "country"
+              "device_type"
+              "dimension"
+              "end_time"
+              "filter"
+              "limit"
+              "metric_scope"
+              "page_path"
+              "referrer"
+              "site_id"
+              "start_time"
+              "traffic_source"
+              "utm_campaign"
+              "utm_medium"
+              "utm_source"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "analyze"
+            }
+            {
+              lit: "reports"
+            }
+            {
+              lit: "top_dimensions"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/analyze/reports/top_pages"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "Chrome"
+                k: "query"
+                n: "browser"
+                or: "browser"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "US"
+                k: "query"
+                n: "country"
+                or: "country"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "desktop"
+                k: "query"
+                n: "device_type"
+                or: "device_type"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-08T00:00:00Z"
+                k: "query"
+                n: "end_time"
+                or: "end_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  country: {
+                    eq: "US"
+                  }
+                  deviceType: {
+                    in: [
+                      "desktop"
+                      "tablet"
+                    ]
+                  }
+                }
+                k: "query"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: 25
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "/towels"
+                k: "query"
+                n: "page_path"
+                or: "page_path"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "google.com"
+                k: "query"
+                n: "referrer"
+                or: "referrer"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "session"
+                k: "query"
+                n: "sort_by"
+                or: "sort_by"
+                r: false
+                t: "`$ANY`"
+              }
+              {
+                ex: "2026-04-01T00:00:00Z"
+                k: "query"
+                n: "start_time"
+                or: "start_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  bucketTimeZone: "UTC"
+                }
+                k: "query"
+                n: "timeseries"
+                or: "timeseries"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: "SO"
+                k: "query"
+                n: "traffic_source"
+                or: "traffic_source"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "dont-panic-2026"
+                k: "query"
+                n: "utm_campaign"
+                or: "utm_campaign"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "email"
+                k: "query"
+                n: "utm_medium"
+                or: "utm_medium"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "hitchhikers-guide"
+                k: "query"
+                n: "utm_source"
+                or: "utm_source"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/analyze/reports/top_pages"
+          q: {
+            exist: [
+              "browser"
+              "country"
+              "device_type"
+              "end_time"
+              "filter"
+              "limit"
+              "page_path"
+              "referrer"
+              "site_id"
+              "sort_by"
+              "start_time"
+              "timeseries"
+              "traffic_source"
+              "utm_campaign"
+              "utm_medium"
+              "utm_source"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "analyze"
+            }
+            {
+              lit: "reports"
+            }
+            {
+              lit: "top_pages"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/analyze/reports/traffic"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "Chrome"
+                k: "query"
+                n: "browser"
+                or: "browser"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "UTC"
+                k: "query"
+                n: "bucket_time_zone"
+                or: "bucket_time_zone"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "US"
+                k: "query"
+                n: "country"
+                or: "country"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "desktop"
+                k: "query"
+                n: "device_type"
+                or: "device_type"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-08T00:00:00Z"
+                k: "query"
+                n: "end_time"
+                or: "end_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  country: {
+                    eq: "US"
+                  }
+                  deviceType: {
+                    in: [
+                      "desktop"
+                      "tablet"
+                    ]
+                  }
+                }
+                k: "query"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: "session"
+                k: "query"
+                n: "metric_scope"
+                or: "metric_scope"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "/towels"
+                k: "query"
+                n: "page_path"
+                or: "page_path"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "google.com"
+                k: "query"
+                n: "referrer"
+                or: "referrer"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-01T00:00:00Z"
+                k: "query"
+                n: "start_time"
+                or: "start_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "SO"
+                k: "query"
+                n: "traffic_source"
+                or: "traffic_source"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "dont-panic-2026"
+                k: "query"
+                n: "utm_campaign"
+                or: "utm_campaign"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "email"
+                k: "query"
+                n: "utm_medium"
+                or: "utm_medium"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "hitchhikers-guide"
+                k: "query"
+                n: "utm_source"
+                or: "utm_source"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/analyze/reports/traffic"
+          q: {
+            exist: [
+              "browser"
+              "bucket_time_zone"
+              "country"
+              "device_type"
+              "end_time"
+              "filter"
+              "metric_scope"
+              "page_path"
+              "referrer"
+              "site_id"
+              "start_time"
+              "traffic_source"
+              "utm_campaign"
+              "utm_medium"
+              "utm_source"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "analyze"
+            }
+            {
+              lit: "reports"
+            }
+            {
+              lit: "traffic"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/analyze/reports/time_on_page"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "Chrome"
+                k: "query"
+                n: "browser"
+                or: "browser"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "US"
+                k: "query"
+                n: "country"
+                or: "country"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "desktop"
+                k: "query"
+                n: "device_type"
+                or: "device_type"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-08T00:00:00Z"
+                k: "query"
+                n: "end_time"
+                or: "end_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  country: {
+                    eq: "US"
+                  }
+                  deviceType: {
+                    in: [
+                      "desktop"
+                      "tablet"
+                    ]
+                  }
+                }
+                k: "query"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: "session"
+                k: "query"
+                n: "metric_scope"
+                or: "metric_scope"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "/towels"
+                k: "query"
+                n: "page_path"
+                or: "page_path"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "google.com"
+                k: "query"
+                n: "referrer"
+                or: "referrer"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-01T00:00:00Z"
+                k: "query"
+                n: "start_time"
+                or: "start_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  bucketTimeZone: "UTC"
+                  granularityPeriod: "day"
+                }
+                k: "query"
+                n: "timeseries"
+                or: "timeseries"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: "SO"
+                k: "query"
+                n: "traffic_source"
+                or: "traffic_source"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "dont-panic-2026"
+                k: "query"
+                n: "utm_campaign"
+                or: "utm_campaign"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "email"
+                k: "query"
+                n: "utm_medium"
+                or: "utm_medium"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "hitchhikers-guide"
+                k: "query"
+                n: "utm_source"
+                or: "utm_source"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/analyze/reports/time_on_page"
+          q: {
+            exist: [
+              "browser"
+              "country"
+              "device_type"
+              "end_time"
+              "filter"
+              "metric_scope"
+              "page_path"
+              "referrer"
+              "site_id"
+              "start_time"
+              "timeseries"
+              "traffic_source"
+              "utm_campaign"
+              "utm_medium"
+              "utm_source"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "analyze"
+            }
+            {
+              lit: "reports"
+            }
+            {
+              lit: "time_on_page"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/analyze/reports/top_events"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "Chrome"
+                k: "query"
+                n: "browser"
+                or: "browser"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "US"
+                k: "query"
+                n: "country"
+                or: "country"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "desktop"
+                k: "query"
+                n: "device_type"
+                or: "device_type"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-08T00:00:00Z"
+                k: "query"
+                n: "end_time"
+                or: "end_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  country: {
+                    eq: "US"
+                  }
+                  deviceType: {
+                    in: [
+                      "desktop"
+                      "tablet"
+                    ]
+                  }
+                }
+                k: "query"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: 25
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "/towels"
+                k: "query"
+                n: "page_path"
+                or: "page_path"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2026-04-01T00:00:00Z"
+                k: "query"
+                n: "start_time"
+                or: "start_time"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: {
+                  bucketTimeZone: "UTC"
+                }
+                k: "query"
+                n: "timeseries"
+                or: "timeseries"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                ex: "SO"
+                k: "query"
+                n: "traffic_source"
+                or: "traffic_source"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "dont-panic-2026"
+                k: "query"
+                n: "utm_campaign"
+                or: "utm_campaign"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "email"
+                k: "query"
+                n: "utm_medium"
+                or: "utm_medium"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "hitchhikers-guide"
+                k: "query"
+                n: "utm_source"
+                or: "utm_source"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/analyze/reports/top_events"
+          q: {
+            exist: [
+              "browser"
+              "country"
+              "device_type"
+              "end_time"
+              "filter"
+              "limit"
+              "page_path"
+              "site_id"
+              "start_time"
+              "timeseries"
+              "traffic_source"
+              "utm_campaign"
+              "utm_medium"
+              "utm_source"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "analyze"
+            }
+            {
+              lit: "reports"
+            }
+            {
+              lit: "top_events"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

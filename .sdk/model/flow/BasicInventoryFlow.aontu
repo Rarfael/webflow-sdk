@@ -1,0 +1,56 @@
+# BasicInventoryFlow
+
+main: kit: flow: BasicInventoryFlow:
+{
+  entity: "inventory",
+  kind: "basic",
+  name: "BasicInventoryFlow",
+  step: [
+    {
+      d: {
+        collection_id: "collection01"
+      }
+
+      i: {
+        ref: "inventory_ref01",
+        srcdatavar: "inventory_ref01_data",
+        suffix: "_up0",
+        textfield: "inventoryType"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-inventory_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "inventory_ref01",
+        srcdatavar: "inventory_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        collection_id: "collection01",
+        id: "inventory01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-inventory_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicInventoryFlow"
+}

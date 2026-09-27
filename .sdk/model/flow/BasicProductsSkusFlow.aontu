@@ -1,0 +1,47 @@
+# BasicProductsSkusFlow
+
+main: kit: flow: BasicProductsSkusFlow:
+{
+  entity: "products__skus",
+  kind: "basic",
+  name: "BasicProductsSkusFlow",
+  step: [
+    {
+      i: {
+        ref: "products__skus_ref01"
+      }
+
+      m: {
+        product_id: "product01",
+        site_id: "site01"
+      }
+
+      o: "create"
+    }
+
+    {
+      d: {
+        product_id: "product01",
+        site_id: "site01"
+      }
+
+      i: {
+        ref: "products__skus_ref01",
+        srcdatavar: "products__skus_ref01_data",
+        suffix: "_up0",
+        textfield: "ecskubillingmethod"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-products__skus_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicProductsSkusFlow"
+}

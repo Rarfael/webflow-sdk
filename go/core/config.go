@@ -184,110 +184,127 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "attributeKey",
+						"title": "Attribute Key",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Identifier for the dimension value.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "averageSeconds",
+						"title": "Average Seconds",
+						"type": "`$NUMBER`",
 						"req": true,
 						"short": "Average time on page for this bucket, in seconds, in units of the request's `metricScope`.",
-						"type": "`$NUMBER`",
 					},
 					map[string]any{
 						"name": "cmsContext",
-						"short": "CMS collection-list rendering context for the event.",
+						"title": "Cms Context",
 						"type": "`$ARRAY`",
+						"short": "CMS collection-list rendering context for the event.",
 					},
 					map[string]any{
 						"name": "collectionId",
-						"short": "Identifier of the CMS collection this page belongs to.",
+						"title": "Collection Id",
 						"type": "`$STRING`",
+						"short": "Identifier of the CMS collection this page belongs to.",
 					},
 					map[string]any{
 						"name": "componentContext",
-						"short": "Component rendering context for the event.",
+						"title": "Component Context",
 						"type": "`$ARRAY`",
+						"short": "Component rendering context for the event.",
 					},
 					map[string]any{
 						"name": "count",
+						"title": "Count",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "Non-negative count for this dimension value, in units of the request's `metricScope`.",
-						"type": "`$INTEGER`",
 					},
 					map[string]any{
 						"name": "eventId",
+						"title": "Event Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Opaque identifier of the event.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "itemSlug",
-						"short": "Slug of the CMS item this row represents.",
+						"title": "Item Slug",
 						"type": "`$STRING`",
+						"short": "Slug of the CMS item this row represents.",
 					},
 					map[string]any{
 						"name": "name",
+						"title": "Name",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "Display label for the dimension value.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "pageId",
+						"title": "Page Id",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "Identifier of the Webflow page.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "pageName",
-						"short": "Display name of the associated page.",
+						"title": "Page Name",
 						"type": "`$STRING`",
+						"short": "Display name of the associated page.",
 					},
 					map[string]any{
 						"name": "pageviewCount",
+						"title": "Pageview Count",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "Pageviews recorded for this page during the requested window.",
-						"type": "`$INTEGER`",
 					},
 					map[string]any{
 						"name": "sessionCount",
+						"title": "Session Count",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "Sessions attributed to this page during the requested window.",
-						"type": "`$INTEGER`",
 					},
 					map[string]any{
 						"name": "timeseries",
-						"short": "Daily pageview timeseries for this page over the requested window.",
+						"title": "Timeseries",
 						"type": "`$ARRAY`",
+						"short": "Daily pageview timeseries for this page over the requested window.",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "timestamp",
+						"title": "Timestamp",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Start of the daily bucket, in ISO 8601 / RFC 3339 format.",
-						"type": "`$STRING`",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "title",
+						"title": "Title",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Display title for the page.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "userCount",
+						"title": "User Count",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "Unique users that visited this page during the requested window.",
-						"type": "`$INTEGER`",
 					},
 				},
 				"name": "analyze",
@@ -297,139 +314,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "Chrome",
-											"kind": "query",
-											"name": "browser",
-											"orig": "browser",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "US",
-											"kind": "query",
-											"name": "country",
-											"orig": "country",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "desktop",
-											"kind": "query",
-											"name": "device_type",
-											"orig": "device_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "region",
-											"kind": "query",
-											"name": "dimension",
-											"orig": "dimension",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-08T00:00:00Z",
-											"kind": "query",
-											"name": "end_time",
-											"orig": "end_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"country": map[string]any{
-													"eq": "US",
-												},
-												"deviceType": map[string]any{
-													"in": []any{
-														"desktop",
-														"tablet",
-													},
-												},
-											},
-											"kind": "query",
-											"name": "filter",
-											"orig": "filter",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": 10,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "session",
-											"kind": "query",
-											"name": "metric_scope",
-											"orig": "metric_scope",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "/towels",
-											"kind": "query",
-											"name": "page_path",
-											"orig": "page_path",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "google.com",
-											"kind": "query",
-											"name": "referrer",
-											"orig": "referrer",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-01T00:00:00Z",
-											"kind": "query",
-											"name": "start_time",
-											"orig": "start_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "SO",
-											"kind": "query",
-											"name": "traffic_source",
-											"orig": "traffic_source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "dont-panic-2026",
-											"kind": "query",
-											"name": "utm_campaign",
-											"orig": "utm_campaign",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "email",
-											"kind": "query",
-											"name": "utm_medium",
-											"orig": "utm_medium",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "hitchhikers-guide",
-											"kind": "query",
-											"name": "utm_source",
-											"orig": "utm_source",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/analyze/reports/top_dimensions",
@@ -448,6 +332,151 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "top_dimensions",
+									},
+								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"analyze",
+									"reports",
+									"top_dimensions",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "browser",
+											"orig": "browser",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "Chrome",
+										},
+										map[string]any{
+											"name": "country",
+											"orig": "country",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "US",
+										},
+										map[string]any{
+											"name": "device_type",
+											"orig": "device_type",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "desktop",
+										},
+										map[string]any{
+											"name": "dimension",
+											"orig": "dimension",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "region",
+										},
+										map[string]any{
+											"name": "end_time",
+											"orig": "end_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-08T00:00:00Z",
+										},
+										map[string]any{
+											"name": "filter",
+											"orig": "filter",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"country": map[string]any{
+													"eq": "US",
+												},
+												"deviceType": map[string]any{
+													"in": []any{
+														"desktop",
+														"tablet",
+													},
+												},
+											},
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 10,
+										},
+										map[string]any{
+											"name": "metric_scope",
+											"orig": "metric_scope",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "session",
+										},
+										map[string]any{
+											"name": "page_path",
+											"orig": "page_path",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "/towels",
+										},
+										map[string]any{
+											"name": "referrer",
+											"orig": "referrer",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "google.com",
+										},
+										map[string]any{
+											"name": "start_time",
+											"orig": "start_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-01T00:00:00Z",
+										},
+										map[string]any{
+											"name": "traffic_source",
+											"orig": "traffic_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "SO",
+										},
+										map[string]any{
+											"name": "utm_campaign",
+											"orig": "utm_campaign",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "dont-panic-2026",
+										},
+										map[string]any{
+											"name": "utm_medium",
+											"orig": "utm_medium",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "email",
+										},
+										map[string]any{
+											"name": "utm_source",
+											"orig": "utm_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "hitchhikers-guide",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -470,152 +499,8 @@ func MakeConfig() map[string]any {
 										"utm_source",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"analyze",
-									"reports",
-									"top_dimensions",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "Chrome",
-											"kind": "query",
-											"name": "browser",
-											"orig": "browser",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "US",
-											"kind": "query",
-											"name": "country",
-											"orig": "country",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "desktop",
-											"kind": "query",
-											"name": "device_type",
-											"orig": "device_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-08T00:00:00Z",
-											"kind": "query",
-											"name": "end_time",
-											"orig": "end_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"country": map[string]any{
-													"eq": "US",
-												},
-												"deviceType": map[string]any{
-													"in": []any{
-														"desktop",
-														"tablet",
-													},
-												},
-											},
-											"kind": "query",
-											"name": "filter",
-											"orig": "filter",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": 25,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "/towels",
-											"kind": "query",
-											"name": "page_path",
-											"orig": "page_path",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "google.com",
-											"kind": "query",
-											"name": "referrer",
-											"orig": "referrer",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "session",
-											"kind": "query",
-											"name": "sort_by",
-											"orig": "sort_by",
-											"type": "`$ANY`",
-										},
-										map[string]any{
-											"example": "2026-04-01T00:00:00Z",
-											"kind": "query",
-											"name": "start_time",
-											"orig": "start_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"bucketTimeZone": "UTC",
-											},
-											"kind": "query",
-											"name": "timeseries",
-											"orig": "timeseries",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": "SO",
-											"kind": "query",
-											"name": "traffic_source",
-											"orig": "traffic_source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "dont-panic-2026",
-											"kind": "query",
-											"name": "utm_campaign",
-											"orig": "utm_campaign",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "email",
-											"kind": "query",
-											"name": "utm_medium",
-											"orig": "utm_medium",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "hitchhikers-guide",
-											"kind": "query",
-											"name": "utm_source",
-											"orig": "utm_source",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/analyze/reports/top_pages",
@@ -634,6 +519,151 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "top_pages",
+									},
+								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"analyze",
+									"reports",
+									"top_pages",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "browser",
+											"orig": "browser",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "Chrome",
+										},
+										map[string]any{
+											"name": "country",
+											"orig": "country",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "US",
+										},
+										map[string]any{
+											"name": "device_type",
+											"orig": "device_type",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "desktop",
+										},
+										map[string]any{
+											"name": "end_time",
+											"orig": "end_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-08T00:00:00Z",
+										},
+										map[string]any{
+											"name": "filter",
+											"orig": "filter",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"country": map[string]any{
+													"eq": "US",
+												},
+												"deviceType": map[string]any{
+													"in": []any{
+														"desktop",
+														"tablet",
+													},
+												},
+											},
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 25,
+										},
+										map[string]any{
+											"name": "page_path",
+											"orig": "page_path",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "/towels",
+										},
+										map[string]any{
+											"name": "referrer",
+											"orig": "referrer",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "google.com",
+										},
+										map[string]any{
+											"name": "sort_by",
+											"orig": "sort_by",
+											"type": "`$ANY`",
+											"kind": "query",
+											"example": "session",
+										},
+										map[string]any{
+											"name": "start_time",
+											"orig": "start_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-01T00:00:00Z",
+										},
+										map[string]any{
+											"name": "timeseries",
+											"orig": "timeseries",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"bucketTimeZone": "UTC",
+											},
+										},
+										map[string]any{
+											"name": "traffic_source",
+											"orig": "traffic_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "SO",
+										},
+										map[string]any{
+											"name": "utm_campaign",
+											"orig": "utm_campaign",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "dont-panic-2026",
+										},
+										map[string]any{
+											"name": "utm_medium",
+											"orig": "utm_medium",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "email",
+										},
+										map[string]any{
+											"name": "utm_source",
+											"orig": "utm_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "hitchhikers-guide",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -656,145 +686,8 @@ func MakeConfig() map[string]any {
 										"utm_source",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"analyze",
-									"reports",
-									"top_pages",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "Chrome",
-											"kind": "query",
-											"name": "browser",
-											"orig": "browser",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "UTC",
-											"kind": "query",
-											"name": "bucket_time_zone",
-											"orig": "bucket_time_zone",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "US",
-											"kind": "query",
-											"name": "country",
-											"orig": "country",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "desktop",
-											"kind": "query",
-											"name": "device_type",
-											"orig": "device_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-08T00:00:00Z",
-											"kind": "query",
-											"name": "end_time",
-											"orig": "end_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"country": map[string]any{
-													"eq": "US",
-												},
-												"deviceType": map[string]any{
-													"in": []any{
-														"desktop",
-														"tablet",
-													},
-												},
-											},
-											"kind": "query",
-											"name": "filter",
-											"orig": "filter",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": "session",
-											"kind": "query",
-											"name": "metric_scope",
-											"orig": "metric_scope",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "/towels",
-											"kind": "query",
-											"name": "page_path",
-											"orig": "page_path",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "google.com",
-											"kind": "query",
-											"name": "referrer",
-											"orig": "referrer",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-01T00:00:00Z",
-											"kind": "query",
-											"name": "start_time",
-											"orig": "start_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "SO",
-											"kind": "query",
-											"name": "traffic_source",
-											"orig": "traffic_source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "dont-panic-2026",
-											"kind": "query",
-											"name": "utm_campaign",
-											"orig": "utm_campaign",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "email",
-											"kind": "query",
-											"name": "utm_medium",
-											"orig": "utm_medium",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "hitchhikers-guide",
-											"kind": "query",
-											"name": "utm_source",
-											"orig": "utm_source",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/analyze/reports/traffic",
@@ -813,6 +706,144 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "traffic",
+									},
+								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"analyze",
+									"reports",
+									"traffic",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "browser",
+											"orig": "browser",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "Chrome",
+										},
+										map[string]any{
+											"name": "bucket_time_zone",
+											"orig": "bucket_time_zone",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "UTC",
+										},
+										map[string]any{
+											"name": "country",
+											"orig": "country",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "US",
+										},
+										map[string]any{
+											"name": "device_type",
+											"orig": "device_type",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "desktop",
+										},
+										map[string]any{
+											"name": "end_time",
+											"orig": "end_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-08T00:00:00Z",
+										},
+										map[string]any{
+											"name": "filter",
+											"orig": "filter",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"country": map[string]any{
+													"eq": "US",
+												},
+												"deviceType": map[string]any{
+													"in": []any{
+														"desktop",
+														"tablet",
+													},
+												},
+											},
+										},
+										map[string]any{
+											"name": "metric_scope",
+											"orig": "metric_scope",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "session",
+										},
+										map[string]any{
+											"name": "page_path",
+											"orig": "page_path",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "/towels",
+										},
+										map[string]any{
+											"name": "referrer",
+											"orig": "referrer",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "google.com",
+										},
+										map[string]any{
+											"name": "start_time",
+											"orig": "start_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-01T00:00:00Z",
+										},
+										map[string]any{
+											"name": "traffic_source",
+											"orig": "traffic_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "SO",
+										},
+										map[string]any{
+											"name": "utm_campaign",
+											"orig": "utm_campaign",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "dont-panic-2026",
+										},
+										map[string]any{
+											"name": "utm_medium",
+											"orig": "utm_medium",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "email",
+										},
+										map[string]any{
+											"name": "utm_source",
+											"orig": "utm_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "hitchhikers-guide",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -834,147 +865,8 @@ func MakeConfig() map[string]any {
 										"utm_source",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"analyze",
-									"reports",
-									"traffic",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "Chrome",
-											"kind": "query",
-											"name": "browser",
-											"orig": "browser",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "US",
-											"kind": "query",
-											"name": "country",
-											"orig": "country",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "desktop",
-											"kind": "query",
-											"name": "device_type",
-											"orig": "device_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-08T00:00:00Z",
-											"kind": "query",
-											"name": "end_time",
-											"orig": "end_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"country": map[string]any{
-													"eq": "US",
-												},
-												"deviceType": map[string]any{
-													"in": []any{
-														"desktop",
-														"tablet",
-													},
-												},
-											},
-											"kind": "query",
-											"name": "filter",
-											"orig": "filter",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": "session",
-											"kind": "query",
-											"name": "metric_scope",
-											"orig": "metric_scope",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "/towels",
-											"kind": "query",
-											"name": "page_path",
-											"orig": "page_path",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "google.com",
-											"kind": "query",
-											"name": "referrer",
-											"orig": "referrer",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-01T00:00:00Z",
-											"kind": "query",
-											"name": "start_time",
-											"orig": "start_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"bucketTimeZone": "UTC",
-												"granularityPeriod": "day",
-											},
-											"kind": "query",
-											"name": "timeseries",
-											"orig": "timeseries",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": "SO",
-											"kind": "query",
-											"name": "traffic_source",
-											"orig": "traffic_source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "dont-panic-2026",
-											"kind": "query",
-											"name": "utm_campaign",
-											"orig": "utm_campaign",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "email",
-											"kind": "query",
-											"name": "utm_medium",
-											"orig": "utm_medium",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "hitchhikers-guide",
-											"kind": "query",
-											"name": "utm_source",
-											"orig": "utm_source",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/analyze/reports/time_on_page",
@@ -993,6 +885,146 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "time_on_page",
+									},
+								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"analyze",
+									"reports",
+									"time_on_page",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "browser",
+											"orig": "browser",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "Chrome",
+										},
+										map[string]any{
+											"name": "country",
+											"orig": "country",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "US",
+										},
+										map[string]any{
+											"name": "device_type",
+											"orig": "device_type",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "desktop",
+										},
+										map[string]any{
+											"name": "end_time",
+											"orig": "end_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-08T00:00:00Z",
+										},
+										map[string]any{
+											"name": "filter",
+											"orig": "filter",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"country": map[string]any{
+													"eq": "US",
+												},
+												"deviceType": map[string]any{
+													"in": []any{
+														"desktop",
+														"tablet",
+													},
+												},
+											},
+										},
+										map[string]any{
+											"name": "metric_scope",
+											"orig": "metric_scope",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "session",
+										},
+										map[string]any{
+											"name": "page_path",
+											"orig": "page_path",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "/towels",
+										},
+										map[string]any{
+											"name": "referrer",
+											"orig": "referrer",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "google.com",
+										},
+										map[string]any{
+											"name": "start_time",
+											"orig": "start_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-01T00:00:00Z",
+										},
+										map[string]any{
+											"name": "timeseries",
+											"orig": "timeseries",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"bucketTimeZone": "UTC",
+												"granularityPeriod": "day",
+											},
+										},
+										map[string]any{
+											"name": "traffic_source",
+											"orig": "traffic_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "SO",
+										},
+										map[string]any{
+											"name": "utm_campaign",
+											"orig": "utm_campaign",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "dont-panic-2026",
+										},
+										map[string]any{
+											"name": "utm_medium",
+											"orig": "utm_medium",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "email",
+										},
+										map[string]any{
+											"name": "utm_source",
+											"orig": "utm_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "hitchhikers-guide",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -1014,138 +1046,8 @@ func MakeConfig() map[string]any {
 										"utm_source",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"analyze",
-									"reports",
-									"time_on_page",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "Chrome",
-											"kind": "query",
-											"name": "browser",
-											"orig": "browser",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "US",
-											"kind": "query",
-											"name": "country",
-											"orig": "country",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "desktop",
-											"kind": "query",
-											"name": "device_type",
-											"orig": "device_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-08T00:00:00Z",
-											"kind": "query",
-											"name": "end_time",
-											"orig": "end_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"country": map[string]any{
-													"eq": "US",
-												},
-												"deviceType": map[string]any{
-													"in": []any{
-														"desktop",
-														"tablet",
-													},
-												},
-											},
-											"kind": "query",
-											"name": "filter",
-											"orig": "filter",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": 25,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "/towels",
-											"kind": "query",
-											"name": "page_path",
-											"orig": "page_path",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2026-04-01T00:00:00Z",
-											"kind": "query",
-											"name": "start_time",
-											"orig": "start_time",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": map[string]any{
-												"bucketTimeZone": "UTC",
-											},
-											"kind": "query",
-											"name": "timeseries",
-											"orig": "timeseries",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": "SO",
-											"kind": "query",
-											"name": "traffic_source",
-											"orig": "traffic_source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "dont-panic-2026",
-											"kind": "query",
-											"name": "utm_campaign",
-											"orig": "utm_campaign",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "email",
-											"kind": "query",
-											"name": "utm_medium",
-											"orig": "utm_medium",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "hitchhikers-guide",
-											"kind": "query",
-											"name": "utm_source",
-											"orig": "utm_source",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/analyze/reports/top_events",
@@ -1166,6 +1068,137 @@ func MakeConfig() map[string]any {
 										"lit": "top_events",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"analyze",
+									"reports",
+									"top_events",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "browser",
+											"orig": "browser",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "Chrome",
+										},
+										map[string]any{
+											"name": "country",
+											"orig": "country",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "US",
+										},
+										map[string]any{
+											"name": "device_type",
+											"orig": "device_type",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "desktop",
+										},
+										map[string]any{
+											"name": "end_time",
+											"orig": "end_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-08T00:00:00Z",
+										},
+										map[string]any{
+											"name": "filter",
+											"orig": "filter",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"country": map[string]any{
+													"eq": "US",
+												},
+												"deviceType": map[string]any{
+													"in": []any{
+														"desktop",
+														"tablet",
+													},
+												},
+											},
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 25,
+										},
+										map[string]any{
+											"name": "page_path",
+											"orig": "page_path",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "/towels",
+										},
+										map[string]any{
+											"name": "start_time",
+											"orig": "start_time",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+											"example": "2026-04-01T00:00:00Z",
+										},
+										map[string]any{
+											"name": "timeseries",
+											"orig": "timeseries",
+											"type": "`$OBJECT`",
+											"kind": "query",
+											"example": map[string]any{
+												"bucketTimeZone": "UTC",
+											},
+										},
+										map[string]any{
+											"name": "traffic_source",
+											"orig": "traffic_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "SO",
+										},
+										map[string]any{
+											"name": "utm_campaign",
+											"orig": "utm_campaign",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "dont-panic-2026",
+										},
+										map[string]any{
+											"name": "utm_medium",
+											"orig": "utm_medium",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "email",
+										},
+										map[string]any{
+											"name": "utm_source",
+											"orig": "utm_source",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "hitchhikers-guide",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"browser",
@@ -1184,17 +1217,6 @@ func MakeConfig() map[string]any {
 										"utm_source",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"analyze",
-									"reports",
-									"top_events",
-								},
 							},
 						},
 					},
@@ -1202,7 +1224,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -1211,161 +1233,187 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "CacheControl",
+						"title": "Cache Control",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "Policy",
+						"title": "Policy",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "XAmzAlgorithm",
+						"title": "X Amz Algorithm",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "XAmzCredential",
+						"title": "X Amz Credential",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "XAmzDate",
+						"title": "X Amz Date",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "XAmzSignature",
+						"title": "X Amz Signature",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "acl",
+						"title": "Acl",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "altText",
+						"title": "Alt Text",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "The visual description of the asset",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "bucket",
+						"title": "Bucket",
 						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "mime-type",
 						"name": "contentType",
-						"readOnly": true,
+						"title": "Content Type",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "File format type",
-						"type": "`$STRING`",
-					},
-					map[string]any{
-						"format": "mime-type",
-						"name": "contenttype",
-						"type": "`$STRING`",
-					},
-					map[string]any{
-						"format": "date-time",
-						"name": "createdOn",
 						"readOnly": true,
+						"format": "mime-type",
+					},
+					map[string]any{
+						"name": "contenttype",
+						"title": "Contenttype",
+						"type": "`$STRING`",
+						"format": "mime-type",
+					},
+					map[string]any{
+						"name": "createdOn",
+						"title": "Created On",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Date the asset metadata was created",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "displayName",
+						"title": "Display Name",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "Display name of the asset",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "fileHash",
+						"title": "File Hash",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "MD5 hash of the file",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "fileName",
+						"title": "File Name",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "File name including file extension.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "folderId",
-						"short": "The ID of the folder the asset belongs to, or `null` if the asset is at the site root.",
+						"title": "Folder Id",
 						"type": "`$STRING`",
+						"short": "The ID of the folder the asset belongs to, or `null` if the asset is at the site root.",
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "hostedUrl",
-						"readOnly": true,
+						"title": "Hosted Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Link to the asset",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
-						"readOnly": true,
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Unique identifier for this asset",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "key",
+						"title": "Key",
 						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastUpdated",
-						"readOnly": true,
+						"title": "Last Updated",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Date the asset metadata was last updated",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "originalFileName",
-						"readOnly": true,
+						"title": "Original File Name",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Original file name at the time of upload",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "parentFolder",
-						"short": "ID of the Asset folder (optional)",
+						"title": "Parent Folder",
 						"type": "`$STRING`",
+						"short": "ID of the Asset folder (optional)",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "siteId",
-						"readOnly": true,
+						"title": "Site Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Unique identifier for the site that hosts this asset",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "size",
-						"readOnly": true,
+						"title": "Size",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "size in bytes",
-						"type": "`$INTEGER`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "success_action_status",
+						"title": "Success Action Status",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "variants",
+						"title": "Variants",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "A list of [asset variants](https://help.webflow.com/hc/en-us/articles/33961378697107-Responsive-images) created by Webflow to serve your site responsively.",
-						"type": "`$ARRAY`",
 					},
 				},
 				"id": map[string]any{
@@ -1379,18 +1427,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/assets",
@@ -1405,19 +1441,32 @@ func MakeConfig() map[string]any {
 										"lit": "assets",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.uploadDetails`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"assets",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.uploadDetails`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -1427,47 +1476,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "folder_id",
-											"orig": "folder_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/assets",
@@ -1482,6 +1490,57 @@ func MakeConfig() map[string]any {
 										"lit": "assets",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"assets",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "folder_id",
+											"orig": "folder_id",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"folder_id",
@@ -1491,15 +1550,6 @@ func MakeConfig() map[string]any {
 										"site_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"assets",
-								},
 							},
 						},
 					},
@@ -1508,35 +1558,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "asset_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/assets/{asset_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"asset_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "assets",
@@ -1545,19 +1569,45 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"locale_id",
+								"parts": []any{
+									"assets",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"asset_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"assets",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "asset_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"locale_id",
+									},
 								},
 							},
 						},
@@ -1567,26 +1617,9 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "asset_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/assets/{asset_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"asset_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "assets",
@@ -1595,18 +1628,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"assets",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"asset_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"assets",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "asset_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -1616,35 +1666,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "asset_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/assets/{asset_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"asset_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "assets",
@@ -1653,19 +1677,45 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"locale_id",
+								"parts": []any{
+									"assets",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"asset_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"assets",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "asset_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"locale_id",
+									},
 								},
 							},
 						},
@@ -1674,7 +1724,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -1683,17 +1733,21 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "assets",
-						"short": "Array of Asset instances in the folder",
+						"title": "Assets",
 						"type": "`$ARRAY`",
+						"short": "Array of Asset instances in the folder",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "createdOn",
-						"short": "Date that the Asset Folder was created on",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "Date that the Asset Folder was created on",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "displayName",
+						"title": "Display Name",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"create": map[string]any{
 								"req": true,
@@ -1701,30 +1755,33 @@ func MakeConfig() map[string]any {
 							},
 						},
 						"short": "User visible name for the Asset Folder",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
-						"short": "Unique identifier for the Asset Folder",
+						"title": "Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for the Asset Folder",
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastUpdated",
-						"short": "Date that the Asset Folder was last updated on",
+						"title": "Last Updated",
 						"type": "`$STRING`",
+						"short": "Date that the Asset Folder was last updated on",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "parentFolder",
-						"short": "Pointer to parent Asset Folder (or null if root)",
+						"title": "Parent Folder",
 						"type": "`$STRING`",
+						"short": "Pointer to parent Asset Folder (or null if root)",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "siteId",
-						"short": "The unique ID of the site the Asset Folder belongs to",
+						"title": "Site Id",
 						"type": "`$STRING`",
+						"short": "The unique ID of the site the Asset Folder belongs to",
+						"format": "objectid",
 					},
 				},
 				"id": map[string]any{
@@ -1738,18 +1795,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/asset_folders",
@@ -1764,19 +1809,32 @@ func MakeConfig() map[string]any {
 										"lit": "asset_folders",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"asset_folders",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -1786,18 +1844,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/asset_folders",
@@ -1812,19 +1858,32 @@ func MakeConfig() map[string]any {
 										"lit": "asset_folders",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"asset_folders",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -1834,26 +1893,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "6390c49774a71f0e3c1a08ee",
-											"kind": "param",
-											"name": "id",
-											"orig": "asset_folder_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/asset_folders/{asset_folder_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"asset_folder_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "asset_folders",
@@ -1862,18 +1904,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"asset_folders",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"asset_folder_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"asset_folders",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "asset_folder_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "6390c49774a71f0e3c1a08ee",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -1882,7 +1941,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -1891,22 +1950,22 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "additionalProperties",
+						"title": "Additional Properties",
 						"type": "`$ANY`",
-						"union": map[string]any{
-							"branches": 5,
-							"count": 1,
-							"depth": 0,
-						},
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "createdOn",
-						"readOnly": true,
-						"short": "The date the collection was created",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "The date the collection was created",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "displayName",
+						"title": "Display Name",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
@@ -1915,57 +1974,59 @@ func MakeConfig() map[string]any {
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "Name given to the Collection",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "fieldGroups",
-						"short": "The list of field groups in the Collection",
+						"title": "Field Groups",
 						"type": "`$ARRAY`",
+						"short": "The list of field groups in the Collection",
 					},
 					map[string]any{
 						"name": "fields",
+						"title": "Fields",
+						"type": "`$ARRAY`",
+						"req": true,
 						"op": map[string]any{
 							"create": map[string]any{
 								"type": "`$ARRAY`",
 							},
 						},
-						"req": true,
 						"short": "The list of fields in the Collection",
-						"type": "`$ARRAY`",
-						"union": map[string]any{
-							"branches": 5,
-							"count": 1,
-							"depth": 5,
-						},
 					},
 					map[string]any{
 						"name": "helpText",
-						"short": "Additional text to help anyone filling out this field",
+						"title": "Help Text",
 						"type": "`$STRING`",
+						"short": "Additional text to help anyone filling out this field",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Unique identifier for a Collection",
-						"type": "`$STRING`",
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "isRequired",
-						"short": "Define whether a field is required in a collection",
+						"title": "Is Required",
 						"type": "`$BOOLEAN`",
+						"short": "Define whether a field is required in a collection",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastUpdated",
-						"readOnly": true,
-						"short": "The date the collection was last updated",
+						"title": "Last Updated",
 						"type": "`$STRING`",
+						"short": "The date the collection was last updated",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "singularName",
+						"title": "Singular Name",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
@@ -1974,14 +2035,13 @@ func MakeConfig() map[string]any {
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "The name of one Item in Collection (e.g.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "slug",
-						"short": "Slug of Collection in Site URL structure",
+						"title": "Slug",
 						"type": "`$STRING`",
+						"short": "Slug of Collection in Site URL structure",
 					},
 				},
 				"id": map[string]any{
@@ -1995,26 +2055,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/collections/{collection_id}/fields",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"collection_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -2026,35 +2069,40 @@ func MakeConfig() map[string]any {
 										"lit": "fields",
 									},
 								},
-								"select": map[string]any{
-									"$action": "field",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"collections",
+									"{id}",
+									"fields",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"collection_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"collections",
-									"{id}",
-									"fields",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
+											"name": "id",
+											"orig": "collection_id",
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "field",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/collections",
@@ -2069,19 +2117,32 @@ func MakeConfig() map[string]any {
 										"lit": "collections",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"collections",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -2091,18 +2152,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/collections",
@@ -2117,19 +2166,32 @@ func MakeConfig() map[string]any {
 										"lit": "collections",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.collections`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"collections",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.collections`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -2139,26 +2201,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/collections/{collection_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"collection_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -2167,18 +2212,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"collections",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"collection_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"collections",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -2188,34 +2250,9 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "field_id",
-											"orig": "field_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/collections/{collection_id}/fields/{field_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"collection_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -2230,44 +2267,52 @@ func MakeConfig() map[string]any {
 										"var": "field_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"field_id",
-										"id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"collections",
 									"{id}",
 									"fields",
 									"{field_id}",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "DELETE",
-								"orig": "/collections/{collection_id}",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"collection_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "field_id",
+											"orig": "field_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"field_id",
+										"id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "DELETE",
+								"orig": "/collections/{collection_id}",
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -2276,18 +2321,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"collections",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"collection_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"collections",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -2297,34 +2359,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "field_id",
-											"orig": "field_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/collections/{collection_id}/fields/{field_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"collection_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -2339,44 +2376,52 @@ func MakeConfig() map[string]any {
 										"var": "field_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"field_id",
-										"id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.validations`",
-								},
 								"parts": []any{
 									"collections",
 									"{id}",
 									"fields",
 									"{field_id}",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "PATCH",
-								"orig": "/collections/{collection_id}",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"collection_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.validations`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "field_id",
+											"orig": "field_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"field_id",
+										"id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "PATCH",
+								"orig": "/collections/{collection_id}",
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -2385,18 +2430,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"collections",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"collection_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"collections",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -2405,10 +2467,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"field",
-						},
-						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -2417,90 +2476,104 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "author",
-						"req": true,
+						"title": "Author",
 						"type": "`$OBJECT`",
+						"req": true,
 					},
 					map[string]any{
 						"name": "breakpoint",
+						"title": "Breakpoint",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The breakpoint the comment was left on",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "content",
+						"title": "Content",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The content of the comment reply",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "date-string",
 						"name": "createdOn",
+						"title": "Created On",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The date the item was created",
-						"type": "`$STRING`",
+						"format": "date-string",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Unique identifier for the comment thread",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "isResolved",
+						"title": "Is Resolved",
+						"type": "`$BOOLEAN`",
 						"req": true,
 						"short": "Boolean determining if the comment thread is resolved",
-						"type": "`$BOOLEAN`",
 					},
 					map[string]any{
 						"name": "itemId",
-						"readOnly": true,
+						"title": "Item Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The item unique identifier",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
-						"format": "date-string",
 						"name": "lastUpdated",
+						"title": "Last Updated",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The date the item was last updated",
-						"type": "`$STRING`",
+						"format": "date-string",
 					},
 					map[string]any{
 						"name": "localeId",
-						"readOnly": true,
+						"title": "Locale Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The locale unique identifier",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "mentionedUsers",
+						"title": "Mentioned Users",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "List of mentioned users.",
-						"type": "`$ARRAY`",
 					},
 					map[string]any{
 						"name": "pageId",
+						"title": "Page Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The page unique identifier",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "resolved",
+						"title": "Resolved",
+						"type": "`$BOOLEAN`",
 						"req": true,
 						"short": "Set to `true` to resolve the thread, or `false` to unresolve it",
-						"type": "`$BOOLEAN`",
 					},
 					map[string]any{
 						"name": "siteId",
+						"title": "Site Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The site unique identifier",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "url",
+						"title": "Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The URL of the page the comment was left on",
-						"type": "`$STRING`",
 					},
 				},
 				"id": map[string]any{
@@ -2514,34 +2587,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "comment_thread_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/comments/{comment_thread_id}/replies",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"comment_thread_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -2557,6 +2605,42 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "replies",
+									},
+								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"comments",
+									"{id}",
+									"replies",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"comment_thread_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "comment_thread_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -2566,17 +2650,6 @@ func MakeConfig() map[string]any {
 										"site_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"comments",
-									"{id}",
-									"replies",
-								},
 							},
 						},
 					},
@@ -2585,69 +2658,9 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "comment_thread_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_by",
-											"orig": "sort_by",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_order",
-											"orig": "sort_order",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/comments/{comment_thread_id}/replies",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"comment_thread_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -2663,6 +2676,77 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "replies",
+									},
+								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"comments",
+									"{id}",
+									"replies",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"comment_thread_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "comment_thread_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "sort_by",
+											"orig": "sort_by",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort_order",
+											"orig": "sort_order",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -2677,66 +2761,8 @@ func MakeConfig() map[string]any {
 										"sort_order",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"comments",
-									"{id}",
-									"replies",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_by",
-											"orig": "sort_by",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_order",
-											"orig": "sort_order",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/comments",
@@ -2751,6 +2777,63 @@ func MakeConfig() map[string]any {
 										"lit": "comments",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"comments",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "sort_by",
+											"orig": "sort_by",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort_order",
+											"orig": "sort_order",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"limit",
@@ -2760,15 +2843,6 @@ func MakeConfig() map[string]any {
 										"sort_by",
 										"sort_order",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"comments",
 								},
 							},
 						},
@@ -2778,69 +2852,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "comment_thread_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_by",
-											"orig": "sort_by",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_order",
-											"orig": "sort_order",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/comments/{comment_thread_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"comment_thread_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -2853,6 +2867,76 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"var": "id",
+									},
+								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"comments",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"comment_thread_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "comment_thread_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "sort_by",
+											"orig": "sort_by",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort_order",
+											"orig": "sort_order",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -2866,16 +2950,6 @@ func MakeConfig() map[string]any {
 										"sort_order",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"comments",
-									"{id}",
-								},
 							},
 						},
 					},
@@ -2884,34 +2958,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "comment_thread_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/comments/{comment_thread_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"comment_thread_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -2926,21 +2975,46 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"comments",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"comment_thread_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"comments",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "comment_thread_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -2949,7 +3023,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -2958,33 +3032,38 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "description",
-						"readOnly": true,
-						"short": "Component Description",
+						"title": "Description",
 						"type": "`$STRING`",
+						"short": "Component Description",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "group",
-						"readOnly": true,
-						"short": "The group that the component belongs to",
+						"title": "Group",
 						"type": "`$STRING`",
+						"short": "The group that the component belongs to",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Unique identifier for the Component",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "name",
-						"readOnly": true,
-						"short": "Component Name",
+						"title": "Name",
 						"type": "`$STRING`",
+						"short": "Component Name",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "readonly",
-						"readOnly": true,
-						"short": "Indicates whether the component is read-only.",
+						"title": "Readonly",
 						"type": "`$BOOLEAN`",
+						"short": "Indicates whether the component is read-only.",
+						"readOnly": true,
 					},
 				},
 				"id": map[string]any{
@@ -2998,50 +3077,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-											"kind": "param",
-											"name": "id",
-											"orig": "component_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "68026fa68ef6dc744c75b833",
-											"kind": "query",
-											"name": "branch_id",
-											"orig": "branch_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/components/{component_id}/dom",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"component_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -3059,6 +3097,58 @@ func MakeConfig() map[string]any {
 										"lit": "dom",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"components",
+									"{id}",
+									"dom",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"component_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "component_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "branch_id",
+											"orig": "branch_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "68026fa68ef6dc744c75b833",
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "dom",
 									"exist": []any{
@@ -3068,63 +3158,11 @@ func MakeConfig() map[string]any {
 										"site_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"components",
-									"{id}",
-									"dom",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-											"kind": "param",
-											"name": "id",
-											"orig": "component_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "68026fa68ef6dc744c75b833",
-											"kind": "query",
-											"name": "branch_id",
-											"orig": "branch_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/components/{component_id}/properties",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"component_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -3142,6 +3180,58 @@ func MakeConfig() map[string]any {
 										"lit": "properties",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"components",
+									"{id}",
+									"properties",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"component_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "component_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "branch_id",
+											"orig": "branch_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "68026fa68ef6dc744c75b833",
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "property",
 									"exist": []any{
@@ -3150,17 +3240,6 @@ func MakeConfig() map[string]any {
 										"locale_id",
 										"site_id",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"components",
-									"{id}",
-									"properties",
 								},
 							},
 						},
@@ -3170,71 +3249,9 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-											"kind": "param",
-											"name": "id",
-											"orig": "component_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "68026fa68ef6dc744c75b833",
-											"kind": "query",
-											"name": "branch_id",
-											"orig": "branch_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/components/{component_id}/dom",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"component_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -3252,6 +3269,79 @@ func MakeConfig() map[string]any {
 										"lit": "dom",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"components",
+									"{id}",
+									"dom",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"component_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "component_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "branch_id",
+											"orig": "branch_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "68026fa68ef6dc744c75b833",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "dom",
 									"exist": []any{
@@ -3264,84 +3354,11 @@ func MakeConfig() map[string]any {
 										"translatable",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"components",
-									"{id}",
-									"dom",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-											"kind": "param",
-											"name": "id",
-											"orig": "component_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "68026fa68ef6dc744c75b833",
-											"kind": "query",
-											"name": "branch_id",
-											"orig": "branch_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/components/{component_id}/properties",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"component_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -3359,6 +3376,79 @@ func MakeConfig() map[string]any {
 										"lit": "properties",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"components",
+									"{id}",
+									"properties",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"component_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "component_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "branch_id",
+											"orig": "branch_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "68026fa68ef6dc744c75b833",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "property",
 									"exist": []any{
@@ -3371,54 +3461,8 @@ func MakeConfig() map[string]any {
 										"translatable",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"components",
-									"{id}",
-									"properties",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "68026fa68ef6dc744c75b833",
-											"kind": "query",
-											"name": "branch_id",
-											"orig": "branch_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/components",
@@ -3433,6 +3477,51 @@ func MakeConfig() map[string]any {
 										"lit": "components",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"components",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "branch_id",
+											"orig": "branch_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "68026fa68ef6dc744c75b833",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"branch_id",
@@ -3441,15 +3530,6 @@ func MakeConfig() map[string]any {
 										"site_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"components",
-								},
 							},
 						},
 					},
@@ -3457,7 +3537,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -3466,59 +3546,67 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "attributes",
-						"short": "Developer-specified key/value pairs to be applied as attributes to the script",
+						"title": "Attributes",
 						"type": "`$OBJECT`",
+						"short": "Developer-specified key/value pairs to be applied as attributes to the script",
 					},
 					map[string]any{
 						"name": "canCopy",
-						"short": "Define whether the script can be copied on site duplication and transfer",
+						"title": "Can Copy",
 						"type": "`$BOOLEAN`",
+						"short": "Define whether the script can be copied on site duplication and transfer",
 					},
 					map[string]any{
-						"format": "date-string",
 						"name": "createdOn",
-						"readOnly": true,
-						"short": "Date when the Site's scripts were created",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "Date when the Site's scripts were created",
+						"readOnly": true,
+						"format": "date-string",
 					},
 					map[string]any{
 						"name": "displayName",
+						"title": "Display Name",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "User-facing name for the script.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "hostedLocation",
+						"title": "Hosted Location",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "URI for an externally hosted script location",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "objectId",
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"readOnly": true,
-						"req": true,
 						"short": "ID of the registered custom code script",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "objectId",
 					},
 					map[string]any{
-						"format": "hash",
 						"name": "integrityHash",
+						"title": "Integrity Hash",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"create": map[string]any{
 								"type": "`$STRING`",
@@ -3527,44 +3615,48 @@ func MakeConfig() map[string]any {
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "Sub-Resource Integrity Hash",
-						"type": "`$STRING`",
+						"format": "hash",
 					},
 					map[string]any{
-						"format": "date-string",
 						"name": "lastUpdated",
-						"readOnly": true,
-						"short": "Date when the Site's scripts were last updated",
+						"title": "Last Updated",
 						"type": "`$STRING`",
+						"short": "Date when the Site's scripts were last updated",
+						"readOnly": true,
+						"format": "date-string",
 					},
 					map[string]any{
 						"name": "location",
+						"title": "Location",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Location of the script, either in the header or footer of the published site",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "scripts",
-						"short": "A list of scripts applied to a Site or a Page",
+						"title": "Scripts",
 						"type": "`$ARRAY`",
+						"short": "A list of scripts applied to a Site or a Page",
 					},
 					map[string]any{
 						"name": "sourceCode",
+						"title": "Source Code",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The code to be added to the site (to be hosted by Webflow).",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "version",
+						"title": "Version",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"list": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "A Semantic Version (SemVer) string, denoting the version of the script",
-						"type": "`$STRING`",
 					},
 				},
 				"id": map[string]any{
@@ -3578,18 +3670,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/registered_scripts/hosted",
@@ -3607,35 +3687,36 @@ func MakeConfig() map[string]any {
 										"lit": "hosted",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"registered_scripts",
 									"hosted",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "site_id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/registered_scripts/inline",
@@ -3653,20 +3734,33 @@ func MakeConfig() map[string]any {
 										"lit": "inline",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"registered_scripts",
 									"inline",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -3676,34 +3770,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/custom_code/blocks",
@@ -3721,6 +3787,45 @@ func MakeConfig() map[string]any {
 										"lit": "blocks",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_code",
+									"blocks",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "block",
 									"exist": []any{
@@ -3729,30 +3834,8 @@ func MakeConfig() map[string]any {
 										"site_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_code",
-									"blocks",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "63c720f9347c2139b248e552",
-											"kind": "param",
-											"name": "page_id",
-											"orig": "page_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/pages/{page_id}/custom_code",
@@ -3767,34 +3850,35 @@ func MakeConfig() map[string]any {
 										"lit": "custom_code",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"page_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.scripts`",
-								},
 								"parts": []any{
 									"pages",
 									"{page_id}",
 									"custom_code",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.scripts`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
+											"name": "page_id",
+											"orig": "page_id",
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "63c720f9347c2139b248e552",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"page_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/custom_code",
@@ -3809,34 +3893,35 @@ func MakeConfig() map[string]any {
 										"lit": "custom_code",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.scripts`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"custom_code",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.scripts`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "site_id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/registered_scripts",
@@ -3851,19 +3936,32 @@ func MakeConfig() map[string]any {
 										"lit": "registered_scripts",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"registered_scripts",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -3873,18 +3971,6 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/sites/{site_id}/custom_code",
@@ -3899,19 +3985,32 @@ func MakeConfig() map[string]any {
 										"lit": "custom_code",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"custom_code",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -3921,18 +4020,6 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PUT",
 								"orig": "/sites/{site_id}/custom_code",
@@ -3947,19 +4034,32 @@ func MakeConfig() map[string]any {
 										"lit": "custom_code",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"custom_code",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -3968,10 +4068,10 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"page",
+							"$.main.kit.entity.page",
 						},
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -3980,94 +4080,104 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "axes",
+						"title": "Axes",
+						"type": "`$ARRAY`",
+						"req": true,
 						"op": map[string]any{
 							"create": map[string]any{
 								"type": "`$ARRAY`",
 							},
 						},
-						"req": true,
 						"short": "Variable font axes.",
-						"type": "`$ARRAY`",
 					},
 					map[string]any{
 						"name": "fileHash",
+						"title": "File Hash",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Lowercase hex MD5 hash of the font binary (exactly 32 characters)",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "fileName",
-						"readOnly": true,
+						"title": "File Name",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The file name supplied at upload time",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "fontDisplay",
+						"title": "Font Display",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "The CSS font-display value",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "fontFamily",
+						"title": "Font Family",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "The CSS font-family name.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "format",
-						"readOnly": true,
+						"title": "Format",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The font file format, derived from the file extension.",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "hostedUrl",
-						"readOnly": true,
+						"title": "Hosted Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "CDN URL for the font binary",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
-						"readOnly": true,
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Unique identifier for the custom font",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "italic",
+						"title": "Italic",
+						"type": "`$BOOLEAN`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$BOOLEAN`",
 							},
 						},
-						"req": true,
 						"short": "Whether the font is italic",
-						"type": "`$BOOLEAN`",
 					},
 					map[string]any{
 						"name": "weight",
+						"title": "Weight",
+						"type": "`$INTEGER`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$INTEGER`",
 							},
 						},
-						"req": true,
 						"short": "The CSS font-weight value (1–1000)",
-						"type": "`$INTEGER`",
 					},
 				},
 				"id": map[string]any{
@@ -4081,18 +4191,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/custom_fonts",
@@ -4107,11 +4205,12 @@ func MakeConfig() map[string]any {
 										"lit": "custom_fonts",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_fonts",
 								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": map[string]any{
 										"axes": "`reqdata.axis`",
@@ -4124,25 +4223,25 @@ func MakeConfig() map[string]any {
 									},
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_fonts",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "site_id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/custom_fonts/batchCreate",
@@ -4160,38 +4259,39 @@ func MakeConfig() map[string]any {
 										"lit": "batchCreate",
 									},
 								},
-								"select": map[string]any{
-									"$action": "batch_create",
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": map[string]any{
-										"items": "`reqdata.item`",
-									},
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"custom_fonts",
 									"batchCreate",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": map[string]any{
+										"items": "`reqdata.item`",
+									},
+									"res": "`body`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "site_id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "batch_create",
+									"exist": []any{
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/custom_fonts/batchDelete",
@@ -4209,23 +4309,36 @@ func MakeConfig() map[string]any {
 										"lit": "batchDelete",
 									},
 								},
-								"select": map[string]any{
-									"$action": "batch_delete",
-									"exist": []any{
-										"site_id",
-									},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_fonts",
+									"batchDelete",
 								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": map[string]any{
 										"items": "`reqdata.item`",
 									},
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_fonts",
-									"batchDelete",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "batch_delete",
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -4235,34 +4348,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/custom_fonts",
@@ -4277,21 +4362,50 @@ func MakeConfig() map[string]any {
 										"lit": "custom_fonts",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_fonts",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"limit",
 										"offset",
 										"site_id",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_fonts",
 								},
 							},
 						},
@@ -4301,34 +4415,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
-											"kind": "param",
-											"name": "id",
-											"orig": "font_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/custom_fonts/{font_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"font_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -4343,21 +4432,46 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_fonts",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"font_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.customFont`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_fonts",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "font_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -4367,34 +4481,9 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
-											"kind": "param",
-											"name": "id",
-											"orig": "font_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/sites/{site_id}/custom_fonts/{font_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"font_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -4409,21 +4498,46 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_fonts",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"font_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_fonts",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "font_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -4433,34 +4547,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
-											"kind": "param",
-											"name": "id",
-											"orig": "font_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/custom_fonts/{font_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"font_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -4475,10 +4564,15 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_fonts",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"font_id": "id",
 									},
 								},
 								"transform": map[string]any{
@@ -4490,42 +4584,37 @@ func MakeConfig() map[string]any {
 									},
 									"res": "`body.customFont`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_fonts",
-									"{id}",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
-											"kind": "param",
 											"name": "id",
 											"orig": "font_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
 										},
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "site_id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "PUT",
 								"orig": "/sites/{site_id}/custom_fonts/{font_id}/file",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"font_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -4543,11 +4632,16 @@ func MakeConfig() map[string]any {
 										"lit": "file",
 									},
 								},
-								"select": map[string]any{
-									"$action": "file",
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"custom_fonts",
+									"{id}",
+									"file",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"font_id": "id",
 									},
 								},
 								"transform": map[string]any{
@@ -4558,12 +4652,32 @@ func MakeConfig() map[string]any {
 									},
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"custom_fonts",
-									"{id}",
-									"file",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "font_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "66f3a1b2c4d5e6f7a8b9c0d1",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "file",
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -4572,7 +4686,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -4580,97 +4694,114 @@ func MakeConfig() map[string]any {
 			"form": map[string]any{
 				"fields": []any{
 					map[string]any{
-						"format": "date-time",
 						"name": "createdOn",
-						"short": "Date that the Form was created on",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "Date that the Form was created on",
+						"format": "date-time",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "dateSubmitted",
-						"short": "Date that the Form was submitted on",
+						"title": "Date Submitted",
 						"type": "`$STRING`",
+						"short": "Date that the Form was submitted on",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "displayName",
-						"short": "The Form name displayed on the site",
+						"title": "Display Name",
 						"type": "`$STRING`",
+						"short": "The Form name displayed on the site",
 					},
 					map[string]any{
 						"name": "fields",
-						"short": "A collection of form field objects",
+						"title": "Fields",
 						"type": "`$OBJECT`",
+						"short": "A collection of form field objects",
 					},
 					map[string]any{
 						"name": "formElementId",
-						"short": "The unique ID of the Form element",
+						"title": "Form Element Id",
 						"type": "`$STRING`",
+						"short": "The unique ID of the Form element",
 					},
 					map[string]any{
 						"name": "formId",
+						"title": "Form Id",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "formResponse",
-						"short": "The data submitted in the Form",
+						"title": "Form Response",
 						"type": "`$OBJECT`",
+						"short": "The data submitted in the Form",
 					},
 					map[string]any{
 						"name": "formSubmissionData",
-						"short": "An existing **hidden field** defined on the form schema, and the corresponding value to set",
+						"title": "Form Submission Data",
 						"type": "`$OBJECT`",
+						"short": "An existing **hidden field** defined on the form schema, and the corresponding value to set",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"short": "The unique ID for the Form",
-						"type": "`$STRING`",
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastUpdated",
+						"title": "Last Updated",
+						"type": "`$STRING`",
 						"short": "Date that the Form was last updated on",
-						"type": "`$STRING`",
+						"format": "date-time",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "localeId",
-						"short": "The ID of the locale the form was submitted from.",
+						"title": "Locale Id",
 						"type": "`$STRING`",
+						"short": "The ID of the locale the form was submitted from.",
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "pageId",
-						"short": "The unique ID for the Page on which the Form is placed",
+						"title": "Page Id",
 						"type": "`$STRING`",
+						"short": "The unique ID for the Page on which the Form is placed",
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "pageName",
-						"short": "The user-visible name of the Page where the Form is placed",
+						"title": "Page Name",
 						"type": "`$STRING`",
+						"short": "The user-visible name of the Page where the Form is placed",
 					},
 					map[string]any{
 						"name": "responseSettings",
-						"short": "Settings for form responses",
+						"title": "Response Settings",
 						"type": "`$OBJECT`",
+						"short": "Settings for form responses",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "siteDomainId",
+						"title": "Site Domain Id",
+						"type": "`$STRING`",
 						"short": "The unique ID corresponding to the site's Domain name",
-						"type": "`$STRING`",
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "siteId",
-						"short": "The unique ID of the Site the Form belongs to",
+						"title": "Site Id",
 						"type": "`$STRING`",
+						"short": "The unique ID of the Site the Form belongs to",
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "workspaceId",
-						"short": "The unique ID of the Workspace the Site belongs to",
+						"title": "Workspace Id",
 						"type": "`$STRING`",
+						"short": "The unique ID of the Workspace the Site belongs to",
+						"format": "objectid",
 					},
 				},
 				"id": map[string]any{
@@ -4684,41 +4815,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "18259716-3e5a-646a-5f41-5dc4b9405aa0",
-											"kind": "query",
-											"name": "element_id",
-											"orig": "element_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/form_submissions",
@@ -4733,6 +4829,51 @@ func MakeConfig() map[string]any {
 										"lit": "form_submissions",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"form_submissions",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "element_id",
+											"orig": "element_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "18259716-3e5a-646a-5f41-5dc4b9405aa0",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"element_id",
@@ -4741,61 +4882,11 @@ func MakeConfig() map[string]any {
 										"site_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"form_submissions",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "form_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/forms/{form_id}/submissions",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"form_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -4813,6 +4904,58 @@ func MakeConfig() map[string]any {
 										"lit": "submissions",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"forms",
+									"{id}",
+									"submissions",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"form_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "form_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "submission",
 									"exist": []any{
@@ -4822,55 +4965,11 @@ func MakeConfig() map[string]any {
 										"site_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"forms",
-									"{id}",
-									"submissions",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "form_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/forms/{form_id}/submissions",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"form_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "forms",
@@ -4882,6 +4981,48 @@ func MakeConfig() map[string]any {
 										"lit": "submissions",
 									},
 								},
+								"parts": []any{
+									"forms",
+									"{id}",
+									"submissions",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"form_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "form_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "submission",
 									"exist": []any{
@@ -4890,45 +5031,8 @@ func MakeConfig() map[string]any {
 										"offset",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"forms",
-									"{id}",
-									"submissions",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/forms",
@@ -4943,21 +5047,50 @@ func MakeConfig() map[string]any {
 										"lit": "forms",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"forms",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"limit",
 										"offset",
 										"site_id",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"forms",
 								},
 							},
 						},
@@ -4967,26 +5100,6 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "form_submission_id",
-											"orig": "form_submission_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/form_submissions/{form_submission_id}",
@@ -5004,36 +5117,45 @@ func MakeConfig() map[string]any {
 										"var": "form_submission_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"form_submission_id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.formResponse`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"form_submissions",
 									"{form_submission_id}",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.formResponse`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "form_submission_id",
 											"orig": "form_submission_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"form_submission_id",
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/form_submissions/{form_submission_id}",
@@ -5045,41 +5167,37 @@ func MakeConfig() map[string]any {
 										"var": "form_submission_id",
 									},
 								},
+								"parts": []any{
+									"form_submissions",
+									"{form_submission_id}",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.formResponse`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "form_submission_id",
+											"orig": "form_submission_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"form_submission_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.formResponse`",
-								},
-								"parts": []any{
-									"form_submissions",
-									"{form_submission_id}",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "form_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/forms/{form_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"form_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "forms",
@@ -5088,18 +5206,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"forms",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"form_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"forms",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "form_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -5109,26 +5244,6 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "form_submission_id",
-											"orig": "form_submission_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/sites/{site_id}/form_submissions/{form_submission_id}",
@@ -5146,36 +5261,45 @@ func MakeConfig() map[string]any {
 										"var": "form_submission_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"form_submission_id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"form_submissions",
 									"{form_submission_id}",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "form_submission_id",
 											"orig": "form_submission_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"form_submission_id",
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/form_submissions/{form_submission_id}",
@@ -5187,18 +5311,31 @@ func MakeConfig() map[string]any {
 										"var": "form_submission_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"form_submission_id",
-									},
+								"parts": []any{
+									"form_submissions",
+									"{form_submission_id}",
 								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"form_submissions",
-									"{form_submission_id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "form_submission_id",
+											"orig": "form_submission_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"form_submission_id",
+									},
 								},
 							},
 						},
@@ -5208,26 +5345,6 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "form_submission_id",
-											"orig": "form_submission_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/form_submissions/{form_submission_id}",
@@ -5245,36 +5362,45 @@ func MakeConfig() map[string]any {
 										"var": "form_submission_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"form_submission_id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.formResponse`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"form_submissions",
 									"{form_submission_id}",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.formResponse`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "form_submission_id",
 											"orig": "form_submission_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"form_submission_id",
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/form_submissions/{form_submission_id}",
@@ -5286,18 +5412,31 @@ func MakeConfig() map[string]any {
 										"var": "form_submission_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"form_submission_id",
-									},
+								"parts": []any{
+									"form_submissions",
+									"{form_submission_id}",
 								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.formResponse`",
 								},
-								"parts": []any{
-									"form_submissions",
-									"{form_submission_id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "form_submission_id",
+											"orig": "form_submission_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"form_submission_id",
+									},
 								},
 							},
 						},
@@ -5306,11 +5445,10 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 						[]any{
-							"site",
-							"form_submission",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -5318,14 +5456,17 @@ func MakeConfig() map[string]any {
 			"inventory": map[string]any{
 				"fields": []any{
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
-						"readOnly": true,
-						"short": "Unique identifier for a SKU item",
+						"title": "Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for a SKU item",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "inventoryType",
+						"title": "Inventory Type",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"update": map[string]any{
 								"req": true,
@@ -5333,17 +5474,18 @@ func MakeConfig() map[string]any {
 							},
 						},
 						"short": "infinite or finite",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "quantity",
-						"short": "Total quantity of items remaining in inventory (if inventoryType is finite)",
+						"title": "Quantity",
 						"type": "`$NUMBER`",
+						"short": "Total quantity of items remaining in inventory (if inventoryType is finite)",
 					},
 					map[string]any{
 						"name": "updateQuantity",
-						"short": "Adds this quantity to currently store quantity.",
+						"title": "Update Quantity",
 						"type": "`$NUMBER`",
+						"short": "Adds this quantity to currently store quantity.",
 					},
 				},
 				"id": map[string]any{
@@ -5357,35 +5499,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "6377a7c4b7a79608c34a46f7",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "sku_collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "item_id",
-											"orig": "sku_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/collections/{sku_collection_id}/items/{sku_id}/inventory",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"sku_collection_id": "collection_id",
-										"sku_id": "item_id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -5403,22 +5519,48 @@ func MakeConfig() map[string]any {
 										"lit": "inventory",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"collection_id",
-										"item_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"collections",
 									"{collection_id}",
 									"items",
 									"{item_id}",
 									"inventory",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"sku_collection_id": "collection_id",
+										"sku_id": "item_id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "sku_collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "6377a7c4b7a79608c34a46f7",
+										},
+										map[string]any{
+											"name": "item_id",
+											"orig": "sku_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"collection_id",
+										"item_id",
+									},
 								},
 							},
 						},
@@ -5428,35 +5570,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "6377a7c4b7a79608c34a46f7",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "sku_collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "item_id",
-											"orig": "sku_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/collections/{sku_collection_id}/items/{sku_id}/inventory",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"sku_collection_id": "collection_id",
-										"sku_id": "item_id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -5474,22 +5590,48 @@ func MakeConfig() map[string]any {
 										"lit": "inventory",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"collection_id",
-										"item_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"collections",
 									"{collection_id}",
 									"items",
 									"{item_id}",
 									"inventory",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"sku_collection_id": "collection_id",
+										"sku_id": "item_id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "sku_collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "6377a7c4b7a79608c34a46f7",
+										},
+										map[string]any{
+											"name": "item_id",
+											"orig": "sku_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"collection_id",
+										"item_id",
+									},
 								},
 							},
 						},
@@ -5498,8 +5640,8 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"collection",
-							"item",
+							"$.main.kit.entity.collection",
+							"$.main.kit.entity.item",
 						},
 					},
 				},
@@ -5508,95 +5650,106 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "cmsLocaleId",
-						"short": "Identifier for the locale of the CMS item",
+						"title": "Cms Locale Id",
 						"type": "`$STRING`",
+						"short": "Identifier for the locale of the CMS item",
 					},
 					map[string]any{
-						"format": "date-string",
 						"name": "createdOn",
+						"title": "Created On",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"list": map[string]any{
 								"req": true,
 								"type": "`$STRING`",
 							},
 						},
-						"readOnly": true,
 						"short": "The date the item was created",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "date-string",
 					},
 					map[string]any{
 						"name": "fieldData",
+						"title": "Field Data",
+						"type": "`$OBJECT`",
 						"op": map[string]any{
 							"list": map[string]any{
 								"req": true,
 								"type": "`$OBJECT`",
 							},
 						},
-						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"list": map[string]any{
 								"req": true,
 								"type": "`$STRING`",
 							},
 						},
-						"readOnly": true,
 						"short": "Unique identifier for the Item",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "isArchived",
-						"short": "Boolean determining if the Item is set to archived",
+						"title": "Is Archived",
 						"type": "`$BOOLEAN`",
+						"short": "Boolean determining if the Item is set to archived",
 					},
 					map[string]any{
 						"name": "isDraft",
-						"short": "Sets the item's draft state.",
+						"title": "Is Draft",
 						"type": "`$BOOLEAN`",
+						"short": "Sets the item's draft state.",
 					},
 					map[string]any{
 						"name": "items",
+						"title": "Items",
 						"type": "`$ARRAY`",
 					},
 					map[string]any{
-						"format": "date-string",
 						"name": "lastPublished",
+						"title": "Last Published",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"list": map[string]any{
 								"req": true,
 								"type": "`$STRING`",
 							},
 						},
-						"readOnly": true,
 						"short": "The date the item was last published",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "date-string",
 					},
 					map[string]any{
-						"format": "date-string",
 						"name": "lastUpdated",
+						"title": "Last Updated",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"list": map[string]any{
 								"req": true,
 								"type": "`$STRING`",
 							},
 						},
-						"readOnly": true,
 						"short": "The date the item was last updated",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "date-string",
 					},
 					map[string]any{
 						"name": "name",
+						"title": "Name",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Name of the Item",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "slug",
+						"title": "Slug",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "URL structure of the Item in your site.",
-						"type": "`$STRING`",
 					},
 				},
 				"id": map[string]any{
@@ -5610,27 +5763,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "skip_invalid_file",
-											"orig": "skip_invalid_file",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/collections/{collection_id}/items",
@@ -5645,44 +5777,45 @@ func MakeConfig() map[string]any {
 										"lit": "items",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "skip_invalid_file",
+											"orig": "skip_invalid_file",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"collection_id",
 										"skip_invalid_file",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "skip_invalid_file",
-											"orig": "skip_invalid_file",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/collections/{collection_id}/items/bulk",
@@ -5700,6 +5833,38 @@ func MakeConfig() map[string]any {
 										"lit": "bulk",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"bulk",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "skip_invalid_file",
+											"orig": "skip_invalid_file",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "bulk",
 									"exist": []any{
@@ -5707,39 +5872,8 @@ func MakeConfig() map[string]any {
 										"skip_invalid_file",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"bulk",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "skip_invalid_file",
-											"orig": "skip_invalid_file",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/collections/{collection_id}/items/live",
@@ -5757,6 +5891,38 @@ func MakeConfig() map[string]any {
 										"lit": "live",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"live",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "skip_invalid_file",
+											"orig": "skip_invalid_file",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "live",
 									"exist": []any{
@@ -5764,30 +5930,8 @@ func MakeConfig() map[string]any {
 										"skip_invalid_file",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"live",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/collections/{collection_id}/items/publish",
@@ -5805,21 +5949,34 @@ func MakeConfig() map[string]any {
 										"lit": "publish",
 									},
 								},
-								"select": map[string]any{
-									"$action": "publish",
-									"exist": []any{
-										"collection_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"collections",
 									"{collection_id}",
 									"items",
 									"publish",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "publish",
+									"exist": []any{
+										"collection_id",
+									},
 								},
 							},
 						},
@@ -5829,101 +5986,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "cms_locale_id",
-											"orig": "cms_locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "created_on",
-											"orig": "created_on",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "filter",
-											"orig": "filter",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "last_published",
-											"orig": "last_published",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "last_updated",
-											"orig": "last_updated",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "name",
-											"orig": "name",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "slug",
-											"orig": "slug",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort",
-											"orig": "sort",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_by",
-											"orig": "sort_by",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_order",
-											"orig": "sort_order",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/collections/{collection_id}/items",
@@ -5936,6 +5998,111 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "items",
+									},
+								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "cms_locale_id",
+											"orig": "cms_locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "created_on",
+											"orig": "created_on",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "filter",
+											"orig": "filter",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "last_published",
+											"orig": "last_published",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "last_updated",
+											"orig": "last_updated",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "name",
+											"orig": "name",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "slug",
+											"orig": "slug",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort",
+											"orig": "sort",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort_by",
+											"orig": "sort_by",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort_order",
+											"orig": "sort_order",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -5956,112 +6123,8 @@ func MakeConfig() map[string]any {
 										"translatable",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "cms_locale_id",
-											"orig": "cms_locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "created_on",
-											"orig": "created_on",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "filter",
-											"orig": "filter",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "last_published",
-											"orig": "last_published",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "last_updated",
-											"orig": "last_updated",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "name",
-											"orig": "name",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "slug",
-											"orig": "slug",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort",
-											"orig": "sort",
-											"type": "`$OBJECT`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_by",
-											"orig": "sort_by",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_order",
-											"orig": "sort_order",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/collections/{collection_id}/items/live",
@@ -6077,6 +6140,112 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "live",
+									},
+								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"live",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "cms_locale_id",
+											"orig": "cms_locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "created_on",
+											"orig": "created_on",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "filter",
+											"orig": "filter",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "last_published",
+											"orig": "last_published",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "last_updated",
+											"orig": "last_updated",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "name",
+											"orig": "name",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "slug",
+											"orig": "slug",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort",
+											"orig": "sort",
+											"type": "`$OBJECT`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort_by",
+											"orig": "sort_by",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "sort_order",
+											"orig": "sort_order",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -6097,16 +6266,6 @@ func MakeConfig() map[string]any {
 										"sort_order",
 										"translatable",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"live",
 								},
 							},
 						},
@@ -6116,49 +6275,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "item_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "cms_locale_id",
-											"orig": "cms_locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/collections/{collection_id}/items/{item_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"item_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -6173,6 +6292,56 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"item_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.fieldData`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "item_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "cms_locale_id",
+											"orig": "cms_locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"cms_locale_id",
@@ -6181,61 +6350,11 @@ func MakeConfig() map[string]any {
 										"translatable",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.fieldData`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"{id}",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "item_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "cms_locale_id",
-											"orig": "cms_locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/collections/{collection_id}/items/{item_id}/live",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"item_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -6253,6 +6372,57 @@ func MakeConfig() map[string]any {
 										"lit": "live",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"{id}",
+									"live",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"item_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.fieldData`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "item_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "cms_locale_id",
+											"orig": "cms_locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "live",
 									"exist": []any{
@@ -6261,17 +6431,6 @@ func MakeConfig() map[string]any {
 										"id",
 										"translatable",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.fieldData`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"{id}",
-									"live",
 								},
 							},
 						},
@@ -6281,42 +6440,9 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "item_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "cms_locale_id",
-											"orig": "cms_locale_id",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/collections/{collection_id}/items/{item_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"item_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -6331,6 +6457,49 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"item_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "item_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "cms_locale_id",
+											"orig": "cms_locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"cms_locale_id",
@@ -6338,54 +6507,11 @@ func MakeConfig() map[string]any {
 										"id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"{id}",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "item_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "cms_locale_id",
-											"orig": "cms_locale_id",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/collections/{collection_id}/items/{item_id}/live",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"item_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -6403,6 +6529,50 @@ func MakeConfig() map[string]any {
 										"lit": "live",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"{id}",
+									"live",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"item_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "item_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "cms_locale_id",
+											"orig": "cms_locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "live",
 									"exist": []any{
@@ -6411,31 +6581,8 @@ func MakeConfig() map[string]any {
 										"id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"{id}",
-									"live",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/collections/{collection_id}/items",
@@ -6450,34 +6597,35 @@ func MakeConfig() map[string]any {
 										"lit": "items",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"collection_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"collections",
 									"{collection_id}",
 									"items",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
 											"name": "collection_id",
 											"orig": "collection_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"collection_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/collections/{collection_id}/items/live",
@@ -6495,21 +6643,34 @@ func MakeConfig() map[string]any {
 										"lit": "live",
 									},
 								},
-								"select": map[string]any{
-									"$action": "live",
-									"exist": []any{
-										"collection_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"collections",
 									"{collection_id}",
 									"items",
 									"live",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "live",
+									"exist": []any{
+										"collection_id",
+									},
 								},
 							},
 						},
@@ -6519,43 +6680,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "item_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "skip_invalid_file",
-											"orig": "skip_invalid_file",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/collections/{collection_id}/items/{item_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"item_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -6570,6 +6697,50 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"item_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.fieldData`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "item_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "skip_invalid_file",
+											"orig": "skip_invalid_file",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"collection_id",
@@ -6577,55 +6748,11 @@ func MakeConfig() map[string]any {
 										"skip_invalid_file",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.fieldData`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"{id}",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "item_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "skip_invalid_file",
-											"orig": "skip_invalid_file",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/collections/{collection_id}/items/{item_id}/live",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"item_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "collections",
@@ -6643,6 +6770,51 @@ func MakeConfig() map[string]any {
 										"lit": "live",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"{id}",
+									"live",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"item_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.fieldData`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "id",
+											"orig": "item_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "skip_invalid_file",
+											"orig": "skip_invalid_file",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "live",
 									"exist": []any{
@@ -6651,40 +6823,8 @@ func MakeConfig() map[string]any {
 										"skip_invalid_file",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.fieldData`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"{id}",
-									"live",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "skip_invalid_file",
-											"orig": "skip_invalid_file",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/collections/{collection_id}/items",
@@ -6699,44 +6839,45 @@ func MakeConfig() map[string]any {
 										"lit": "items",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "skip_invalid_file",
+											"orig": "skip_invalid_file",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"collection_id",
 										"skip_invalid_file",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "collection_id",
-											"orig": "collection_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "skip_invalid_file",
-											"orig": "skip_invalid_file",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/collections/{collection_id}/items/live",
@@ -6754,22 +6895,44 @@ func MakeConfig() map[string]any {
 										"lit": "live",
 									},
 								},
+								"parts": []any{
+									"collections",
+									"{collection_id}",
+									"items",
+									"live",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "collection_id",
+											"orig": "collection_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "skip_invalid_file",
+											"orig": "skip_invalid_file",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "live",
 									"exist": []any{
 										"collection_id",
 										"skip_invalid_file",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"collections",
-									"{collection_id}",
-									"items",
-									"live",
 								},
 							},
 						},
@@ -6778,7 +6941,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"collection",
+							"$.main.kit.entity.collection",
 						},
 					},
 				},
@@ -6787,34 +6950,40 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "application",
+						"title": "Application",
 						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "authorization",
-						"short": "The Authorization object",
+						"title": "Authorization",
 						"type": "`$OBJECT`",
+						"short": "The Authorization object",
 					},
 					map[string]any{
-						"format": "email",
 						"name": "email",
-						"short": "The user's email address",
+						"title": "Email",
 						"type": "`$STRING`",
+						"short": "The user's email address",
+						"format": "email",
 					},
 					map[string]any{
 						"name": "firstName",
-						"short": "The user's first name",
+						"title": "First Name",
 						"type": "`$STRING`",
+						"short": "The user's first name",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
-						"short": "The unique ID of the user",
+						"title": "Id",
 						"type": "`$STRING`",
+						"short": "The unique ID of the user",
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "lastName",
-						"short": "The user's last name",
+						"title": "Last Name",
 						"type": "`$STRING`",
+						"short": "The user's last name",
 					},
 				},
 				"id": map[string]any{
@@ -6828,7 +6997,6 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/token/authorized_by",
@@ -6840,18 +7008,19 @@ func MakeConfig() map[string]any {
 										"lit": "authorized_by",
 									},
 								},
-								"select": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"token",
 									"authorized_by",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/token/introspect",
@@ -6863,15 +7032,17 @@ func MakeConfig() map[string]any {
 										"lit": "introspect",
 									},
 								},
-								"select": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"token",
 									"introspect",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},
@@ -6883,178 +7054,212 @@ func MakeConfig() map[string]any {
 			"order": map[string]any{
 				"fields": []any{
 					map[string]any{
-						"format": "date-time",
 						"name": "acceptedOn",
-						"short": "The ISO8601 timestamp that an Order was placed.",
+						"title": "Accepted On",
 						"type": "`$STRING`",
+						"short": "The ISO8601 timestamp that an Order was placed.",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "allAddresses",
-						"short": "All addresses provided by the customer during the ordering flow.",
+						"title": "All Addresses",
 						"type": "`$ARRAY`",
+						"short": "All addresses provided by the customer during the ordering flow.",
 					},
 					map[string]any{
 						"name": "applicationFee",
-						"short": "The application fee assessed by the platform",
+						"title": "Application Fee",
 						"type": "`$ANY`",
+						"short": "The application fee assessed by the platform",
 					},
 					map[string]any{
 						"name": "billingAddress",
-						"short": "The billing address",
+						"title": "Billing Address",
 						"type": "`$ANY`",
+						"short": "The billing address",
 					},
 					map[string]any{
 						"name": "comment",
-						"short": "A comment string for this Order, which is editable by API user (not used by Webflow).",
+						"title": "Comment",
 						"type": "`$STRING`",
+						"short": "A comment string for this Order, which is editable by API user (not used by Webflow).",
 					},
 					map[string]any{
 						"name": "customData",
-						"short": "An array of additional inputs for custom order data gathering.",
+						"title": "Custom Data",
 						"type": "`$ARRAY`",
+						"short": "An array of additional inputs for custom order data gathering.",
 					},
 					map[string]any{
 						"name": "customerInfo",
-						"short": "An object with the keys `fullName` and `email`.",
+						"title": "Customer Info",
 						"type": "`$ANY`",
+						"short": "An object with the keys `fullName` and `email`.",
 					},
 					map[string]any{
 						"name": "customerPaid",
-						"short": "The total paid by the customer",
+						"title": "Customer Paid",
 						"type": "`$ANY`",
+						"short": "The total paid by the customer",
 					},
 					map[string]any{
 						"name": "disputeLastStatus",
+						"title": "Dispute Last Status",
+						"type": "`$STRING`",
 						"short": "If an order was disputed by the customer, then this key will be set with the [dispute's status](https://stripe.com/docs/api#dispute_object-status).",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "disputeUpdatedOn",
-						"short": "If an Order has been disputed by the customer, this key will be set to the ISO8601 timestamp of the last update received.",
+						"title": "Dispute Updated On",
 						"type": "`$STRING`",
+						"short": "If an Order has been disputed by the customer, this key will be set to the ISO8601 timestamp of the last update received.",
+						"format": "date-time",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "disputedOn",
-						"short": "When an Order is marked as 'disputed', this field represents the timestamp of the fulfillment in ISO8601 format.",
+						"title": "Disputed On",
 						"type": "`$STRING`",
+						"short": "When an Order is marked as 'disputed', this field represents the timestamp of the fulfillment in ISO8601 format.",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "downloadFiles",
-						"short": "An array of downloadable file objects.",
+						"title": "Download Files",
 						"type": "`$ARRAY`",
+						"short": "An array of downloadable file objects.",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "fulfilledOn",
-						"short": "When an Order is marked as 'fulfilled', this field represents the timestamp of the fulfillment in ISO8601 format.",
+						"title": "Fulfilled On",
 						"type": "`$STRING`",
+						"short": "When an Order is marked as 'fulfilled', this field represents the timestamp of the fulfillment in ISO8601 format.",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "hasDownloads",
-						"short": "A boolean indicating whether the order contains one or more purchased items that are downloadable.",
+						"title": "Has Downloads",
 						"type": "`$BOOLEAN`",
+						"short": "A boolean indicating whether the order contains one or more purchased items that are downloadable.",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "isCustomerDeleted",
-						"short": "A boolean indicating whether the customer has been deleted from the site.",
+						"title": "Is Customer Deleted",
 						"type": "`$BOOLEAN`",
+						"short": "A boolean indicating whether the customer has been deleted from the site.",
 					},
 					map[string]any{
 						"name": "isShippingRequired",
-						"short": "A boolean indicating whether the order contains one or more purchased items that require shipping.",
+						"title": "Is Shipping Required",
 						"type": "`$BOOLEAN`",
+						"short": "A boolean indicating whether the order contains one or more purchased items that require shipping.",
 					},
 					map[string]any{
 						"name": "metadata",
+						"title": "Metadata",
 						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "netAmount",
-						"short": "The net amount after application fees",
+						"title": "Net Amount",
 						"type": "`$ANY`",
+						"short": "The net amount after application fees",
 					},
 					map[string]any{
 						"name": "orderComment",
-						"short": "A comment that the customer left when making their Order",
+						"title": "Order Comment",
 						"type": "`$STRING`",
+						"short": "A comment that the customer left when making their Order",
 					},
 					map[string]any{
 						"name": "orderId",
-						"readOnly": true,
-						"short": "The order ID.",
+						"title": "Order Id",
 						"type": "`$STRING`",
+						"short": "The order ID.",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "paymentProcessor",
-						"short": "A string indicating the payment processor used for this order.",
+						"title": "Payment Processor",
 						"type": "`$STRING`",
+						"short": "A string indicating the payment processor used for this order.",
 					},
 					map[string]any{
 						"name": "paypalDetails",
+						"title": "Paypal Details",
 						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "purchasedItems",
-						"short": "An array of all things that the Customer purchased.",
+						"title": "Purchased Items",
 						"type": "`$ARRAY`",
+						"short": "An array of all things that the Customer purchased.",
 					},
 					map[string]any{
 						"name": "purchasedItemsCount",
-						"short": "The sum of all 'count' fields in 'purchasedItems'.",
+						"title": "Purchased Items Count",
 						"type": "`$NUMBER`",
+						"short": "The sum of all 'count' fields in 'purchasedItems'.",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "refundedOn",
-						"short": "When an Order is marked as 'refunded', this field represents the timestamp of the fulfillment in ISO8601 format.",
+						"title": "Refunded On",
 						"type": "`$STRING`",
+						"short": "When an Order is marked as 'refunded', this field represents the timestamp of the fulfillment in ISO8601 format.",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "shippingAddress",
-						"short": "The shipping address",
+						"title": "Shipping Address",
 						"type": "`$ANY`",
+						"short": "The shipping address",
 					},
 					map[string]any{
 						"name": "shippingProvider",
-						"short": "A string editable by the API user to note the shipping provider used (not used by Webflow).",
+						"title": "Shipping Provider",
 						"type": "`$STRING`",
+						"short": "A string editable by the API user to note the shipping provider used (not used by Webflow).",
 					},
 					map[string]any{
 						"name": "shippingTracking",
-						"short": "A string editable by the API user to note the shipping tracking number for the order (not used by Webflow).",
+						"title": "Shipping Tracking",
 						"type": "`$STRING`",
+						"short": "A string editable by the API user to note the shipping tracking number for the order (not used by Webflow).",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "shippingTrackingURL",
-						"short": "URL to track order shipment",
+						"title": "Shipping Tracking Url",
 						"type": "`$STRING`",
+						"short": "URL to track order shipment",
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "status",
-						"short": "The status of the Order",
+						"title": "Status",
 						"type": "`$STRING`",
+						"short": "The status of the Order",
 					},
 					map[string]any{
 						"name": "stripeCard",
-						"short": "Details on the card used to fulfill this order, if this order was finalized with Stripe.",
+						"title": "Stripe Card",
 						"type": "`$ANY`",
+						"short": "Details on the card used to fulfill this order, if this order was finalized with Stripe.",
 					},
 					map[string]any{
 						"name": "stripeDetails",
-						"short": "An object with various Stripe IDs, useful for linking into the stripe dashboard.",
+						"title": "Stripe Details",
 						"type": "`$ANY`",
+						"short": "An object with various Stripe IDs, useful for linking into the stripe dashboard.",
 					},
 					map[string]any{
 						"name": "totals",
-						"short": "An object describing various pricing totals",
+						"title": "Totals",
 						"type": "`$ANY`",
+						"short": "An object describing various pricing totals",
 					},
 				},
 				"id": map[string]any{
@@ -7068,34 +7273,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "id",
-											"orig": "order_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/orders/{order_id}/fulfill",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"order_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -7113,17 +7293,6 @@ func MakeConfig() map[string]any {
 										"lit": "fulfill",
 									},
 								},
-								"select": map[string]any{
-									"$action": "fulfill",
-									"exist": []any{
-										"id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
@@ -7131,36 +7300,47 @@ func MakeConfig() map[string]any {
 									"{id}",
 									"fulfill",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "id",
-											"orig": "order_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "POST",
-								"orig": "/sites/{site_id}/orders/{order_id}/refund",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"order_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "order_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "fulfill",
+									"exist": []any{
+										"id",
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "POST",
+								"orig": "/sites/{site_id}/orders/{order_id}/refund",
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -7178,17 +7358,6 @@ func MakeConfig() map[string]any {
 										"lit": "refund",
 									},
 								},
-								"select": map[string]any{
-									"$action": "refund",
-									"exist": []any{
-										"id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
@@ -7196,36 +7365,47 @@ func MakeConfig() map[string]any {
 									"{id}",
 									"refund",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "id",
-											"orig": "order_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "POST",
-								"orig": "/sites/{site_id}/orders/{order_id}/unfulfill",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"order_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "order_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "refund",
+									"exist": []any{
+										"id",
+										"site_id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "POST",
+								"orig": "/sites/{site_id}/orders/{order_id}/unfulfill",
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -7243,23 +7423,48 @@ func MakeConfig() map[string]any {
 										"lit": "unfulfill",
 									},
 								},
-								"select": map[string]any{
-									"$action": "unfulfill",
-									"exist": []any{
-										"id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"orders",
 									"{id}",
 									"unfulfill",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"order_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "order_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "unfulfill",
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -7269,40 +7474,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "status",
-											"orig": "status",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/orders",
@@ -7317,6 +7488,50 @@ func MakeConfig() map[string]any {
 										"lit": "orders",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"orders",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "status",
+											"orig": "status",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"limit",
@@ -7324,15 +7539,6 @@ func MakeConfig() map[string]any {
 										"site_id",
 										"status",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"orders",
 								},
 							},
 						},
@@ -7342,34 +7548,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "id",
-											"orig": "order_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/orders/{order_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"order_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -7384,21 +7565,46 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"orders",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"order_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"orders",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "order_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -7408,34 +7614,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "id",
-											"orig": "order_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/orders/{order_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"order_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -7450,21 +7631,46 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"orders",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"order_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"orders",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "order_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -7473,7 +7679,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -7482,108 +7688,125 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "archived",
-						"readOnly": true,
-						"short": "Whether the Page has been archived",
+						"title": "Archived",
 						"type": "`$BOOLEAN`",
+						"short": "Whether the Page has been archived",
+						"readOnly": true,
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "branchId",
-						"short": "If the Page is a Branch of another Page, this is the ID of the Branch",
+						"title": "Branch Id",
 						"type": "`$STRING`",
+						"short": "If the Page is a Branch of another Page, this is the ID of the Branch",
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "canBranch",
-						"readOnly": true,
-						"short": "Indicates whether the Page supports [Page Branching](https://university.webflow.com/lesson/page-branching).",
+						"title": "Can Branch",
 						"type": "`$BOOLEAN`",
+						"short": "Indicates whether the Page supports [Page Branching](https://university.webflow.com/lesson/page-branching).",
+						"readOnly": true,
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "collectionId",
-						"readOnly": true,
-						"short": "Unique identifier for a linked Collection, value will be null if the Page is not part of a Collection.",
+						"title": "Collection Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for a linked Collection, value will be null if the Page is not part of a Collection.",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "createdOn",
-						"readOnly": true,
-						"short": "The date the Page was created",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "The date the Page was created",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "draft",
-						"readOnly": true,
-						"short": "Whether the Page is a draft",
+						"title": "Draft",
 						"type": "`$BOOLEAN`",
+						"short": "Whether the Page is a draft",
+						"readOnly": true,
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Unique identifier for the Page",
-						"type": "`$STRING`",
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "isBranch",
-						"readOnly": true,
-						"short": "Indicates whether the Page is a Branch of another Page [Page Branching](https://university.webflow.com/lesson/page-branching)",
+						"title": "Is Branch",
 						"type": "`$BOOLEAN`",
+						"short": "Indicates whether the Page is a Branch of another Page [Page Branching](https://university.webflow.com/lesson/page-branching)",
+						"readOnly": true,
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastUpdated",
-						"readOnly": true,
-						"short": "The date the Page was most recently updated",
+						"title": "Last Updated",
 						"type": "`$STRING`",
+						"short": "The date the Page was most recently updated",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "localeId",
-						"readOnly": true,
-						"short": "Unique ID of the page locale",
+						"title": "Locale Id",
 						"type": "`$STRING`",
+						"short": "Unique ID of the page locale",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "openGraph",
-						"short": "Open Graph fields for the Page",
+						"title": "Open Graph",
 						"type": "`$OBJECT`",
+						"short": "Open Graph fields for the Page",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "parentId",
-						"readOnly": true,
-						"short": "Identifier of the parent folder",
+						"title": "Parent Id",
 						"type": "`$STRING`",
+						"short": "Identifier of the parent folder",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "publishedPath",
-						"readOnly": true,
-						"short": "Relative path of the published page URL",
+						"title": "Published Path",
 						"type": "`$STRING`",
+						"short": "Relative path of the published page URL",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "seo",
-						"short": "SEO-related fields for the Page",
+						"title": "Seo",
 						"type": "`$OBJECT`",
+						"short": "SEO-related fields for the Page",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "siteId",
-						"readOnly": true,
-						"short": "Unique identifier for the Site",
+						"title": "Site Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for the Site",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "slug",
-						"short": "slug of the Page (derived from title)",
+						"title": "Slug",
 						"type": "`$STRING`",
+						"short": "slug of the Page (derived from title)",
 					},
 					map[string]any{
 						"name": "title",
-						"short": "Title of the Page",
+						"title": "Title",
 						"type": "`$STRING`",
+						"short": "Title of the Page",
 					},
 				},
 				"id": map[string]any{
@@ -7597,35 +7820,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "63c720f9347c2139b248e552",
-											"kind": "param",
-											"name": "id",
-											"orig": "page_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/pages/{page_id}/dom",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"page_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "pages",
@@ -7635,6 +7832,41 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "dom",
+									},
+								},
+								"parts": []any{
+									"pages",
+									"{id}",
+									"dom",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"page_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "page_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "63c720f9347c2139b248e552",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+										},
 									},
 								},
 								"select": map[string]any{
@@ -7644,15 +7876,6 @@ func MakeConfig() map[string]any {
 										"locale_id",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"pages",
-									"{id}",
-									"dom",
-								},
 							},
 						},
 					},
@@ -7661,56 +7884,9 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "63c720f9347c2139b248e552",
-											"kind": "param",
-											"name": "id",
-											"orig": "page_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/pages/{page_id}/dom",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"page_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "pages",
@@ -7720,6 +7896,62 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "dom",
+									},
+								},
+								"parts": []any{
+									"pages",
+									"{id}",
+									"dom",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"page_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "page_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "63c720f9347c2139b248e552",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -7732,52 +7964,8 @@ func MakeConfig() map[string]any {
 										"translatable",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"pages",
-									"{id}",
-									"dom",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/pages",
@@ -7792,6 +7980,51 @@ func MakeConfig() map[string]any {
 										"lit": "pages",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"pages",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"limit",
@@ -7799,15 +8032,6 @@ func MakeConfig() map[string]any {
 										"offset",
 										"site_id",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"pages",
 								},
 							},
 						},
@@ -7817,48 +8041,56 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "63c720f9347c2139b248e552",
-											"kind": "param",
-											"name": "id",
-											"orig": "page_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "translatable",
-											"orig": "translatable",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/pages/{page_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"page_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "pages",
 									},
 									map[string]any{
 										"var": "id",
+									},
+								},
+								"parts": []any{
+									"pages",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"page_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "page_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "63c720f9347c2139b248e552",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
+										map[string]any{
+											"name": "translatable",
+											"orig": "translatable",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -7868,14 +8100,6 @@ func MakeConfig() map[string]any {
 										"translatable",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"pages",
-									"{id}",
-								},
 							},
 						},
 					},
@@ -7884,26 +8108,9 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "63c720f9347c2139b248e552",
-											"kind": "param",
-											"name": "id",
-											"orig": "page_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/pages/{page_id}/custom_code",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"page_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "pages",
@@ -7915,20 +8122,37 @@ func MakeConfig() map[string]any {
 										"lit": "custom_code",
 									},
 								},
-								"select": map[string]any{
-									"$action": "custom_code",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"pages",
+									"{id}",
+									"custom_code",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"page_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"pages",
-									"{id}",
-									"custom_code",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "page_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "63c720f9347c2139b248e552",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "custom_code",
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -7938,35 +8162,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "63c720f9347c2139b248e552",
-											"kind": "param",
-											"name": "id",
-											"orig": "page_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "65427cf400e02b306eaa04a0",
-											"kind": "query",
-											"name": "locale_id",
-											"orig": "locale_id",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PUT",
 								"orig": "/pages/{page_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"page_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "pages",
@@ -7975,42 +8173,51 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"locale_id",
+								"parts": []any{
+									"pages",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"page_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"pages",
-									"{id}",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "63c720f9347c2139b248e552",
-											"kind": "param",
 											"name": "id",
 											"orig": "page_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "63c720f9347c2139b248e552",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "locale_id",
+											"orig": "locale_id",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "65427cf400e02b306eaa04a0",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"locale_id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "PUT",
 								"orig": "/pages/{page_id}/custom_code",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"page_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "pages",
@@ -8022,20 +8229,37 @@ func MakeConfig() map[string]any {
 										"lit": "custom_code",
 									},
 								},
-								"select": map[string]any{
-									"$action": "custom_code",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"pages",
+									"{id}",
+									"custom_code",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"page_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"pages",
-									"{id}",
-									"custom_code",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "page_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "63c720f9347c2139b248e552",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "custom_code",
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -8044,7 +8268,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -8053,36 +8277,44 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "category",
-						"short": "The category your product belongs to.",
+						"title": "Category",
 						"type": "`$ARRAY`",
+						"short": "The category your product belongs to.",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "defaultsku",
-						"short": "The default SKU associated with this product.",
+						"title": "Defaultsku",
 						"type": "`$STRING`",
+						"short": "The default SKU associated with this product.",
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "description",
-						"short": "A description of your product",
+						"title": "Description",
 						"type": "`$STRING`",
+						"short": "A description of your product",
 					},
 					map[string]any{
 						"name": "ecproducttype",
-						"short": "<a href=\"https://university.webflow.com/lesson/add-and-manage-products-and-categories?topics=ecommerce#how-to-understand-product-types\">Product types.</a> Enums reflect the following values in order: Physical, Digital, Service, Advanced\"",
+						"title": "Ecproducttype",
 						"type": "`$STRING`",
+						"short": "<a href=\"https://university.webflow.com/lesson/add-and-manage-products-and-categories?topics=ecommerce#how-to-understand-product-types\">Product types.</a> Enums reflect the following values in order: Physical, Digital, Service, Advanced\"",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "name",
-						"short": "Name of the Product",
+						"title": "Name",
 						"type": "`$STRING`",
+						"short": "Name of the Product",
 					},
 					map[string]any{
 						"name": "product",
+						"title": "Product",
+						"type": "`$OBJECT`",
 						"op": map[string]any{
 							"create": map[string]any{
 								"req": true,
@@ -8090,48 +8322,54 @@ func MakeConfig() map[string]any {
 							},
 						},
 						"short": "The Product object",
-						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "publishStatus",
-						"short": "Indicate whether your Product should be set as \"staging\" or \"live\"",
+						"title": "Publish Status",
 						"type": "`$STRING`",
+						"short": "Indicate whether your Product should be set as \"staging\" or \"live\"",
 					},
 					map[string]any{
 						"name": "shippable",
-						"short": "Boolean determining if the Product is shippable",
+						"title": "Shippable",
 						"type": "`$BOOLEAN`",
+						"short": "Boolean determining if the Product is shippable",
 					},
 					map[string]any{
 						"name": "sku",
+						"title": "Sku",
+						"type": "`$OBJECT`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$OBJECT`",
 							},
 						},
-						"req": true,
 						"short": "The SKU object",
-						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "skuproperties",
-						"short": "Variant types to include in SKUs",
+						"title": "Skuproperties",
 						"type": "`$ARRAY`",
+						"short": "Variant types to include in SKUs",
 					},
 					map[string]any{
 						"name": "skus",
-						"short": "A list of SKU Objects",
+						"title": "Skus",
 						"type": "`$ARRAY`",
+						"short": "A list of SKU Objects",
 					},
 					map[string]any{
 						"name": "slug",
-						"short": "URL structure of the Product in your site.",
+						"title": "Slug",
 						"type": "`$STRING`",
+						"short": "URL structure of the Product in your site.",
 					},
 					map[string]any{
 						"name": "taxcategory",
-						"short": "Product tax class",
+						"title": "Taxcategory",
 						"type": "`$STRING`",
+						"short": "Product tax class",
 					},
 				},
 				"id": map[string]any{
@@ -8145,18 +8383,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/products",
@@ -8171,21 +8397,34 @@ func MakeConfig() map[string]any {
 										"lit": "products",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"products",
 								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": map[string]any{
 										"product": "`reqdata`",
 									},
 									"res": "`body.product`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"products",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -8195,34 +8434,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/products",
@@ -8237,21 +8448,50 @@ func MakeConfig() map[string]any {
 										"lit": "products",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"products",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"limit",
 										"offset",
 										"site_id",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"products",
 								},
 							},
 						},
@@ -8261,34 +8501,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "product_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/products/{product_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"product_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -8303,21 +8518,46 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"products",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"product_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.product`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"products",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "product_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -8327,34 +8567,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "id",
-											"orig": "product_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/products/{product_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"product_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -8369,10 +8584,15 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"site_id",
+								"parts": []any{
+									"sites",
+									"{site_id}",
+									"products",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"product_id": "id",
 									},
 								},
 								"transform": map[string]any{
@@ -8381,11 +8601,31 @@ func MakeConfig() map[string]any {
 									},
 									"res": "`body.fieldData`",
 								},
-								"parts": []any{
-									"sites",
-									"{site_id}",
-									"products",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "product_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -8394,7 +8634,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -8403,47 +8643,57 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "compareatprice",
-						"short": "comparison price of SKU",
+						"title": "Compareatprice",
 						"type": "`$OBJECT`",
+						"short": "comparison price of SKU",
 					},
 					map[string]any{
 						"name": "ecskubillingmethod",
-						"short": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU",
+						"title": "Ecskubillingmethod",
 						"type": "`$STRING`",
+						"short": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU",
 					},
 					map[string]any{
 						"name": "ecskusubscriptionplan",
-						"short": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU",
+						"title": "Ecskusubscriptionplan",
 						"type": "`$OBJECT`",
+						"short": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "mainimage",
-						"short": "The URL for the main image of the SKU",
+						"title": "Mainimage",
 						"type": "`$STRING`",
+						"short": "The URL for the main image of the SKU",
 					},
 					map[string]any{
 						"name": "name",
+						"title": "Name",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Name of the Product",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "price",
+						"title": "Price",
+						"type": "`$OBJECT`",
 						"req": true,
 						"short": "price of SKU",
-						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "publishStatus",
-						"short": "Indicate whether your Product should be set as \"staging\" or \"live\"",
+						"title": "Publish Status",
 						"type": "`$STRING`",
+						"short": "Indicate whether your Product should be set as \"staging\" or \"live\"",
 					},
 					map[string]any{
 						"name": "sku",
+						"title": "Sku",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"update": map[string]any{
 								"req": true,
@@ -8451,29 +8701,32 @@ func MakeConfig() map[string]any {
 							},
 						},
 						"short": "A unique identifier for the SKU",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "skuproperties",
-						"short": "The properties of the SKU",
+						"title": "Skuproperties",
 						"type": "`$ARRAY`",
+						"short": "The properties of the SKU",
 					},
 					map[string]any{
 						"name": "skus",
+						"title": "Skus",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "An array of the SKU data your are adding",
-						"type": "`$ARRAY`",
 					},
 					map[string]any{
 						"name": "skuvalues",
-						"short": "A mapping between SKU properties and their values, represented as key-value pairs.",
+						"title": "Skuvalues",
 						"type": "`$OBJECT`",
+						"short": "A mapping between SKU properties and their values, represented as key-value pairs.",
 					},
 					map[string]any{
 						"name": "slug",
+						"title": "Slug",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "URL structure of the Product in your site.",
-						"type": "`$STRING`",
 					},
 				},
 				"id": map[string]any{
@@ -8487,26 +8740,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "product_id",
-											"orig": "product_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/products/{product_id}/skus",
@@ -8527,22 +8760,43 @@ func MakeConfig() map[string]any {
 										"lit": "skus",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"product_id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"products",
 									"{product_id}",
 									"skus",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "product_id",
+											"orig": "product_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"product_id",
+										"site_id",
+									},
 								},
 							},
 						},
@@ -8552,42 +8806,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "5e8518516e147040726cc415",
-											"kind": "param",
-											"name": "id",
-											"orig": "sku_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63fc8c9a982ac9b8b745",
-											"kind": "param",
-											"name": "product_id",
-											"orig": "product_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/products/{product_id}/skus/{sku_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"sku_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -8608,17 +8829,6 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"product_id",
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.fieldData`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
@@ -8627,6 +8837,50 @@ func MakeConfig() map[string]any {
 									"skus",
 									"{id}",
 								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"sku_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.fieldData`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "sku_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "5e8518516e147040726cc415",
+										},
+										map[string]any{
+											"name": "product_id",
+											"orig": "product_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63fc8c9a982ac9b8b745",
+										},
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"product_id",
+										"site_id",
+									},
+								},
 							},
 						},
 					},
@@ -8634,8 +8888,8 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
-							"product",
+							"$.main.kit.entity.site",
+							"$.main.kit.entity.product",
 						},
 					},
 				},
@@ -8643,23 +8897,26 @@ func MakeConfig() map[string]any {
 			"setting": map[string]any{
 				"fields": []any{
 					map[string]any{
-						"format": "date-time",
 						"name": "createdOn",
-						"readOnly": true,
-						"short": "Date that the Site was created on",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "Date that the Site was created on",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "defaultCurrency",
-						"short": "The three-letter ISO currency code for the Site",
+						"title": "Default Currency",
 						"type": "`$STRING`",
+						"short": "The three-letter ISO currency code for the Site",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "siteId",
-						"readOnly": true,
-						"short": "The identifier of the Site",
+						"title": "Site Id",
 						"type": "`$STRING`",
+						"short": "The identifier of the Site",
+						"readOnly": true,
+						"format": "objectid",
 					},
 				},
 				"name": "setting",
@@ -8669,18 +8926,6 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/ecommerce/settings",
@@ -8698,20 +8943,33 @@ func MakeConfig() map[string]any {
 										"lit": "settings",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"ecommerce",
 									"settings",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -8720,7 +8978,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -8728,112 +8986,130 @@ func MakeConfig() map[string]any {
 			"site": map[string]any{
 				"fields": []any{
 					map[string]any{
-						"format": "date-time",
 						"name": "createdOn",
-						"short": "Date the Site was created",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "Date the Site was created",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "customDomains",
+						"title": "Custom Domains",
 						"type": "`$ARRAY`",
 					},
 					map[string]any{
 						"name": "dataCollectionEnabled",
-						"short": "Indicates if data collection is enabled for the site.",
+						"title": "Data Collection Enabled",
 						"type": "`$BOOLEAN`",
+						"short": "Indicates if data collection is enabled for the site.",
 					},
 					map[string]any{
 						"name": "dataCollectionType",
-						"short": "The type of data collection enabled for the site.",
+						"title": "Data Collection Type",
 						"type": "`$STRING`",
+						"short": "The type of data collection enabled for the site.",
 					},
 					map[string]any{
 						"name": "displayName",
-						"short": "Name given to Site",
+						"title": "Display Name",
 						"type": "`$STRING`",
+						"short": "Name given to Site",
 					},
 					map[string]any{
 						"name": "fromUrl",
-						"short": "The source URL path that will be redirected.",
+						"title": "From Url",
 						"type": "`$STRING`",
+						"short": "The source URL path that will be redirected.",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"readOnly": true,
-						"req": true,
 						"short": "Unique identifier for the Site",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastPublished",
-						"short": "Date the Site was last published",
+						"title": "Last Published",
 						"type": "`$STRING`",
+						"short": "Date the Site was last published",
+						"format": "date-time",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastUpdated",
-						"short": "Date the Site was last updated",
+						"title": "Last Updated",
 						"type": "`$STRING`",
+						"short": "Date the Site was last updated",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "locales",
+						"title": "Locales",
 						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "name",
+						"title": "Name",
+						"type": "`$STRING`",
+						"req": true,
 						"op": map[string]any{
 							"update": map[string]any{
 								"type": "`$STRING`",
 							},
 						},
-						"req": true,
 						"short": "The name of the site",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "parentFolderId",
-						"short": "The ID of the parent folder the Site exists in",
+						"title": "Parent Folder Id",
 						"type": "`$STRING`",
+						"short": "The ID of the parent folder the Site exists in",
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "previewUrl",
-						"short": "URL of a generated image for the given Site",
+						"title": "Preview Url",
 						"type": "`$STRING`",
+						"short": "URL of a generated image for the given Site",
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "shortName",
-						"short": "Slugified version of name",
+						"title": "Short Name",
 						"type": "`$STRING`",
+						"short": "Slugified version of name",
 					},
 					map[string]any{
 						"name": "templateName",
-						"short": "The workspace or marketplace template to use",
+						"title": "Template Name",
 						"type": "`$STRING`",
+						"short": "The workspace or marketplace template to use",
 					},
 					map[string]any{
 						"name": "timeZone",
-						"short": "Site timezone set under Site Settings",
+						"title": "Time Zone",
 						"type": "`$STRING`",
+						"short": "Site timezone set under Site Settings",
 					},
 					map[string]any{
 						"name": "toUrl",
-						"short": "The target URL path where the user or client will be redirected.",
+						"title": "To Url",
 						"type": "`$STRING`",
+						"short": "The target URL path where the user or client will be redirected.",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "workspaceId",
-						"short": "Unique identifier for the Workspace",
+						"title": "Workspace Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for the Workspace",
+						"format": "objectid",
 					},
 				},
 				"id": map[string]any{
@@ -8847,26 +9123,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/publish",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -8878,43 +9137,43 @@ func MakeConfig() map[string]any {
 										"lit": "publish",
 									},
 								},
-								"select": map[string]any{
-									"$action": "publish",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"publish",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"publish",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "publish",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/redirects",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -8926,35 +9185,40 @@ func MakeConfig() map[string]any {
 										"lit": "redirects",
 									},
 								},
-								"select": map[string]any{
-									"$action": "redirect",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"redirects",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"redirects",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "workspace_id",
-											"orig": "workspace_id",
-											"reqd": true,
+											"name": "id",
+											"orig": "site_id",
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "redirect",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "POST",
 								"orig": "/workspaces/{workspace_id}/sites",
@@ -8969,19 +9233,32 @@ func MakeConfig() map[string]any {
 										"lit": "sites",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"workspace_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"workspaces",
 									"{workspace_id}",
 									"sites",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "workspace_id",
+											"orig": "workspace_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"workspace_id",
+									},
 								},
 							},
 						},
@@ -8991,26 +9268,9 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/custom_domains",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9022,43 +9282,43 @@ func MakeConfig() map[string]any {
 										"lit": "custom_domains",
 									},
 								},
-								"select": map[string]any{
-									"$action": "custom_domain",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"custom_domains",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.customDomains`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"custom_domains",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "custom_domain",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/integrations/google_tags",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9073,44 +9333,44 @@ func MakeConfig() map[string]any {
 										"lit": "google_tags",
 									},
 								},
-								"select": map[string]any{
-									"$action": "integration_google_tag",
-									"exist": []any{
-										"id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.googleTagIds`",
-								},
 								"parts": []any{
 									"sites",
 									"{id}",
 									"integrations",
 									"google_tags",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "GET",
-								"orig": "/sites/{site_id}/redirects",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"site_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.googleTagIds`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "integration_google_tag",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "GET",
+								"orig": "/sites/{site_id}/redirects",
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9122,43 +9382,43 @@ func MakeConfig() map[string]any {
 										"lit": "redirects",
 									},
 								},
-								"select": map[string]any{
-									"$action": "redirect",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"redirects",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"redirects",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "redirect",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/robots_txt",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9170,24 +9430,40 @@ func MakeConfig() map[string]any {
 										"lit": "robots_txt",
 									},
 								},
-								"select": map[string]any{
-									"$action": "robots_txt",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"robots_txt",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.rules`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"robots_txt",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "robots_txt",
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites",
@@ -9196,14 +9472,16 @@ func MakeConfig() map[string]any {
 										"lit": "sites",
 									},
 								},
-								"select": map[string]any{},
+								"parts": []any{
+									"sites",
+								},
+								"rename": map[string]any{},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.sites`",
 								},
-								"parts": []any{
-									"sites",
-								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},
@@ -9212,26 +9490,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9240,41 +9501,41 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/plan",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9286,20 +9547,37 @@ func MakeConfig() map[string]any {
 										"lit": "plan",
 									},
 								},
-								"select": map[string]any{
-									"$action": "plan",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"plan",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"plan",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "plan",
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -9309,34 +9587,9 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "66c4cb9a20cac35ed19500e6",
-											"kind": "param",
-											"name": "redirect_id",
-											"orig": "redirect_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/sites/{site_id}/redirects/{redirect_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9351,52 +9604,52 @@ func MakeConfig() map[string]any {
 										"var": "redirect_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"redirect_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{id}",
 									"redirects",
 									"{redirect_id}",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "G-XXXXXXXXXX",
-											"kind": "param",
-											"name": "tag_id",
-											"orig": "tag_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "DELETE",
-								"orig": "/sites/{site_id}/integrations/google_tags/{tag_id}",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"site_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "redirect_id",
+											"orig": "redirect_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "66c4cb9a20cac35ed19500e6",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"redirect_id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "DELETE",
+								"orig": "/sites/{site_id}/integrations/google_tags/{tag_id}",
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9414,16 +9667,6 @@ func MakeConfig() map[string]any {
 										"var": "tag_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"tag_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{id}",
@@ -9431,28 +9674,46 @@ func MakeConfig() map[string]any {
 									"google_tags",
 									"{tag_id}",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "DELETE",
-								"orig": "/sites/{site_id}",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"site_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "tag_id",
+											"orig": "tag_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "G-XXXXXXXXXX",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"tag_id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "DELETE",
+								"orig": "/sites/{site_id}",
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9461,41 +9722,41 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/sites/{site_id}/integrations/google_tags",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9510,44 +9771,44 @@ func MakeConfig() map[string]any {
 										"lit": "google_tags",
 									},
 								},
-								"select": map[string]any{
-									"$action": "integration_google_tag",
-									"exist": []any{
-										"id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{id}",
 									"integrations",
 									"google_tags",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "DELETE",
-								"orig": "/sites/{site_id}/robots_txt",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"site_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "integration_google_tag",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "DELETE",
+								"orig": "/sites/{site_id}/robots_txt",
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9559,43 +9820,43 @@ func MakeConfig() map[string]any {
 										"lit": "robots_txt",
 									},
 								},
-								"select": map[string]any{
-									"$action": "robots_txt",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"robots_txt",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"robots_txt",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "robots_txt",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/sites/{site_id}/well_known",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9607,20 +9868,37 @@ func MakeConfig() map[string]any {
 										"lit": "well_known",
 									},
 								},
-								"select": map[string]any{
-									"$action": "well_known",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"well_known",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"well_known",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "well_known",
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -9630,34 +9908,9 @@ func MakeConfig() map[string]any {
 						"name": "update",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "66c4cb9a20cac35ed19500e6",
-											"kind": "param",
-											"name": "redirect_id",
-											"orig": "redirect_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/redirects/{redirect_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9672,44 +9925,52 @@ func MakeConfig() map[string]any {
 										"var": "redirect_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
-										"redirect_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{id}",
 									"redirects",
 									"{redirect_id}",
 								},
-							},
-							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
-								"kind": "http",
-								"method": "PATCH",
-								"orig": "/sites/{site_id}",
 								"rename": map[string]any{
 									"param": map[string]any{
 										"site_id": "id",
 									},
 								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+										map[string]any{
+											"name": "redirect_id",
+											"orig": "redirect_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "66c4cb9a20cac35ed19500e6",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+										"redirect_id",
+									},
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "PATCH",
+								"orig": "/sites/{site_id}",
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9718,41 +9979,41 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/integrations/google_tags",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9767,44 +10028,44 @@ func MakeConfig() map[string]any {
 										"lit": "google_tags",
 									},
 								},
-								"select": map[string]any{
-									"$action": "integration_google_tag",
-									"exist": []any{
-										"id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{id}",
 									"integrations",
 									"google_tags",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "integration_google_tag",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "PATCH",
 								"orig": "/sites/{site_id}/robots_txt",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9816,43 +10077,43 @@ func MakeConfig() map[string]any {
 										"lit": "robots_txt",
 									},
 								},
-								"select": map[string]any{
-									"$action": "robots_txt",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"robots_txt",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"robots_txt",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "robots_txt",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "PUT",
 								"orig": "/sites/{site_id}/robots_txt",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9864,43 +10125,43 @@ func MakeConfig() map[string]any {
 										"lit": "robots_txt",
 									},
 								},
-								"select": map[string]any{
-									"$action": "robots_txt",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"robots_txt",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"robots_txt",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
 											"name": "id",
 											"orig": "site_id",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "robots_txt",
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "PUT",
 								"orig": "/sites/{site_id}/well_known",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -9912,43 +10173,51 @@ func MakeConfig() map[string]any {
 										"lit": "well_known",
 									},
 								},
-								"select": map[string]any{
-									"$action": "well_known",
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"sites",
+									"{id}",
+									"well_known",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"well_known",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "well_known",
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
 					},
 				},
 				"relations": map[string]any{
-					"ancestors": []any{
-						[]any{
-							"google_tag",
-						},
-						[]any{
-							"redirect",
-						},
-						[]any{
-							"workspace",
-						},
-					},
+					"ancestors": []any{},
 				},
 			},
 			"site_activity": map[string]any{
 				"fields": []any{
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 				},
@@ -9963,42 +10232,9 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/activity_logs",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"site_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "sites",
@@ -10010,6 +10246,48 @@ func MakeConfig() map[string]any {
 										"lit": "activity_logs",
 									},
 								},
+								"parts": []any{
+									"sites",
+									"{id}",
+									"activity_logs",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"site_id": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "activity_logs",
 									"exist": []any{
@@ -10017,15 +10295,6 @@ func MakeConfig() map[string]any {
 										"limit",
 										"offset",
 									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"sites",
-									"{id}",
-									"activity_logs",
 								},
 							},
 						},
@@ -10038,59 +10307,68 @@ func MakeConfig() map[string]any {
 			"webhook": map[string]any{
 				"fields": []any{
 					map[string]any{
-						"format": "date-time",
 						"name": "createdOn",
-						"readOnly": true,
-						"short": "Date the Webhook registration was created",
+						"title": "Created On",
 						"type": "`$STRING`",
+						"short": "Date the Webhook registration was created",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "filter",
-						"short": "Only supported for the `form_submission` trigger type.",
+						"title": "Filter",
 						"type": "`$OBJECT`",
+						"short": "Only supported for the `form_submission` trigger type.",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "id",
-						"readOnly": true,
-						"short": "Unique identifier for the Webhook registration",
+						"title": "Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for the Webhook registration",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "lastTriggered",
-						"readOnly": true,
-						"short": "Date the Webhook instance was last triggered",
+						"title": "Last Triggered",
 						"type": "`$STRING`",
+						"short": "Date the Webhook instance was last triggered",
+						"readOnly": true,
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "name",
-						"short": "The name of the form you'd like to recieve notifications for.",
+						"title": "Name",
 						"type": "`$STRING`",
+						"short": "The name of the form you'd like to recieve notifications for.",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "siteId",
-						"readOnly": true,
-						"short": "Unique identifier for the Site the Webhook is registered in",
+						"title": "Site Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for the Site the Webhook is registered in",
+						"readOnly": true,
+						"format": "objectid",
 					},
 					map[string]any{
 						"name": "triggerType",
-						"short": "The type of event that triggered the request.",
+						"title": "Trigger Type",
 						"type": "`$STRING`",
+						"short": "The type of event that triggered the request.",
 					},
 					map[string]any{
 						"name": "url",
-						"short": "URL to send the Webhook payload to",
+						"title": "Url",
 						"type": "`$STRING`",
+						"short": "URL to send the Webhook payload to",
 					},
 					map[string]any{
-						"format": "objectid",
 						"name": "workspaceId",
-						"readOnly": true,
-						"short": "Unique identifier for the Workspace the Webhook is registered in",
+						"title": "Workspace Id",
 						"type": "`$STRING`",
+						"short": "Unique identifier for the Workspace the Webhook is registered in",
+						"readOnly": true,
+						"format": "objectid",
 					},
 				},
 				"id": map[string]any{
@@ -10104,18 +10382,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/sites/{site_id}/webhooks",
@@ -10130,19 +10396,32 @@ func MakeConfig() map[string]any {
 										"lit": "webhooks",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.filter`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"webhooks",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.filter`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -10152,18 +10431,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e63e98c9a982ac9b8b741",
-											"kind": "param",
-											"name": "site_id",
-											"orig": "site_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/sites/{site_id}/webhooks",
@@ -10178,19 +10445,32 @@ func MakeConfig() map[string]any {
 										"lit": "webhooks",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"site_id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"sites",
 									"{site_id}",
 									"webhooks",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "site_id",
+											"orig": "site_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e63e98c9a982ac9b8b741",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"site_id",
+									},
 								},
 							},
 						},
@@ -10200,26 +10480,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "webhook_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/webhooks/{webhook_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"webhook_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "webhooks",
@@ -10228,18 +10491,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"webhooks",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"webhook_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.filter`",
 								},
-								"parts": []any{
-									"webhooks",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "webhook_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -10249,26 +10529,9 @@ func MakeConfig() map[string]any {
 						"name": "remove",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "580e64008c9a982ac9b8b754",
-											"kind": "param",
-											"name": "id",
-											"orig": "webhook_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "DELETE",
 								"orig": "/webhooks/{webhook_id}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"webhook_id": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "webhooks",
@@ -10277,18 +10540,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"webhooks",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"webhook_id": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"webhooks",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "webhook_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "580e64008c9a982ac9b8b754",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -10297,7 +10577,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"site",
+							"$.main.kit.entity.site",
 						},
 					},
 				},
@@ -10306,15 +10586,18 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "actor",
+						"title": "Actor",
 						"type": "`$OBJECT`",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "timestamp",
+						"title": "Timestamp",
 						"type": "`$STRING`",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "workspace",
+						"title": "Workspace",
 						"type": "`$OBJECT`",
 					},
 				},
@@ -10325,61 +10608,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"example": "hitchhikers-workspace",
-											"kind": "param",
-											"name": "workspace_id_or_slug",
-											"orig": "workspace_id_or_slug",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"example": "user_access",
-											"kind": "query",
-											"name": "event_type",
-											"orig": "event_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2025-06-22T16:00:31Z",
-											"kind": "query",
-											"name": "from",
-											"orig": "from",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": 100,
-											"kind": "query",
-											"name": "limit",
-											"orig": "limit",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 0,
-											"kind": "query",
-											"name": "offset",
-											"orig": "offset",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "sort_order",
-											"orig": "sort_order",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "2025-07-22T16:00:31Z",
-											"kind": "query",
-											"name": "to",
-											"orig": "to",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/workspaces/{workspace_id_or_slug}/audit_logs",
@@ -10394,6 +10622,71 @@ func MakeConfig() map[string]any {
 										"lit": "audit_logs",
 									},
 								},
+								"parts": []any{
+									"workspaces",
+									"{workspace_id_or_slug}",
+									"audit_logs",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "workspace_id_or_slug",
+											"orig": "workspace_id_or_slug",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "hitchhikers-workspace",
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "event_type",
+											"orig": "event_type",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "user_access",
+										},
+										map[string]any{
+											"name": "from",
+											"orig": "from",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "2025-06-22T16:00:31Z",
+										},
+										map[string]any{
+											"name": "limit",
+											"orig": "limit",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 100,
+										},
+										map[string]any{
+											"name": "offset",
+											"orig": "offset",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 0,
+										},
+										map[string]any{
+											"name": "sort_order",
+											"orig": "sort_order",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "to",
+											"orig": "to",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "2025-07-22T16:00:31Z",
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"event_type",
@@ -10405,25 +10698,12 @@ func MakeConfig() map[string]any {
 										"workspace_id_or_slug",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"workspaces",
-									"{workspace_id_or_slug}",
-									"audit_logs",
-								},
 							},
 						},
 					},
 				},
 				"relations": map[string]any{
-					"ancestors": []any{
-						[]any{
-							"workspace",
-						},
-					},
+					"ancestors": []any{},
 				},
 			},
 		},

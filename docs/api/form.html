@@ -49,14 +49,14 @@
 <a href="../sdks/ts.html">TypeScript</a></details>
 <details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
 <a href="../tools/go-mcp.html">Go MCP server</a></details>
-<details><summary>Features</summary><a href="../features/debug.html">Request/response capture ring buffer for debugging</a>
-<a href="../features/idempotency.html">Idempotency keys for safe retries of mutating operations</a>
-<a href="../features/metrics.html">Statistics capture: per-operation counters and latency</a>
-<a href="../features/paging.html">Pagination signals for list operations</a>
-<a href="../features/ratelimit.html">Client-side rate limiting via a token bucket</a>
-<a href="../features/retry.html">Automatic retry of transient failures with exponential backoff</a>
-<a href="../features/test.html">In-memory mock transport for testing without a live server</a>
-<a href="../features/timeout.html">Per-request timeout with transport abort</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="form">Form</h1>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="form">Form</h1>
 <h2 id="operations">Operations</h2>
 <p>Every route this entity exposes. Each route links to its own reference on this page.</p>
 <table>
@@ -137,6 +137,66 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="golang">Golang</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Golang setup</a>, then call the operations:</p>
+<pre><code class="language-go">forms, err := client.Form(nil).List(map[string]any{&quot;site_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(forms)
+form, err := client.Form(nil).Load(map[string]any{&quot;form_submission_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(form)
+updated, err := client.Form(nil).Update(map[string]any{&quot;form_submission_id&quot;: &quot;example&quot;, &quot;site_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(updated)
+removed, err := client.Form(nil).Remove(map[string]any{&quot;form_submission_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(removed)
+</code></pre>
+<h3 id="javascript">JavaScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/js.html#set-up-the-client">JavaScript setup</a>, then call the operations:</p>
+<pre><code class="language-js">const forms = await client.Form().list({ site_id: &quot;example&quot; })
+const form = await client.Form().load({ form_submission_id: &quot;example&quot; })
+const updated = await client.Form().update({ form_submission_id: &quot;example&quot;, site_id: &quot;example&quot; })
+await client.Form().remove({ form_submission_id: &quot;example&quot; })
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local forms, err = client:Form():list({ site_id = &quot;example&quot; })
+local form, err = client:Form():load({ form_submission_id = &quot;example&quot; })
+local updated, err = client:Form():update({ form_submission_id = &quot;example&quot;, site_id = &quot;example&quot; })
+local removed, err = client:Form():remove({ form_submission_id = &quot;example&quot; })
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$forms = $client-&gt;Form()-&gt;list([&quot;site_id&quot; =&gt; &quot;example&quot;]);
+$form = $client-&gt;Form()-&gt;load([&quot;form_submission_id&quot; =&gt; &quot;example&quot;]);
+$updated = $client-&gt;Form()-&gt;update([&quot;form_submission_id&quot; =&gt; &quot;example&quot;, &quot;site_id&quot; =&gt; &quot;example&quot;]);
+$client-&gt;Form()-&gt;remove([&quot;form_submission_id&quot; =&gt; &quot;example&quot;]);
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">forms = client.Form().list({&quot;site_id&quot;: &quot;example&quot;})
+form = client.Form().load({&quot;form_submission_id&quot;: &quot;example&quot;})
+updated = client.Form().update({&quot;form_submission_id&quot;: &quot;example&quot;, &quot;site_id&quot;: &quot;example&quot;})
+client.Form().remove({&quot;form_submission_id&quot;: &quot;example&quot;})
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const forms = await client.Form().list({ site_id: &quot;example&quot; })
+const form = await client.Form().load({ form_submission_id: &quot;example&quot; })
+const updated = await client.Form().update({ form_submission_id: &quot;example&quot;, site_id: &quot;example&quot; })
+await client.Form().remove({ form_submission_id: &quot;example&quot; })
+</code></pre>
 <h2 id="fields">Fields</h2>
 <table>
 <thead>
@@ -182,7 +242,7 @@
 <td><code>formId</code></td>
 <td><code>string</code></td>
 <td>No</td>
-<td></td>
+<td>Form Id</td>
 </tr>
 <tr>
 <td><code>formResponse</code></td>

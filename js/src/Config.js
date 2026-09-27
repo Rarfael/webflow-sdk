@@ -286,110 +286,127 @@ class Config {
       "fields": [
         {
           "name": "attributeKey",
+          "title": "Attribute Key",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Identifier for the dimension value.",
-          "type": "`$STRING`"
+          "short": "Identifier for the dimension value."
         },
         {
           "name": "averageSeconds",
+          "title": "Average Seconds",
+          "type": "`$NUMBER`",
           "req": true,
-          "short": "Average time on page for this bucket, in seconds, in units of the request's `metricScope`.",
-          "type": "`$NUMBER`"
+          "short": "Average time on page for this bucket, in seconds, in units of the request's `metricScope`."
         },
         {
           "name": "cmsContext",
-          "short": "CMS collection-list rendering context for the event.",
-          "type": "`$ARRAY`"
+          "title": "Cms Context",
+          "type": "`$ARRAY`",
+          "short": "CMS collection-list rendering context for the event."
         },
         {
           "name": "collectionId",
-          "short": "Identifier of the CMS collection this page belongs to.",
-          "type": "`$STRING`"
+          "title": "Collection Id",
+          "type": "`$STRING`",
+          "short": "Identifier of the CMS collection this page belongs to."
         },
         {
           "name": "componentContext",
-          "short": "Component rendering context for the event.",
-          "type": "`$ARRAY`"
+          "title": "Component Context",
+          "type": "`$ARRAY`",
+          "short": "Component rendering context for the event."
         },
         {
           "name": "count",
+          "title": "Count",
+          "type": "`$INTEGER`",
           "req": true,
-          "short": "Non-negative count for this dimension value, in units of the request's `metricScope`.",
-          "type": "`$INTEGER`"
+          "short": "Non-negative count for this dimension value, in units of the request's `metricScope`."
         },
         {
           "name": "eventId",
+          "title": "Event Id",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Opaque identifier of the event.",
-          "type": "`$STRING`"
+          "short": "Opaque identifier of the event."
         },
         {
           "name": "itemSlug",
-          "short": "Slug of the CMS item this row represents.",
-          "type": "`$STRING`"
+          "title": "Item Slug",
+          "type": "`$STRING`",
+          "short": "Slug of the CMS item this row represents."
         },
         {
           "name": "name",
+          "title": "Name",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "Display label for the dimension value.",
-          "type": "`$STRING`"
+          "short": "Display label for the dimension value."
         },
         {
           "name": "pageId",
+          "title": "Page Id",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "Identifier of the Webflow page.",
-          "type": "`$STRING`"
+          "short": "Identifier of the Webflow page."
         },
         {
           "name": "pageName",
-          "short": "Display name of the associated page.",
-          "type": "`$STRING`"
+          "title": "Page Name",
+          "type": "`$STRING`",
+          "short": "Display name of the associated page."
         },
         {
           "name": "pageviewCount",
+          "title": "Pageview Count",
+          "type": "`$INTEGER`",
           "req": true,
-          "short": "Pageviews recorded for this page during the requested window.",
-          "type": "`$INTEGER`"
+          "short": "Pageviews recorded for this page during the requested window."
         },
         {
           "name": "sessionCount",
+          "title": "Session Count",
+          "type": "`$INTEGER`",
           "req": true,
-          "short": "Sessions attributed to this page during the requested window.",
-          "type": "`$INTEGER`"
+          "short": "Sessions attributed to this page during the requested window."
         },
         {
           "name": "timeseries",
-          "short": "Daily pageview timeseries for this page over the requested window.",
-          "type": "`$ARRAY`"
+          "title": "Timeseries",
+          "type": "`$ARRAY`",
+          "short": "Daily pageview timeseries for this page over the requested window."
         },
         {
-          "format": "date-time",
           "name": "timestamp",
+          "title": "Timestamp",
+          "type": "`$STRING`",
           "req": true,
           "short": "Start of the daily bucket, in ISO 8601 / RFC 3339 format.",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "title",
+          "title": "Title",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Display title for the page.",
-          "type": "`$STRING`"
+          "short": "Display title for the page."
         },
         {
           "name": "userCount",
+          "title": "User Count",
+          "type": "`$INTEGER`",
           "req": true,
-          "short": "Unique users that visited this page during the requested window.",
-          "type": "`$INTEGER`"
+          "short": "Unique users that visited this page during the requested window."
         }
       ],
       "name": "analyze",
@@ -399,139 +416,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "Chrome",
-                    "kind": "query",
-                    "name": "browser",
-                    "orig": "browser",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "US",
-                    "kind": "query",
-                    "name": "country",
-                    "orig": "country",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "desktop",
-                    "kind": "query",
-                    "name": "device_type",
-                    "orig": "device_type",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "region",
-                    "kind": "query",
-                    "name": "dimension",
-                    "orig": "dimension",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-08T00:00:00Z",
-                    "kind": "query",
-                    "name": "end_time",
-                    "orig": "end_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "country": {
-                        "eq": "US"
-                      },
-                      "deviceType": {
-                        "in": [
-                          "desktop",
-                          "tablet"
-                        ]
-                      }
-                    },
-                    "kind": "query",
-                    "name": "filter",
-                    "orig": "filter",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": 10,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "session",
-                    "kind": "query",
-                    "name": "metric_scope",
-                    "orig": "metric_scope",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "/towels",
-                    "kind": "query",
-                    "name": "page_path",
-                    "orig": "page_path",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "google.com",
-                    "kind": "query",
-                    "name": "referrer",
-                    "orig": "referrer",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-01T00:00:00Z",
-                    "kind": "query",
-                    "name": "start_time",
-                    "orig": "start_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "SO",
-                    "kind": "query",
-                    "name": "traffic_source",
-                    "orig": "traffic_source",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "dont-panic-2026",
-                    "kind": "query",
-                    "name": "utm_campaign",
-                    "orig": "utm_campaign",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "email",
-                    "kind": "query",
-                    "name": "utm_medium",
-                    "orig": "utm_medium",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "hitchhikers-guide",
-                    "kind": "query",
-                    "name": "utm_source",
-                    "orig": "utm_source",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/analyze/reports/top_dimensions",
@@ -552,6 +436,151 @@ class Config {
                   "lit": "top_dimensions"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "analyze",
+                "reports",
+                "top_dimensions"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "browser",
+                    "orig": "browser",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "Chrome"
+                  },
+                  {
+                    "name": "country",
+                    "orig": "country",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "US"
+                  },
+                  {
+                    "name": "device_type",
+                    "orig": "device_type",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "desktop"
+                  },
+                  {
+                    "name": "dimension",
+                    "orig": "dimension",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "region"
+                  },
+                  {
+                    "name": "end_time",
+                    "orig": "end_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-08T00:00:00Z"
+                  },
+                  {
+                    "name": "filter",
+                    "orig": "filter",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "country": {
+                        "eq": "US"
+                      },
+                      "deviceType": {
+                        "in": [
+                          "desktop",
+                          "tablet"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 10
+                  },
+                  {
+                    "name": "metric_scope",
+                    "orig": "metric_scope",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "session"
+                  },
+                  {
+                    "name": "page_path",
+                    "orig": "page_path",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "/towels"
+                  },
+                  {
+                    "name": "referrer",
+                    "orig": "referrer",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "google.com"
+                  },
+                  {
+                    "name": "start_time",
+                    "orig": "start_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-01T00:00:00Z"
+                  },
+                  {
+                    "name": "traffic_source",
+                    "orig": "traffic_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "SO"
+                  },
+                  {
+                    "name": "utm_campaign",
+                    "orig": "utm_campaign",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "dont-panic-2026"
+                  },
+                  {
+                    "name": "utm_medium",
+                    "orig": "utm_medium",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "email"
+                  },
+                  {
+                    "name": "utm_source",
+                    "orig": "utm_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "hitchhikers-guide"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "browser",
@@ -571,153 +600,9 @@ class Config {
                   "utm_medium",
                   "utm_source"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "analyze",
-                "reports",
-                "top_dimensions"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "Chrome",
-                    "kind": "query",
-                    "name": "browser",
-                    "orig": "browser",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "US",
-                    "kind": "query",
-                    "name": "country",
-                    "orig": "country",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "desktop",
-                    "kind": "query",
-                    "name": "device_type",
-                    "orig": "device_type",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-08T00:00:00Z",
-                    "kind": "query",
-                    "name": "end_time",
-                    "orig": "end_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "country": {
-                        "eq": "US"
-                      },
-                      "deviceType": {
-                        "in": [
-                          "desktop",
-                          "tablet"
-                        ]
-                      }
-                    },
-                    "kind": "query",
-                    "name": "filter",
-                    "orig": "filter",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": 25,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "/towels",
-                    "kind": "query",
-                    "name": "page_path",
-                    "orig": "page_path",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "google.com",
-                    "kind": "query",
-                    "name": "referrer",
-                    "orig": "referrer",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "session",
-                    "kind": "query",
-                    "name": "sort_by",
-                    "orig": "sort_by",
-                    "type": "`$ANY`"
-                  },
-                  {
-                    "example": "2026-04-01T00:00:00Z",
-                    "kind": "query",
-                    "name": "start_time",
-                    "orig": "start_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "bucketTimeZone": "UTC"
-                    },
-                    "kind": "query",
-                    "name": "timeseries",
-                    "orig": "timeseries",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": "SO",
-                    "kind": "query",
-                    "name": "traffic_source",
-                    "orig": "traffic_source",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "dont-panic-2026",
-                    "kind": "query",
-                    "name": "utm_campaign",
-                    "orig": "utm_campaign",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "email",
-                    "kind": "query",
-                    "name": "utm_medium",
-                    "orig": "utm_medium",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "hitchhikers-guide",
-                    "kind": "query",
-                    "name": "utm_source",
-                    "orig": "utm_source",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/analyze/reports/top_pages",
@@ -738,6 +623,151 @@ class Config {
                   "lit": "top_pages"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "analyze",
+                "reports",
+                "top_pages"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "browser",
+                    "orig": "browser",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "Chrome"
+                  },
+                  {
+                    "name": "country",
+                    "orig": "country",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "US"
+                  },
+                  {
+                    "name": "device_type",
+                    "orig": "device_type",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "desktop"
+                  },
+                  {
+                    "name": "end_time",
+                    "orig": "end_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-08T00:00:00Z"
+                  },
+                  {
+                    "name": "filter",
+                    "orig": "filter",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "country": {
+                        "eq": "US"
+                      },
+                      "deviceType": {
+                        "in": [
+                          "desktop",
+                          "tablet"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 25
+                  },
+                  {
+                    "name": "page_path",
+                    "orig": "page_path",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "/towels"
+                  },
+                  {
+                    "name": "referrer",
+                    "orig": "referrer",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "google.com"
+                  },
+                  {
+                    "name": "sort_by",
+                    "orig": "sort_by",
+                    "type": "`$ANY`",
+                    "kind": "query",
+                    "example": "session"
+                  },
+                  {
+                    "name": "start_time",
+                    "orig": "start_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-01T00:00:00Z"
+                  },
+                  {
+                    "name": "timeseries",
+                    "orig": "timeseries",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "bucketTimeZone": "UTC"
+                    }
+                  },
+                  {
+                    "name": "traffic_source",
+                    "orig": "traffic_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "SO"
+                  },
+                  {
+                    "name": "utm_campaign",
+                    "orig": "utm_campaign",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "dont-panic-2026"
+                  },
+                  {
+                    "name": "utm_medium",
+                    "orig": "utm_medium",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "email"
+                  },
+                  {
+                    "name": "utm_source",
+                    "orig": "utm_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "hitchhikers-guide"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "browser",
@@ -757,146 +787,9 @@ class Config {
                   "utm_medium",
                   "utm_source"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "analyze",
-                "reports",
-                "top_pages"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "Chrome",
-                    "kind": "query",
-                    "name": "browser",
-                    "orig": "browser",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "UTC",
-                    "kind": "query",
-                    "name": "bucket_time_zone",
-                    "orig": "bucket_time_zone",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "US",
-                    "kind": "query",
-                    "name": "country",
-                    "orig": "country",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "desktop",
-                    "kind": "query",
-                    "name": "device_type",
-                    "orig": "device_type",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-08T00:00:00Z",
-                    "kind": "query",
-                    "name": "end_time",
-                    "orig": "end_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "country": {
-                        "eq": "US"
-                      },
-                      "deviceType": {
-                        "in": [
-                          "desktop",
-                          "tablet"
-                        ]
-                      }
-                    },
-                    "kind": "query",
-                    "name": "filter",
-                    "orig": "filter",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": "session",
-                    "kind": "query",
-                    "name": "metric_scope",
-                    "orig": "metric_scope",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "/towels",
-                    "kind": "query",
-                    "name": "page_path",
-                    "orig": "page_path",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "google.com",
-                    "kind": "query",
-                    "name": "referrer",
-                    "orig": "referrer",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-01T00:00:00Z",
-                    "kind": "query",
-                    "name": "start_time",
-                    "orig": "start_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "SO",
-                    "kind": "query",
-                    "name": "traffic_source",
-                    "orig": "traffic_source",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "dont-panic-2026",
-                    "kind": "query",
-                    "name": "utm_campaign",
-                    "orig": "utm_campaign",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "email",
-                    "kind": "query",
-                    "name": "utm_medium",
-                    "orig": "utm_medium",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "hitchhikers-guide",
-                    "kind": "query",
-                    "name": "utm_source",
-                    "orig": "utm_source",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/analyze/reports/traffic",
@@ -917,6 +810,144 @@ class Config {
                   "lit": "traffic"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "analyze",
+                "reports",
+                "traffic"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "browser",
+                    "orig": "browser",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "Chrome"
+                  },
+                  {
+                    "name": "bucket_time_zone",
+                    "orig": "bucket_time_zone",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "UTC"
+                  },
+                  {
+                    "name": "country",
+                    "orig": "country",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "US"
+                  },
+                  {
+                    "name": "device_type",
+                    "orig": "device_type",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "desktop"
+                  },
+                  {
+                    "name": "end_time",
+                    "orig": "end_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-08T00:00:00Z"
+                  },
+                  {
+                    "name": "filter",
+                    "orig": "filter",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "country": {
+                        "eq": "US"
+                      },
+                      "deviceType": {
+                        "in": [
+                          "desktop",
+                          "tablet"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "name": "metric_scope",
+                    "orig": "metric_scope",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "session"
+                  },
+                  {
+                    "name": "page_path",
+                    "orig": "page_path",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "/towels"
+                  },
+                  {
+                    "name": "referrer",
+                    "orig": "referrer",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "google.com"
+                  },
+                  {
+                    "name": "start_time",
+                    "orig": "start_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-01T00:00:00Z"
+                  },
+                  {
+                    "name": "traffic_source",
+                    "orig": "traffic_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "SO"
+                  },
+                  {
+                    "name": "utm_campaign",
+                    "orig": "utm_campaign",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "dont-panic-2026"
+                  },
+                  {
+                    "name": "utm_medium",
+                    "orig": "utm_medium",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "email"
+                  },
+                  {
+                    "name": "utm_source",
+                    "orig": "utm_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "hitchhikers-guide"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "browser",
@@ -935,148 +966,9 @@ class Config {
                   "utm_medium",
                   "utm_source"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "analyze",
-                "reports",
-                "traffic"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "Chrome",
-                    "kind": "query",
-                    "name": "browser",
-                    "orig": "browser",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "US",
-                    "kind": "query",
-                    "name": "country",
-                    "orig": "country",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "desktop",
-                    "kind": "query",
-                    "name": "device_type",
-                    "orig": "device_type",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-08T00:00:00Z",
-                    "kind": "query",
-                    "name": "end_time",
-                    "orig": "end_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "country": {
-                        "eq": "US"
-                      },
-                      "deviceType": {
-                        "in": [
-                          "desktop",
-                          "tablet"
-                        ]
-                      }
-                    },
-                    "kind": "query",
-                    "name": "filter",
-                    "orig": "filter",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": "session",
-                    "kind": "query",
-                    "name": "metric_scope",
-                    "orig": "metric_scope",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "/towels",
-                    "kind": "query",
-                    "name": "page_path",
-                    "orig": "page_path",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "google.com",
-                    "kind": "query",
-                    "name": "referrer",
-                    "orig": "referrer",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-01T00:00:00Z",
-                    "kind": "query",
-                    "name": "start_time",
-                    "orig": "start_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "bucketTimeZone": "UTC",
-                      "granularityPeriod": "day"
-                    },
-                    "kind": "query",
-                    "name": "timeseries",
-                    "orig": "timeseries",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": "SO",
-                    "kind": "query",
-                    "name": "traffic_source",
-                    "orig": "traffic_source",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "dont-panic-2026",
-                    "kind": "query",
-                    "name": "utm_campaign",
-                    "orig": "utm_campaign",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "email",
-                    "kind": "query",
-                    "name": "utm_medium",
-                    "orig": "utm_medium",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "hitchhikers-guide",
-                    "kind": "query",
-                    "name": "utm_source",
-                    "orig": "utm_source",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/analyze/reports/time_on_page",
@@ -1097,6 +989,146 @@ class Config {
                   "lit": "time_on_page"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "analyze",
+                "reports",
+                "time_on_page"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "browser",
+                    "orig": "browser",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "Chrome"
+                  },
+                  {
+                    "name": "country",
+                    "orig": "country",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "US"
+                  },
+                  {
+                    "name": "device_type",
+                    "orig": "device_type",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "desktop"
+                  },
+                  {
+                    "name": "end_time",
+                    "orig": "end_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-08T00:00:00Z"
+                  },
+                  {
+                    "name": "filter",
+                    "orig": "filter",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "country": {
+                        "eq": "US"
+                      },
+                      "deviceType": {
+                        "in": [
+                          "desktop",
+                          "tablet"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "name": "metric_scope",
+                    "orig": "metric_scope",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "session"
+                  },
+                  {
+                    "name": "page_path",
+                    "orig": "page_path",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "/towels"
+                  },
+                  {
+                    "name": "referrer",
+                    "orig": "referrer",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "google.com"
+                  },
+                  {
+                    "name": "start_time",
+                    "orig": "start_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-01T00:00:00Z"
+                  },
+                  {
+                    "name": "timeseries",
+                    "orig": "timeseries",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "bucketTimeZone": "UTC",
+                      "granularityPeriod": "day"
+                    }
+                  },
+                  {
+                    "name": "traffic_source",
+                    "orig": "traffic_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "SO"
+                  },
+                  {
+                    "name": "utm_campaign",
+                    "orig": "utm_campaign",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "dont-panic-2026"
+                  },
+                  {
+                    "name": "utm_medium",
+                    "orig": "utm_medium",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "email"
+                  },
+                  {
+                    "name": "utm_source",
+                    "orig": "utm_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "hitchhikers-guide"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "browser",
@@ -1115,139 +1147,9 @@ class Config {
                   "utm_medium",
                   "utm_source"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "analyze",
-                "reports",
-                "time_on_page"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "Chrome",
-                    "kind": "query",
-                    "name": "browser",
-                    "orig": "browser",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "US",
-                    "kind": "query",
-                    "name": "country",
-                    "orig": "country",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "desktop",
-                    "kind": "query",
-                    "name": "device_type",
-                    "orig": "device_type",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-08T00:00:00Z",
-                    "kind": "query",
-                    "name": "end_time",
-                    "orig": "end_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "country": {
-                        "eq": "US"
-                      },
-                      "deviceType": {
-                        "in": [
-                          "desktop",
-                          "tablet"
-                        ]
-                      }
-                    },
-                    "kind": "query",
-                    "name": "filter",
-                    "orig": "filter",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": 25,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "/towels",
-                    "kind": "query",
-                    "name": "page_path",
-                    "orig": "page_path",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2026-04-01T00:00:00Z",
-                    "kind": "query",
-                    "name": "start_time",
-                    "orig": "start_time",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": {
-                      "bucketTimeZone": "UTC"
-                    },
-                    "kind": "query",
-                    "name": "timeseries",
-                    "orig": "timeseries",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": "SO",
-                    "kind": "query",
-                    "name": "traffic_source",
-                    "orig": "traffic_source",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "dont-panic-2026",
-                    "kind": "query",
-                    "name": "utm_campaign",
-                    "orig": "utm_campaign",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "email",
-                    "kind": "query",
-                    "name": "utm_medium",
-                    "orig": "utm_medium",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "hitchhikers-guide",
-                    "kind": "query",
-                    "name": "utm_source",
-                    "orig": "utm_source",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/analyze/reports/top_events",
@@ -1268,6 +1170,137 @@ class Config {
                   "lit": "top_events"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "analyze",
+                "reports",
+                "top_events"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "browser",
+                    "orig": "browser",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "Chrome"
+                  },
+                  {
+                    "name": "country",
+                    "orig": "country",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "US"
+                  },
+                  {
+                    "name": "device_type",
+                    "orig": "device_type",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "desktop"
+                  },
+                  {
+                    "name": "end_time",
+                    "orig": "end_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-08T00:00:00Z"
+                  },
+                  {
+                    "name": "filter",
+                    "orig": "filter",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "country": {
+                        "eq": "US"
+                      },
+                      "deviceType": {
+                        "in": [
+                          "desktop",
+                          "tablet"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 25
+                  },
+                  {
+                    "name": "page_path",
+                    "orig": "page_path",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "/towels"
+                  },
+                  {
+                    "name": "start_time",
+                    "orig": "start_time",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true,
+                    "example": "2026-04-01T00:00:00Z"
+                  },
+                  {
+                    "name": "timeseries",
+                    "orig": "timeseries",
+                    "type": "`$OBJECT`",
+                    "kind": "query",
+                    "example": {
+                      "bucketTimeZone": "UTC"
+                    }
+                  },
+                  {
+                    "name": "traffic_source",
+                    "orig": "traffic_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "SO"
+                  },
+                  {
+                    "name": "utm_campaign",
+                    "orig": "utm_campaign",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "dont-panic-2026"
+                  },
+                  {
+                    "name": "utm_medium",
+                    "orig": "utm_medium",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "email"
+                  },
+                  {
+                    "name": "utm_source",
+                    "orig": "utm_source",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "hitchhikers-guide"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "browser",
@@ -1285,18 +1318,7 @@ class Config {
                   "utm_medium",
                   "utm_source"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "analyze",
-                "reports",
-                "top_events"
-              ]
+              }
             }
           ]
         }
@@ -1304,7 +1326,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -1313,161 +1335,187 @@ class Config {
       "fields": [
         {
           "name": "CacheControl",
+          "title": "Cache Control",
           "type": "`$STRING`"
         },
         {
           "name": "Policy",
+          "title": "Policy",
           "type": "`$STRING`"
         },
         {
           "name": "XAmzAlgorithm",
+          "title": "X Amz Algorithm",
           "type": "`$STRING`"
         },
         {
           "name": "XAmzCredential",
+          "title": "X Amz Credential",
           "type": "`$STRING`"
         },
         {
           "name": "XAmzDate",
+          "title": "X Amz Date",
           "type": "`$STRING`"
         },
         {
           "name": "XAmzSignature",
+          "title": "X Amz Signature",
           "type": "`$STRING`"
         },
         {
           "name": "acl",
+          "title": "Acl",
           "type": "`$STRING`"
         },
         {
           "name": "altText",
+          "title": "Alt Text",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "The visual description of the asset",
-          "type": "`$STRING`"
+          "short": "The visual description of the asset"
         },
         {
           "name": "bucket",
+          "title": "Bucket",
           "type": "`$STRING`"
         },
         {
-          "format": "mime-type",
           "name": "contentType",
-          "readOnly": true,
+          "title": "Content Type",
+          "type": "`$STRING`",
           "req": true,
           "short": "File format type",
-          "type": "`$STRING`"
-        },
-        {
-          "format": "mime-type",
-          "name": "contenttype",
-          "type": "`$STRING`"
-        },
-        {
-          "format": "date-time",
-          "name": "createdOn",
           "readOnly": true,
+          "format": "mime-type"
+        },
+        {
+          "name": "contenttype",
+          "title": "Contenttype",
+          "type": "`$STRING`",
+          "format": "mime-type"
+        },
+        {
+          "name": "createdOn",
+          "title": "Created On",
+          "type": "`$STRING`",
           "req": true,
           "short": "Date the asset metadata was created",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "displayName",
+          "title": "Display Name",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "Display name of the asset",
-          "type": "`$STRING`"
+          "short": "Display name of the asset"
         },
         {
           "name": "fileHash",
+          "title": "File Hash",
+          "type": "`$STRING`",
           "req": true,
-          "short": "MD5 hash of the file",
-          "type": "`$STRING`"
+          "short": "MD5 hash of the file"
         },
         {
           "name": "fileName",
+          "title": "File Name",
+          "type": "`$STRING`",
           "req": true,
-          "short": "File name including file extension.",
-          "type": "`$STRING`"
+          "short": "File name including file extension."
         },
         {
-          "format": "objectid",
           "name": "folderId",
+          "title": "Folder Id",
+          "type": "`$STRING`",
           "short": "The ID of the folder the asset belongs to, or `null` if the asset is at the site root.",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
-          "format": "uri",
           "name": "hostedUrl",
-          "readOnly": true,
+          "title": "Hosted Url",
+          "type": "`$STRING`",
           "req": true,
           "short": "Link to the asset",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "uri"
         },
         {
-          "format": "objectid",
           "name": "id",
-          "readOnly": true,
+          "title": "Id",
+          "type": "`$STRING`",
           "req": true,
           "short": "Unique identifier for this asset",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "key",
+          "title": "Key",
           "type": "`$STRING`"
         },
         {
-          "format": "date-time",
           "name": "lastUpdated",
-          "readOnly": true,
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "req": true,
           "short": "Date the asset metadata was last updated",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "originalFileName",
-          "readOnly": true,
+          "title": "Original File Name",
+          "type": "`$STRING`",
           "req": true,
           "short": "Original file name at the time of upload",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "parentFolder",
-          "short": "ID of the Asset folder (optional)",
-          "type": "`$STRING`"
+          "title": "Parent Folder",
+          "type": "`$STRING`",
+          "short": "ID of the Asset folder (optional)"
         },
         {
-          "format": "objectid",
           "name": "siteId",
-          "readOnly": true,
+          "title": "Site Id",
+          "type": "`$STRING`",
           "req": true,
           "short": "Unique identifier for the site that hosts this asset",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "size",
-          "readOnly": true,
+          "title": "Size",
+          "type": "`$INTEGER`",
           "req": true,
           "short": "size in bytes",
-          "type": "`$INTEGER`"
+          "readOnly": true
         },
         {
           "name": "success_action_status",
+          "title": "Success Action Status",
           "type": "`$STRING`"
         },
         {
           "name": "variants",
+          "title": "Variants",
+          "type": "`$ARRAY`",
           "req": true,
-          "short": "A list of [asset variants](https://help.webflow.com/hc/en-us/articles/33961378697107-Responsive-images) created by Webflow to serve your site responsively.",
-          "type": "`$ARRAY`"
+          "short": "A list of [asset variants](https://help.webflow.com/hc/en-us/articles/33961378697107-Responsive-images) created by Webflow to serve your site responsively."
         }
       ],
       "id": {
@@ -1481,18 +1529,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/assets",
@@ -1507,20 +1543,33 @@ class Config {
                   "lit": "assets"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.uploadDetails`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "assets"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.uploadDetails`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -1529,47 +1578,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "folder_id",
-                    "orig": "folder_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/assets",
@@ -1584,6 +1592,57 @@ class Config {
                   "lit": "assets"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "assets"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "folder_id",
+                    "orig": "folder_id",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "folder_id",
@@ -1592,16 +1651,7 @@ class Config {
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "assets"
-              ]
+              }
             }
           ]
         },
@@ -1610,35 +1660,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "asset_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/assets/{asset_id}",
-              "rename": {
-                "param": {
-                  "asset_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "assets"
@@ -1647,20 +1671,46 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "locale_id"
-                ]
+              "parts": [
+                "assets",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "asset_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "assets",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "asset_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "locale_id"
+                ]
+              }
             }
           ]
         },
@@ -1669,26 +1719,9 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "asset_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/assets/{asset_id}",
-              "rename": {
-                "param": {
-                  "asset_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "assets"
@@ -1697,19 +1730,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "assets",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "asset_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "assets",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "asset_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -1718,35 +1768,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "asset_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/assets/{asset_id}",
-              "rename": {
-                "param": {
-                  "asset_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "assets"
@@ -1755,20 +1779,46 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "locale_id"
-                ]
+              "parts": [
+                "assets",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "asset_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "assets",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "asset_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "locale_id"
+                ]
+              }
             }
           ]
         }
@@ -1776,7 +1826,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -1785,48 +1835,55 @@ class Config {
       "fields": [
         {
           "name": "assets",
-          "short": "Array of Asset instances in the folder",
-          "type": "`$ARRAY`"
+          "title": "Assets",
+          "type": "`$ARRAY`",
+          "short": "Array of Asset instances in the folder"
         },
         {
-          "format": "date-time",
           "name": "createdOn",
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "Date that the Asset Folder was created on",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "displayName",
+          "title": "Display Name",
+          "type": "`$STRING`",
           "op": {
             "create": {
               "req": true,
               "type": "`$STRING`"
             }
           },
-          "short": "User visible name for the Asset Folder",
-          "type": "`$STRING`"
+          "short": "User visible name for the Asset Folder"
         },
         {
-          "format": "objectid",
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for the Asset Folder",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
-          "format": "date-time",
           "name": "lastUpdated",
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "short": "Date that the Asset Folder was last updated on",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "parentFolder",
-          "short": "Pointer to parent Asset Folder (or null if root)",
-          "type": "`$STRING`"
+          "title": "Parent Folder",
+          "type": "`$STRING`",
+          "short": "Pointer to parent Asset Folder (or null if root)"
         },
         {
-          "format": "objectid",
           "name": "siteId",
+          "title": "Site Id",
+          "type": "`$STRING`",
           "short": "The unique ID of the site the Asset Folder belongs to",
-          "type": "`$STRING`"
+          "format": "objectid"
         }
       ],
       "id": {
@@ -1840,18 +1897,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/asset_folders",
@@ -1866,20 +1911,33 @@ class Config {
                   "lit": "asset_folders"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "asset_folders"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -1888,18 +1946,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/asset_folders",
@@ -1914,20 +1960,33 @@ class Config {
                   "lit": "asset_folders"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "asset_folders"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -1936,26 +1995,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "6390c49774a71f0e3c1a08ee",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "asset_folder_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/asset_folders/{asset_folder_id}",
-              "rename": {
-                "param": {
-                  "asset_folder_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "asset_folders"
@@ -1964,19 +2006,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "asset_folders",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "asset_folder_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "asset_folders",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "asset_folder_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "6390c49774a71f0e3c1a08ee"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         }
@@ -1984,7 +2043,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -1993,22 +2052,22 @@ class Config {
       "fields": [
         {
           "name": "additionalProperties",
-          "type": "`$ANY`",
-          "union": {
-            "branches": 5,
-            "count": 1,
-            "depth": 0
-          }
+          "title": "Additional Properties",
+          "type": "`$ANY`"
         },
         {
-          "format": "date-time",
           "name": "createdOn",
-          "readOnly": true,
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "The date the collection was created",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "displayName",
+          "title": "Display Name",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
@@ -2017,57 +2076,59 @@ class Config {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "Name given to the Collection",
-          "type": "`$STRING`"
+          "short": "Name given to the Collection"
         },
         {
           "name": "fieldGroups",
-          "short": "The list of field groups in the Collection",
-          "type": "`$ARRAY`"
+          "title": "Field Groups",
+          "type": "`$ARRAY`",
+          "short": "The list of field groups in the Collection"
         },
         {
           "name": "fields",
+          "title": "Fields",
+          "type": "`$ARRAY`",
+          "req": true,
           "op": {
             "create": {
               "type": "`$ARRAY`"
             }
           },
-          "req": true,
-          "short": "The list of fields in the Collection",
-          "type": "`$ARRAY`",
-          "union": {
-            "branches": 5,
-            "count": 1,
-            "depth": 5
-          }
+          "short": "The list of fields in the Collection"
         },
         {
           "name": "helpText",
-          "short": "Additional text to help anyone filling out this field",
-          "type": "`$STRING`"
+          "title": "Help Text",
+          "type": "`$STRING`",
+          "short": "Additional text to help anyone filling out this field"
         },
         {
-          "format": "objectid",
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "req": true,
           "short": "Unique identifier for a Collection",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
           "name": "isRequired",
-          "short": "Define whether a field is required in a collection",
-          "type": "`$BOOLEAN`"
+          "title": "Is Required",
+          "type": "`$BOOLEAN`",
+          "short": "Define whether a field is required in a collection"
         },
         {
-          "format": "date-time",
           "name": "lastUpdated",
-          "readOnly": true,
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "short": "The date the collection was last updated",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "singularName",
+          "title": "Singular Name",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
@@ -2076,14 +2137,13 @@ class Config {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "The name of one Item in Collection (e.g.",
-          "type": "`$STRING`"
+          "short": "The name of one Item in Collection (e.g."
         },
         {
           "name": "slug",
-          "short": "Slug of Collection in Site URL structure",
-          "type": "`$STRING`"
+          "title": "Slug",
+          "type": "`$STRING`",
+          "short": "Slug of Collection in Site URL structure"
         }
       ],
       "id": {
@@ -2097,26 +2157,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/collections/{collection_id}/fields",
-              "rename": {
-                "param": {
-                  "collection_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -2128,35 +2171,40 @@ class Config {
                   "lit": "fields"
                 }
               ],
-              "select": {
-                "$action": "field",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "collections",
+                "{id}",
+                "fields"
+              ],
+              "rename": {
+                "param": {
+                  "collection_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "collections",
-                "{id}",
-                "fields"
-              ]
-            },
-            {
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
+                    "name": "id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
                     "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63fc8c9a982ac9b8b745"
                   }
                 ]
               },
+              "select": {
+                "$action": "field",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/collections",
@@ -2171,20 +2219,33 @@ class Config {
                   "lit": "collections"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "collections"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -2193,18 +2254,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/collections",
@@ -2219,20 +2268,33 @@ class Config {
                   "lit": "collections"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.collections`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "collections"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.collections`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -2241,26 +2303,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/collections/{collection_id}",
-              "rename": {
-                "param": {
-                  "collection_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -2269,19 +2314,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "collections",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "collection_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "collections",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -2290,34 +2352,9 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "field_id",
-                    "orig": "field_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/collections/{collection_id}/fields/{field_id}",
-              "rename": {
-                "param": {
-                  "collection_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -2332,44 +2369,52 @@ class Config {
                   "var": "field_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "field_id",
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "collections",
                 "{id}",
                 "fields",
                 "{field_id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "DELETE",
-              "orig": "/collections/{collection_id}",
+              ],
               "rename": {
                 "param": {
                   "collection_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "field_id",
+                    "orig": "field_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "field_id",
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "DELETE",
+              "orig": "/collections/{collection_id}",
               "segments": [
                 {
                   "lit": "collections"
@@ -2378,19 +2423,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "collections",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "collection_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "collections",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -2399,34 +2461,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "field_id",
-                    "orig": "field_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/collections/{collection_id}/fields/{field_id}",
-              "rename": {
-                "param": {
-                  "collection_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -2441,44 +2478,52 @@ class Config {
                   "var": "field_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "field_id",
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.validations`"
-              },
               "parts": [
                 "collections",
                 "{id}",
                 "fields",
                 "{field_id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "PATCH",
-              "orig": "/collections/{collection_id}",
+              ],
               "rename": {
                 "param": {
                   "collection_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.validations`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "field_id",
+                    "orig": "field_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "field_id",
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "PATCH",
+              "orig": "/collections/{collection_id}",
               "segments": [
                 {
                   "lit": "collections"
@@ -2487,19 +2532,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "collections",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "collection_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "collections",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         }
@@ -2507,10 +2569,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "field"
-          ],
-          [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -2519,90 +2578,104 @@ class Config {
       "fields": [
         {
           "name": "author",
-          "req": true,
-          "type": "`$OBJECT`"
+          "title": "Author",
+          "type": "`$OBJECT`",
+          "req": true
         },
         {
           "name": "breakpoint",
+          "title": "Breakpoint",
+          "type": "`$STRING`",
           "req": true,
-          "short": "The breakpoint the comment was left on",
-          "type": "`$STRING`"
+          "short": "The breakpoint the comment was left on"
         },
         {
           "name": "content",
+          "title": "Content",
+          "type": "`$STRING`",
           "req": true,
-          "short": "The content of the comment reply",
-          "type": "`$STRING`"
+          "short": "The content of the comment reply"
         },
         {
-          "format": "date-string",
           "name": "createdOn",
+          "title": "Created On",
+          "type": "`$STRING`",
           "req": true,
           "short": "The date the item was created",
-          "type": "`$STRING`"
+          "format": "date-string"
         },
         {
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Unique identifier for the comment thread",
-          "type": "`$STRING`"
+          "short": "Unique identifier for the comment thread"
         },
         {
           "name": "isResolved",
+          "title": "Is Resolved",
+          "type": "`$BOOLEAN`",
           "req": true,
-          "short": "Boolean determining if the comment thread is resolved",
-          "type": "`$BOOLEAN`"
+          "short": "Boolean determining if the comment thread is resolved"
         },
         {
           "name": "itemId",
-          "readOnly": true,
+          "title": "Item Id",
+          "type": "`$STRING`",
           "req": true,
           "short": "The item unique identifier",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
-          "format": "date-string",
           "name": "lastUpdated",
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "req": true,
           "short": "The date the item was last updated",
-          "type": "`$STRING`"
+          "format": "date-string"
         },
         {
           "name": "localeId",
-          "readOnly": true,
+          "title": "Locale Id",
+          "type": "`$STRING`",
           "req": true,
           "short": "The locale unique identifier",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "mentionedUsers",
+          "title": "Mentioned Users",
+          "type": "`$ARRAY`",
           "req": true,
-          "short": "List of mentioned users.",
-          "type": "`$ARRAY`"
+          "short": "List of mentioned users."
         },
         {
           "name": "pageId",
+          "title": "Page Id",
+          "type": "`$STRING`",
           "req": true,
-          "short": "The page unique identifier",
-          "type": "`$STRING`"
+          "short": "The page unique identifier"
         },
         {
           "name": "resolved",
+          "title": "Resolved",
+          "type": "`$BOOLEAN`",
           "req": true,
-          "short": "Set to `true` to resolve the thread, or `false` to unresolve it",
-          "type": "`$BOOLEAN`"
+          "short": "Set to `true` to resolve the thread, or `false` to unresolve it"
         },
         {
           "name": "siteId",
+          "title": "Site Id",
+          "type": "`$STRING`",
           "req": true,
-          "short": "The site unique identifier",
-          "type": "`$STRING`"
+          "short": "The site unique identifier"
         },
         {
           "name": "url",
+          "title": "Url",
+          "type": "`$STRING`",
           "req": true,
-          "short": "The URL of the page the comment was left on",
-          "type": "`$STRING`"
+          "short": "The URL of the page the comment was left on"
         }
       ],
       "id": {
@@ -2616,34 +2689,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "comment_thread_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/comments/{comment_thread_id}/replies",
-              "rename": {
-                "param": {
-                  "comment_thread_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -2661,24 +2709,49 @@ class Config {
                   "lit": "replies"
                 }
               ],
-              "select": {
-                "$action": "reply",
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "comments",
                 "{id}",
                 "replies"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "comment_thread_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "comment_thread_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "reply",
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -2687,69 +2760,9 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "comment_thread_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_by",
-                    "orig": "sort_by",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_order",
-                    "orig": "sort_order",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/comments/{comment_thread_id}/replies",
-              "rename": {
-                "param": {
-                  "comment_thread_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -2767,6 +2780,77 @@ class Config {
                   "lit": "replies"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "comments",
+                "{id}",
+                "replies"
+              ],
+              "rename": {
+                "param": {
+                  "comment_thread_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "comment_thread_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "sort_by",
+                    "orig": "sort_by",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort_order",
+                    "orig": "sort_order",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  }
+                ]
+              },
               "select": {
                 "$action": "reply",
                 "exist": [
@@ -2778,67 +2862,9 @@ class Config {
                   "sort_by",
                   "sort_order"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "comments",
-                "{id}",
-                "replies"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_by",
-                    "orig": "sort_by",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_order",
-                    "orig": "sort_order",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/comments",
@@ -2853,6 +2879,63 @@ class Config {
                   "lit": "comments"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "comments"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "sort_by",
+                    "orig": "sort_by",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort_order",
+                    "orig": "sort_order",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "limit",
@@ -2862,16 +2945,7 @@ class Config {
                   "sort_by",
                   "sort_order"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "comments"
-              ]
+              }
             }
           ]
         },
@@ -2880,69 +2954,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "comment_thread_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_by",
-                    "orig": "sort_by",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_order",
-                    "orig": "sort_order",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/comments/{comment_thread_id}",
-              "rename": {
-                "param": {
-                  "comment_thread_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -2957,6 +2971,76 @@ class Config {
                   "var": "id"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "comments",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "comment_thread_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "comment_thread_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "sort_by",
+                    "orig": "sort_by",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort_order",
+                    "orig": "sort_order",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "id",
@@ -2967,17 +3051,7 @@ class Config {
                   "sort_by",
                   "sort_order"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "comments",
-                "{id}"
-              ]
+              }
             }
           ]
         },
@@ -2986,34 +3060,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "comment_thread_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/comments/{comment_thread_id}",
-              "rename": {
-                "param": {
-                  "comment_thread_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -3028,22 +3077,47 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "comments",
                 "{id}"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "comment_thread_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "comment_thread_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         }
@@ -3051,7 +3125,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -3060,33 +3134,38 @@ class Config {
       "fields": [
         {
           "name": "description",
-          "readOnly": true,
+          "title": "Description",
+          "type": "`$STRING`",
           "short": "Component Description",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "group",
-          "readOnly": true,
+          "title": "Group",
+          "type": "`$STRING`",
           "short": "The group that the component belongs to",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Unique identifier for the Component",
-          "type": "`$STRING`"
+          "short": "Unique identifier for the Component"
         },
         {
           "name": "name",
-          "readOnly": true,
+          "title": "Name",
+          "type": "`$STRING`",
           "short": "Component Name",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "readonly",
-          "readOnly": true,
+          "title": "Readonly",
+          "type": "`$BOOLEAN`",
           "short": "Indicates whether the component is read-only.",
-          "type": "`$BOOLEAN`"
+          "readOnly": true
         }
       ],
       "id": {
@@ -3100,50 +3179,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "component_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "68026fa68ef6dc744c75b833",
-                    "kind": "query",
-                    "name": "branch_id",
-                    "orig": "branch_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/components/{component_id}/dom",
-              "rename": {
-                "param": {
-                  "component_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -3161,6 +3199,58 @@ class Config {
                   "lit": "dom"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "components",
+                "{id}",
+                "dom"
+              ],
+              "rename": {
+                "param": {
+                  "component_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "component_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "branch_id",
+                    "orig": "branch_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "68026fa68ef6dc744c75b833"
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "$action": "dom",
                 "exist": [
@@ -3169,64 +3259,12 @@ class Config {
                   "locale_id",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "components",
-                "{id}",
-                "dom"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "component_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "68026fa68ef6dc744c75b833",
-                    "kind": "query",
-                    "name": "branch_id",
-                    "orig": "branch_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/components/{component_id}/properties",
-              "rename": {
-                "param": {
-                  "component_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -3244,6 +3282,58 @@ class Config {
                   "lit": "properties"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "components",
+                "{id}",
+                "properties"
+              ],
+              "rename": {
+                "param": {
+                  "component_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "component_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "branch_id",
+                    "orig": "branch_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "68026fa68ef6dc744c75b833"
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "$action": "property",
                 "exist": [
@@ -3252,18 +3342,7 @@ class Config {
                   "locale_id",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "components",
-                "{id}",
-                "properties"
-              ]
+              }
             }
           ]
         },
@@ -3272,71 +3351,9 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "component_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "68026fa68ef6dc744c75b833",
-                    "kind": "query",
-                    "name": "branch_id",
-                    "orig": "branch_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/components/{component_id}/dom",
-              "rename": {
-                "param": {
-                  "component_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -3354,6 +3371,79 @@ class Config {
                   "lit": "dom"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "components",
+                "{id}",
+                "dom"
+              ],
+              "rename": {
+                "param": {
+                  "component_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "component_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "branch_id",
+                    "orig": "branch_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "68026fa68ef6dc744c75b833"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "$action": "dom",
                 "exist": [
@@ -3365,85 +3455,12 @@ class Config {
                   "site_id",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "components",
-                "{id}",
-                "dom"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "component_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "68026fa68ef6dc744c75b833",
-                    "kind": "query",
-                    "name": "branch_id",
-                    "orig": "branch_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/components/{component_id}/properties",
-              "rename": {
-                "param": {
-                  "component_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -3461,6 +3478,79 @@ class Config {
                   "lit": "properties"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "components",
+                "{id}",
+                "properties"
+              ],
+              "rename": {
+                "param": {
+                  "component_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "component_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "8505ba55-ef72-629e-f85c-33e4b703d48b"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "branch_id",
+                    "orig": "branch_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "68026fa68ef6dc744c75b833"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "$action": "property",
                 "exist": [
@@ -3472,55 +3562,9 @@ class Config {
                   "site_id",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "components",
-                "{id}",
-                "properties"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "68026fa68ef6dc744c75b833",
-                    "kind": "query",
-                    "name": "branch_id",
-                    "orig": "branch_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/components",
@@ -3535,6 +3579,51 @@ class Config {
                   "lit": "components"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "components"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "branch_id",
+                    "orig": "branch_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "68026fa68ef6dc744c75b833"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "branch_id",
@@ -3542,16 +3631,7 @@ class Config {
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "components"
-              ]
+              }
             }
           ]
         }
@@ -3559,7 +3639,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -3568,59 +3648,67 @@ class Config {
       "fields": [
         {
           "name": "attributes",
-          "short": "Developer-specified key/value pairs to be applied as attributes to the script",
-          "type": "`$OBJECT`"
+          "title": "Attributes",
+          "type": "`$OBJECT`",
+          "short": "Developer-specified key/value pairs to be applied as attributes to the script"
         },
         {
           "name": "canCopy",
-          "short": "Define whether the script can be copied on site duplication and transfer",
-          "type": "`$BOOLEAN`"
+          "title": "Can Copy",
+          "type": "`$BOOLEAN`",
+          "short": "Define whether the script can be copied on site duplication and transfer"
         },
         {
-          "format": "date-string",
           "name": "createdOn",
-          "readOnly": true,
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "Date when the Site's scripts were created",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-string"
         },
         {
           "name": "displayName",
+          "title": "Display Name",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "User-facing name for the script.",
-          "type": "`$STRING`"
+          "short": "User-facing name for the script."
         },
         {
           "name": "hostedLocation",
+          "title": "Hosted Location",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "URI for an externally hosted script location",
-          "type": "`$STRING`"
+          "short": "URI for an externally hosted script location"
         },
         {
-          "format": "objectId",
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
             }
           },
-          "readOnly": true,
-          "req": true,
           "short": "ID of the registered custom code script",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectId"
         },
         {
-          "format": "hash",
           "name": "integrityHash",
+          "title": "Integrity Hash",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "create": {
               "type": "`$STRING`"
@@ -3629,44 +3717,48 @@ class Config {
               "type": "`$STRING`"
             }
           },
-          "req": true,
           "short": "Sub-Resource Integrity Hash",
-          "type": "`$STRING`"
+          "format": "hash"
         },
         {
-          "format": "date-string",
           "name": "lastUpdated",
-          "readOnly": true,
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "short": "Date when the Site's scripts were last updated",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-string"
         },
         {
           "name": "location",
+          "title": "Location",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Location of the script, either in the header or footer of the published site",
-          "type": "`$STRING`"
+          "short": "Location of the script, either in the header or footer of the published site"
         },
         {
           "name": "scripts",
-          "short": "A list of scripts applied to a Site or a Page",
-          "type": "`$ARRAY`"
+          "title": "Scripts",
+          "type": "`$ARRAY`",
+          "short": "A list of scripts applied to a Site or a Page"
         },
         {
           "name": "sourceCode",
+          "title": "Source Code",
+          "type": "`$STRING`",
           "req": true,
-          "short": "The code to be added to the site (to be hosted by Webflow).",
-          "type": "`$STRING`"
+          "short": "The code to be added to the site (to be hosted by Webflow)."
         },
         {
           "name": "version",
+          "title": "Version",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "list": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "A Semantic Version (SemVer) string, denoting the version of the script",
-          "type": "`$STRING`"
+          "short": "A Semantic Version (SemVer) string, denoting the version of the script"
         }
       ],
       "id": {
@@ -3680,18 +3772,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/registered_scripts/hosted",
@@ -3709,35 +3789,36 @@ class Config {
                   "lit": "hosted"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "registered_scripts",
                 "hosted"
-              ]
-            },
-            {
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "site_id",
                     "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/registered_scripts/inline",
@@ -3755,21 +3836,34 @@ class Config {
                   "lit": "inline"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "registered_scripts",
                 "inline"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -3778,34 +3872,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/custom_code/blocks",
@@ -3823,6 +3889,45 @@ class Config {
                   "lit": "blocks"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "custom_code",
+                "blocks"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "$action": "block",
                 "exist": [
@@ -3830,31 +3935,9 @@ class Config {
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "custom_code",
-                "blocks"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "63c720f9347c2139b248e552",
-                    "kind": "param",
-                    "name": "page_id",
-                    "orig": "page_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/pages/{page_id}/custom_code",
@@ -3869,34 +3952,35 @@ class Config {
                   "lit": "custom_code"
                 }
               ],
-              "select": {
-                "exist": [
-                  "page_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.scripts`"
-              },
               "parts": [
                 "pages",
                 "{page_id}",
                 "custom_code"
-              ]
-            },
-            {
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.scripts`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
+                    "name": "page_id",
+                    "orig": "page_id",
+                    "type": "`$STRING`",
                     "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "63c720f9347c2139b248e552"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "page_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/custom_code",
@@ -3911,34 +3995,35 @@ class Config {
                   "lit": "custom_code"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.scripts`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "custom_code"
-              ]
-            },
-            {
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.scripts`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "site_id",
                     "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/registered_scripts",
@@ -3953,20 +4038,33 @@ class Config {
                   "lit": "registered_scripts"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "registered_scripts"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -3975,18 +4073,6 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/sites/{site_id}/custom_code",
@@ -4001,20 +4087,33 @@ class Config {
                   "lit": "custom_code"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "custom_code"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -4023,18 +4122,6 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PUT",
               "orig": "/sites/{site_id}/custom_code",
@@ -4049,20 +4136,33 @@ class Config {
                   "lit": "custom_code"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "custom_code"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         }
@@ -4070,10 +4170,10 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "page"
+            "$.main.kit.entity.page"
           ],
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -4082,94 +4182,104 @@ class Config {
       "fields": [
         {
           "name": "axes",
+          "title": "Axes",
+          "type": "`$ARRAY`",
+          "req": true,
           "op": {
             "create": {
               "type": "`$ARRAY`"
             }
           },
-          "req": true,
-          "short": "Variable font axes.",
-          "type": "`$ARRAY`"
+          "short": "Variable font axes."
         },
         {
           "name": "fileHash",
+          "title": "File Hash",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Lowercase hex MD5 hash of the font binary (exactly 32 characters)",
-          "type": "`$STRING`"
+          "short": "Lowercase hex MD5 hash of the font binary (exactly 32 characters)"
         },
         {
           "name": "fileName",
-          "readOnly": true,
+          "title": "File Name",
+          "type": "`$STRING`",
           "req": true,
           "short": "The file name supplied at upload time",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "fontDisplay",
+          "title": "Font Display",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "The CSS font-display value",
-          "type": "`$STRING`"
+          "short": "The CSS font-display value"
         },
         {
           "name": "fontFamily",
+          "title": "Font Family",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "The CSS font-family name.",
-          "type": "`$STRING`"
+          "short": "The CSS font-family name."
         },
         {
           "name": "format",
-          "readOnly": true,
+          "title": "Format",
+          "type": "`$STRING`",
           "req": true,
           "short": "The font file format, derived from the file extension.",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
-          "format": "uri",
           "name": "hostedUrl",
-          "readOnly": true,
+          "title": "Hosted Url",
+          "type": "`$STRING`",
           "req": true,
           "short": "CDN URL for the font binary",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "uri"
         },
         {
-          "format": "objectid",
           "name": "id",
-          "readOnly": true,
+          "title": "Id",
+          "type": "`$STRING`",
           "req": true,
           "short": "Unique identifier for the custom font",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "italic",
+          "title": "Italic",
+          "type": "`$BOOLEAN`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$BOOLEAN`"
             }
           },
-          "req": true,
-          "short": "Whether the font is italic",
-          "type": "`$BOOLEAN`"
+          "short": "Whether the font is italic"
         },
         {
           "name": "weight",
+          "title": "Weight",
+          "type": "`$INTEGER`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$INTEGER`"
             }
           },
-          "req": true,
-          "short": "The CSS font-weight value (1–1000)",
-          "type": "`$INTEGER`"
+          "short": "The CSS font-weight value (1–1000)"
         }
       ],
       "id": {
@@ -4183,18 +4293,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/custom_fonts",
@@ -4209,11 +4307,12 @@ class Config {
                   "lit": "custom_fonts"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
+              "parts": [
+                "sites",
+                "{site_id}",
+                "custom_fonts"
+              ],
+              "rename": {},
               "transform": {
                 "req": {
                   "axes": "`reqdata.axis`",
@@ -4226,25 +4325,25 @@ class Config {
                 },
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "custom_fonts"
-              ]
-            },
-            {
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "site_id",
                     "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/custom_fonts/batchCreate",
@@ -4262,38 +4361,39 @@ class Config {
                   "lit": "batchCreate"
                 }
               ],
-              "select": {
-                "$action": "batch_create",
-                "exist": [
-                  "site_id"
-                ]
-              },
+              "parts": [
+                "sites",
+                "{site_id}",
+                "custom_fonts",
+                "batchCreate"
+              ],
+              "rename": {},
               "transform": {
                 "req": {
                   "items": "`reqdata.item`"
                 },
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "custom_fonts",
-                "batchCreate"
-              ]
-            },
-            {
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "site_id",
                     "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "$action": "batch_create",
+                "exist": [
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/custom_fonts/batchDelete",
@@ -4311,24 +4411,37 @@ class Config {
                   "lit": "batchDelete"
                 }
               ],
-              "select": {
-                "$action": "batch_delete",
-                "exist": [
-                  "site_id"
-                ]
-              },
+              "parts": [
+                "sites",
+                "{site_id}",
+                "custom_fonts",
+                "batchDelete"
+              ],
+              "rename": {},
               "transform": {
                 "req": {
                   "items": "`reqdata.item`"
                 },
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "custom_fonts",
-                "batchDelete"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "batch_delete",
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -4337,34 +4450,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/custom_fonts",
@@ -4379,22 +4464,51 @@ class Config {
                   "lit": "custom_fonts"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "custom_fonts"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "limit",
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "custom_fonts"
-              ]
+              }
             }
           ]
         },
@@ -4403,34 +4517,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "66f3a1b2c4d5e6f7a8b9c0d1",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "font_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/custom_fonts/{font_id}",
-              "rename": {
-                "param": {
-                  "font_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -4445,22 +4534,47 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.customFont`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "custom_fonts",
                 "{id}"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "font_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.customFont`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "font_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "66f3a1b2c4d5e6f7a8b9c0d1"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -4469,34 +4583,9 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "66f3a1b2c4d5e6f7a8b9c0d1",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "font_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/sites/{site_id}/custom_fonts/{font_id}",
-              "rename": {
-                "param": {
-                  "font_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -4511,22 +4600,47 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "custom_fonts",
                 "{id}"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "font_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "font_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "66f3a1b2c4d5e6f7a8b9c0d1"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -4535,34 +4649,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "66f3a1b2c4d5e6f7a8b9c0d1",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "font_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/custom_fonts/{font_id}",
-              "rename": {
-                "param": {
-                  "font_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -4577,11 +4666,16 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
+              "parts": [
+                "sites",
+                "{site_id}",
+                "custom_fonts",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "font_id": "id"
+                }
               },
               "transform": {
                 "req": {
@@ -4592,42 +4686,37 @@ class Config {
                 },
                 "res": "`body.customFont`"
               },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "custom_fonts",
-                "{id}"
-              ]
-            },
-            {
               "args": {
                 "params": [
                   {
-                    "example": "66f3a1b2c4d5e6f7a8b9c0d1",
-                    "kind": "param",
                     "name": "id",
                     "orig": "font_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "66f3a1b2c4d5e6f7a8b9c0d1"
                   },
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "site_id",
                     "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "PUT",
               "orig": "/sites/{site_id}/custom_fonts/{font_id}/file",
-              "rename": {
-                "param": {
-                  "font_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -4645,12 +4734,17 @@ class Config {
                   "lit": "file"
                 }
               ],
-              "select": {
-                "$action": "file",
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
+              "parts": [
+                "sites",
+                "{site_id}",
+                "custom_fonts",
+                "{id}",
+                "file"
+              ],
+              "rename": {
+                "param": {
+                  "font_id": "id"
+                }
               },
               "transform": {
                 "req": {
@@ -4660,13 +4754,33 @@ class Config {
                 },
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "custom_fonts",
-                "{id}",
-                "file"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "font_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "66f3a1b2c4d5e6f7a8b9c0d1"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "file",
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         }
@@ -4674,7 +4788,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -4682,97 +4796,114 @@ class Config {
     "form": {
       "fields": [
         {
-          "format": "date-time",
           "name": "createdOn",
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "Date that the Form was created on",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
-          "format": "date-time",
           "name": "dateSubmitted",
+          "title": "Date Submitted",
+          "type": "`$STRING`",
           "short": "Date that the Form was submitted on",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "displayName",
-          "short": "The Form name displayed on the site",
-          "type": "`$STRING`"
+          "title": "Display Name",
+          "type": "`$STRING`",
+          "short": "The Form name displayed on the site"
         },
         {
           "name": "fields",
-          "short": "A collection of form field objects",
-          "type": "`$OBJECT`"
+          "title": "Fields",
+          "type": "`$OBJECT`",
+          "short": "A collection of form field objects"
         },
         {
           "name": "formElementId",
-          "short": "The unique ID of the Form element",
-          "type": "`$STRING`"
+          "title": "Form Element Id",
+          "type": "`$STRING`",
+          "short": "The unique ID of the Form element"
         },
         {
           "name": "formId",
+          "title": "Form Id",
           "type": "`$STRING`"
         },
         {
           "name": "formResponse",
-          "short": "The data submitted in the Form",
-          "type": "`$OBJECT`"
+          "title": "Form Response",
+          "type": "`$OBJECT`",
+          "short": "The data submitted in the Form"
         },
         {
           "name": "formSubmissionData",
-          "short": "An existing **hidden field** defined on the form schema, and the corresponding value to set",
-          "type": "`$OBJECT`"
+          "title": "Form Submission Data",
+          "type": "`$OBJECT`",
+          "short": "An existing **hidden field** defined on the form schema, and the corresponding value to set"
         },
         {
-          "format": "objectid",
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "short": "The unique ID for the Form",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
-          "format": "date-time",
           "name": "lastUpdated",
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "short": "Date that the Form was last updated on",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
-          "format": "objectid",
           "name": "localeId",
+          "title": "Locale Id",
+          "type": "`$STRING`",
           "short": "The ID of the locale the form was submitted from.",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
-          "format": "objectid",
           "name": "pageId",
+          "title": "Page Id",
+          "type": "`$STRING`",
           "short": "The unique ID for the Page on which the Form is placed",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
           "name": "pageName",
-          "short": "The user-visible name of the Page where the Form is placed",
-          "type": "`$STRING`"
+          "title": "Page Name",
+          "type": "`$STRING`",
+          "short": "The user-visible name of the Page where the Form is placed"
         },
         {
           "name": "responseSettings",
-          "short": "Settings for form responses",
-          "type": "`$OBJECT`"
+          "title": "Response Settings",
+          "type": "`$OBJECT`",
+          "short": "Settings for form responses"
         },
         {
-          "format": "objectid",
           "name": "siteDomainId",
+          "title": "Site Domain Id",
+          "type": "`$STRING`",
           "short": "The unique ID corresponding to the site's Domain name",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
-          "format": "objectid",
           "name": "siteId",
+          "title": "Site Id",
+          "type": "`$STRING`",
           "short": "The unique ID of the Site the Form belongs to",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
-          "format": "objectid",
           "name": "workspaceId",
+          "title": "Workspace Id",
+          "type": "`$STRING`",
           "short": "The unique ID of the Workspace the Site belongs to",
-          "type": "`$STRING`"
+          "format": "objectid"
         }
       ],
       "id": {
@@ -4786,41 +4917,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "18259716-3e5a-646a-5f41-5dc4b9405aa0",
-                    "kind": "query",
-                    "name": "element_id",
-                    "orig": "element_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/form_submissions",
@@ -4835,6 +4931,51 @@ class Config {
                   "lit": "form_submissions"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "form_submissions"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "element_id",
+                    "orig": "element_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "18259716-3e5a-646a-5f41-5dc4b9405aa0"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "element_id",
@@ -4842,62 +4983,12 @@ class Config {
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "form_submissions"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "form_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/forms/{form_id}/submissions",
-              "rename": {
-                "param": {
-                  "form_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -4915,6 +5006,58 @@ class Config {
                   "lit": "submissions"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "forms",
+                "{id}",
+                "submissions"
+              ],
+              "rename": {
+                "param": {
+                  "form_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "form_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "$action": "submission",
                 "exist": [
@@ -4923,56 +5066,12 @@ class Config {
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "forms",
-                "{id}",
-                "submissions"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "form_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/forms/{form_id}/submissions",
-              "rename": {
-                "param": {
-                  "form_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "forms"
@@ -4984,6 +5083,48 @@ class Config {
                   "lit": "submissions"
                 }
               ],
+              "parts": [
+                "forms",
+                "{id}",
+                "submissions"
+              ],
+              "rename": {
+                "param": {
+                  "form_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "form_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "$action": "submission",
                 "exist": [
@@ -4991,46 +5132,9 @@ class Config {
                   "limit",
                   "offset"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "forms",
-                "{id}",
-                "submissions"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/forms",
@@ -5045,22 +5149,51 @@ class Config {
                   "lit": "forms"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "forms"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "limit",
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "forms"
-              ]
+              }
             }
           ]
         },
@@ -5069,26 +5202,6 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "form_submission_id",
-                    "orig": "form_submission_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/form_submissions/{form_submission_id}",
@@ -5106,36 +5219,45 @@ class Config {
                   "var": "form_submission_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "form_submission_id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.formResponse`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "form_submissions",
                 "{form_submission_id}"
-              ]
-            },
-            {
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.formResponse`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "form_submission_id",
                     "orig": "form_submission_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "form_submission_id",
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "GET",
               "orig": "/form_submissions/{form_submission_id}",
@@ -5147,41 +5269,37 @@ class Config {
                   "var": "form_submission_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "form_submission_id"
-                ]
-              },
+              "parts": [
+                "form_submissions",
+                "{form_submission_id}"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body.formResponse`"
               },
-              "parts": [
-                "form_submissions",
-                "{form_submission_id}"
-              ]
-            },
-            {
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
+                    "name": "form_submission_id",
+                    "orig": "form_submission_id",
+                    "type": "`$STRING`",
                     "kind": "param",
-                    "name": "id",
-                    "orig": "form_id",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "form_submission_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "GET",
               "orig": "/forms/{form_id}",
-              "rename": {
-                "param": {
-                  "form_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "forms"
@@ -5190,19 +5308,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "forms",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "form_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "forms",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "form_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -5211,26 +5346,6 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "form_submission_id",
-                    "orig": "form_submission_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/sites/{site_id}/form_submissions/{form_submission_id}",
@@ -5248,36 +5363,45 @@ class Config {
                   "var": "form_submission_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "form_submission_id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "form_submissions",
                 "{form_submission_id}"
-              ]
-            },
-            {
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "form_submission_id",
                     "orig": "form_submission_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "form_submission_id",
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "DELETE",
               "orig": "/form_submissions/{form_submission_id}",
@@ -5289,19 +5413,32 @@ class Config {
                   "var": "form_submission_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "form_submission_id"
-                ]
-              },
+              "parts": [
+                "form_submissions",
+                "{form_submission_id}"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "form_submissions",
-                "{form_submission_id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "form_submission_id",
+                    "orig": "form_submission_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "form_submission_id"
+                ]
+              }
             }
           ]
         },
@@ -5310,26 +5447,6 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "form_submission_id",
-                    "orig": "form_submission_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/form_submissions/{form_submission_id}",
@@ -5347,36 +5464,45 @@ class Config {
                   "var": "form_submission_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "form_submission_id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.formResponse`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "form_submissions",
                 "{form_submission_id}"
-              ]
-            },
-            {
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.formResponse`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "form_submission_id",
                     "orig": "form_submission_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "form_submission_id",
+                  "site_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "PATCH",
               "orig": "/form_submissions/{form_submission_id}",
@@ -5388,19 +5514,32 @@ class Config {
                   "var": "form_submission_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "form_submission_id"
-                ]
-              },
+              "parts": [
+                "form_submissions",
+                "{form_submission_id}"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body.formResponse`"
               },
-              "parts": [
-                "form_submissions",
-                "{form_submission_id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "form_submission_id",
+                    "orig": "form_submission_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "form_submission_id"
+                ]
+              }
             }
           ]
         }
@@ -5408,11 +5547,10 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ],
           [
-            "site",
-            "form_submission"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -5420,32 +5558,36 @@ class Config {
     "inventory": {
       "fields": [
         {
-          "format": "objectid",
           "name": "id",
-          "readOnly": true,
+          "title": "Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for a SKU item",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "inventoryType",
+          "title": "Inventory Type",
+          "type": "`$STRING`",
           "op": {
             "update": {
               "req": true,
               "type": "`$STRING`"
             }
           },
-          "short": "infinite or finite",
-          "type": "`$STRING`"
+          "short": "infinite or finite"
         },
         {
           "name": "quantity",
-          "short": "Total quantity of items remaining in inventory (if inventoryType is finite)",
-          "type": "`$NUMBER`"
+          "title": "Quantity",
+          "type": "`$NUMBER`",
+          "short": "Total quantity of items remaining in inventory (if inventoryType is finite)"
         },
         {
           "name": "updateQuantity",
-          "short": "Adds this quantity to currently store quantity.",
-          "type": "`$NUMBER`"
+          "title": "Update Quantity",
+          "type": "`$NUMBER`",
+          "short": "Adds this quantity to currently store quantity."
         }
       ],
       "id": {
@@ -5459,35 +5601,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "6377a7c4b7a79608c34a46f7",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "sku_collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "item_id",
-                    "orig": "sku_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/collections/{sku_collection_id}/items/{sku_id}/inventory",
-              "rename": {
-                "param": {
-                  "sku_collection_id": "collection_id",
-                  "sku_id": "item_id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -5505,23 +5621,49 @@ class Config {
                   "lit": "inventory"
                 }
               ],
-              "select": {
-                "exist": [
-                  "collection_id",
-                  "item_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "collections",
                 "{collection_id}",
                 "items",
                 "{item_id}",
                 "inventory"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "sku_collection_id": "collection_id",
+                  "sku_id": "item_id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "sku_collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "6377a7c4b7a79608c34a46f7"
+                  },
+                  {
+                    "name": "item_id",
+                    "orig": "sku_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "collection_id",
+                  "item_id"
+                ]
+              }
             }
           ]
         },
@@ -5530,35 +5672,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "6377a7c4b7a79608c34a46f7",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "sku_collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "item_id",
-                    "orig": "sku_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/collections/{sku_collection_id}/items/{sku_id}/inventory",
-              "rename": {
-                "param": {
-                  "sku_collection_id": "collection_id",
-                  "sku_id": "item_id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -5576,23 +5692,49 @@ class Config {
                   "lit": "inventory"
                 }
               ],
-              "select": {
-                "exist": [
-                  "collection_id",
-                  "item_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "collections",
                 "{collection_id}",
                 "items",
                 "{item_id}",
                 "inventory"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "sku_collection_id": "collection_id",
+                  "sku_id": "item_id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "sku_collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "6377a7c4b7a79608c34a46f7"
+                  },
+                  {
+                    "name": "item_id",
+                    "orig": "sku_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "collection_id",
+                  "item_id"
+                ]
+              }
             }
           ]
         }
@@ -5600,8 +5742,8 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "collection",
-            "item"
+            "$.main.kit.entity.collection",
+            "$.main.kit.entity.item"
           ]
         ]
       }
@@ -5610,95 +5752,106 @@ class Config {
       "fields": [
         {
           "name": "cmsLocaleId",
-          "short": "Identifier for the locale of the CMS item",
-          "type": "`$STRING`"
+          "title": "Cms Locale Id",
+          "type": "`$STRING`",
+          "short": "Identifier for the locale of the CMS item"
         },
         {
-          "format": "date-string",
           "name": "createdOn",
+          "title": "Created On",
+          "type": "`$STRING`",
           "op": {
             "list": {
               "req": true,
               "type": "`$STRING`"
             }
           },
-          "readOnly": true,
           "short": "The date the item was created",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-string"
         },
         {
           "name": "fieldData",
+          "title": "Field Data",
+          "type": "`$OBJECT`",
           "op": {
             "list": {
               "req": true,
               "type": "`$OBJECT`"
             }
-          },
-          "type": "`$OBJECT`"
+          }
         },
         {
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "op": {
             "list": {
               "req": true,
               "type": "`$STRING`"
             }
           },
-          "readOnly": true,
           "short": "Unique identifier for the Item",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "isArchived",
-          "short": "Boolean determining if the Item is set to archived",
-          "type": "`$BOOLEAN`"
+          "title": "Is Archived",
+          "type": "`$BOOLEAN`",
+          "short": "Boolean determining if the Item is set to archived"
         },
         {
           "name": "isDraft",
-          "short": "Sets the item's draft state.",
-          "type": "`$BOOLEAN`"
+          "title": "Is Draft",
+          "type": "`$BOOLEAN`",
+          "short": "Sets the item's draft state."
         },
         {
           "name": "items",
+          "title": "Items",
           "type": "`$ARRAY`"
         },
         {
-          "format": "date-string",
           "name": "lastPublished",
+          "title": "Last Published",
+          "type": "`$STRING`",
           "op": {
             "list": {
               "req": true,
               "type": "`$STRING`"
             }
           },
-          "readOnly": true,
           "short": "The date the item was last published",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-string"
         },
         {
-          "format": "date-string",
           "name": "lastUpdated",
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "op": {
             "list": {
               "req": true,
               "type": "`$STRING`"
             }
           },
-          "readOnly": true,
           "short": "The date the item was last updated",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-string"
         },
         {
           "name": "name",
+          "title": "Name",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Name of the Item",
-          "type": "`$STRING`"
+          "short": "Name of the Item"
         },
         {
           "name": "slug",
+          "title": "Slug",
+          "type": "`$STRING`",
           "req": true,
-          "short": "URL structure of the Item in your site.",
-          "type": "`$STRING`"
+          "short": "URL structure of the Item in your site."
         }
       ],
       "id": {
@@ -5712,27 +5865,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": true,
-                    "kind": "query",
-                    "name": "skip_invalid_file",
-                    "orig": "skip_invalid_file",
-                    "type": "`$BOOLEAN`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/collections/{collection_id}/items",
@@ -5747,44 +5879,45 @@ class Config {
                   "lit": "items"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "skip_invalid_file",
+                    "orig": "skip_invalid_file",
+                    "type": "`$BOOLEAN`",
+                    "kind": "query",
+                    "example": true
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "collection_id",
                   "skip_invalid_file"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": true,
-                    "kind": "query",
-                    "name": "skip_invalid_file",
-                    "orig": "skip_invalid_file",
-                    "type": "`$BOOLEAN`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/collections/{collection_id}/items/bulk",
@@ -5802,46 +5935,47 @@ class Config {
                   "lit": "bulk"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "bulk"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "skip_invalid_file",
+                    "orig": "skip_invalid_file",
+                    "type": "`$BOOLEAN`",
+                    "kind": "query",
+                    "example": true
+                  }
+                ]
+              },
               "select": {
                 "$action": "bulk",
                 "exist": [
                   "collection_id",
                   "skip_invalid_file"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "bulk"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": true,
-                    "kind": "query",
-                    "name": "skip_invalid_file",
-                    "orig": "skip_invalid_file",
-                    "type": "`$BOOLEAN`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/collections/{collection_id}/items/live",
@@ -5859,37 +5993,47 @@ class Config {
                   "lit": "live"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "live"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "skip_invalid_file",
+                    "orig": "skip_invalid_file",
+                    "type": "`$BOOLEAN`",
+                    "kind": "query",
+                    "example": true
+                  }
+                ]
+              },
               "select": {
                 "$action": "live",
                 "exist": [
                   "collection_id",
                   "skip_invalid_file"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "live"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/collections/{collection_id}/items/publish",
@@ -5907,22 +6051,35 @@ class Config {
                   "lit": "publish"
                 }
               ],
-              "select": {
-                "$action": "publish",
-                "exist": [
-                  "collection_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "collections",
                 "{collection_id}",
                 "items",
                 "publish"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "publish",
+                "exist": [
+                  "collection_id"
+                ]
+              }
             }
           ]
         },
@@ -5931,101 +6088,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "cms_locale_id",
-                    "orig": "cms_locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "created_on",
-                    "orig": "created_on",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "filter",
-                    "orig": "filter",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "last_published",
-                    "orig": "last_published",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "last_updated",
-                    "orig": "last_updated",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "name",
-                    "orig": "name",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "slug",
-                    "orig": "slug",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort",
-                    "orig": "sort",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_by",
-                    "orig": "sort_by",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_order",
-                    "orig": "sort_order",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/collections/{collection_id}/items",
@@ -6040,6 +6102,111 @@ class Config {
                   "lit": "items"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "cms_locale_id",
+                    "orig": "cms_locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "created_on",
+                    "orig": "created_on",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "filter",
+                    "orig": "filter",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "last_published",
+                    "orig": "last_published",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "last_updated",
+                    "orig": "last_updated",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "name",
+                    "orig": "name",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "slug",
+                    "orig": "slug",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort",
+                    "orig": "sort",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort_by",
+                    "orig": "sort_by",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort_order",
+                    "orig": "sort_order",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "cms_locale_id",
@@ -6057,113 +6224,9 @@ class Config {
                   "sort_order",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "cms_locale_id",
-                    "orig": "cms_locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "created_on",
-                    "orig": "created_on",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "filter",
-                    "orig": "filter",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "last_published",
-                    "orig": "last_published",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "last_updated",
-                    "orig": "last_updated",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "name",
-                    "orig": "name",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "slug",
-                    "orig": "slug",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort",
-                    "orig": "sort",
-                    "type": "`$OBJECT`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_by",
-                    "orig": "sort_by",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_order",
-                    "orig": "sort_order",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/collections/{collection_id}/items/live",
@@ -6181,6 +6244,112 @@ class Config {
                   "lit": "live"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "live"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "cms_locale_id",
+                    "orig": "cms_locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "created_on",
+                    "orig": "created_on",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "filter",
+                    "orig": "filter",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "last_published",
+                    "orig": "last_published",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "last_updated",
+                    "orig": "last_updated",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "name",
+                    "orig": "name",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "slug",
+                    "orig": "slug",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort",
+                    "orig": "sort",
+                    "type": "`$OBJECT`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort_by",
+                    "orig": "sort_by",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "sort_order",
+                    "orig": "sort_order",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "$action": "live",
                 "exist": [
@@ -6199,17 +6368,7 @@ class Config {
                   "sort_order",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "live"
-              ]
+              }
             }
           ]
         },
@@ -6218,49 +6377,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "item_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "cms_locale_id",
-                    "orig": "cms_locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/collections/{collection_id}/items/{item_id}",
-              "rename": {
-                "param": {
-                  "item_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -6275,6 +6394,56 @@ class Config {
                   "var": "id"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "item_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.fieldData`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "item_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "cms_locale_id",
+                    "orig": "cms_locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "cms_locale_id",
@@ -6282,62 +6451,12 @@ class Config {
                   "id",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.fieldData`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "{id}"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "item_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "cms_locale_id",
-                    "orig": "cms_locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/collections/{collection_id}/items/{item_id}/live",
-              "rename": {
-                "param": {
-                  "item_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -6355,6 +6474,57 @@ class Config {
                   "lit": "live"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "{id}",
+                "live"
+              ],
+              "rename": {
+                "param": {
+                  "item_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.fieldData`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "item_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "cms_locale_id",
+                    "orig": "cms_locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "$action": "live",
                 "exist": [
@@ -6363,18 +6533,7 @@ class Config {
                   "id",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.fieldData`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "{id}",
-                "live"
-              ]
+              }
             }
           ]
         },
@@ -6383,42 +6542,9 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "item_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "cms_locale_id",
-                    "orig": "cms_locale_id",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/collections/{collection_id}/items/{item_id}",
-              "rename": {
-                "param": {
-                  "item_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -6433,61 +6559,61 @@ class Config {
                   "var": "id"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "item_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "item_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "cms_locale_id",
+                    "orig": "cms_locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "cms_locale_id",
                   "collection_id",
                   "id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "{id}"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "item_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "cms_locale_id",
-                    "orig": "cms_locale_id",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/collections/{collection_id}/items/{item_id}/live",
-              "rename": {
-                "param": {
-                  "item_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -6505,6 +6631,50 @@ class Config {
                   "lit": "live"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "{id}",
+                "live"
+              ],
+              "rename": {
+                "param": {
+                  "item_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "item_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "cms_locale_id",
+                    "orig": "cms_locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  }
+                ]
+              },
               "select": {
                 "$action": "live",
                 "exist": [
@@ -6512,32 +6682,9 @@ class Config {
                   "collection_id",
                   "id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "{id}",
-                "live"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/collections/{collection_id}/items",
@@ -6552,34 +6699,35 @@ class Config {
                   "lit": "items"
                 }
               ],
-              "select": {
-                "exist": [
-                  "collection_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "collections",
                 "{collection_id}",
                 "items"
-              ]
-            },
-            {
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
                     "name": "collection_id",
                     "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63fc8c9a982ac9b8b745"
                   }
                 ]
               },
+              "select": {
+                "exist": [
+                  "collection_id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "DELETE",
               "orig": "/collections/{collection_id}/items/live",
@@ -6597,22 +6745,35 @@ class Config {
                   "lit": "live"
                 }
               ],
-              "select": {
-                "$action": "live",
-                "exist": [
-                  "collection_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "collections",
                 "{collection_id}",
                 "items",
                 "live"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "live",
+                "exist": [
+                  "collection_id"
+                ]
+              }
             }
           ]
         },
@@ -6621,43 +6782,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "item_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": true,
-                    "kind": "query",
-                    "name": "skip_invalid_file",
-                    "orig": "skip_invalid_file",
-                    "type": "`$BOOLEAN`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/collections/{collection_id}/items/{item_id}",
-              "rename": {
-                "param": {
-                  "item_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -6672,62 +6799,62 @@ class Config {
                   "var": "id"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "item_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.fieldData`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "item_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "skip_invalid_file",
+                    "orig": "skip_invalid_file",
+                    "type": "`$BOOLEAN`",
+                    "kind": "query",
+                    "example": true
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "collection_id",
                   "id",
                   "skip_invalid_file"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.fieldData`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "{id}"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "item_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": true,
-                    "kind": "query",
-                    "name": "skip_invalid_file",
-                    "orig": "skip_invalid_file",
-                    "type": "`$BOOLEAN`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/collections/{collection_id}/items/{item_id}/live",
-              "rename": {
-                "param": {
-                  "item_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "collections"
@@ -6745,6 +6872,51 @@ class Config {
                   "lit": "live"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "{id}",
+                "live"
+              ],
+              "rename": {
+                "param": {
+                  "item_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.fieldData`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "id",
+                    "orig": "item_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "skip_invalid_file",
+                    "orig": "skip_invalid_file",
+                    "type": "`$BOOLEAN`",
+                    "kind": "query",
+                    "example": true
+                  }
+                ]
+              },
               "select": {
                 "$action": "live",
                 "exist": [
@@ -6752,41 +6924,9 @@ class Config {
                   "id",
                   "skip_invalid_file"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.fieldData`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "{id}",
-                "live"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": true,
-                    "kind": "query",
-                    "name": "skip_invalid_file",
-                    "orig": "skip_invalid_file",
-                    "type": "`$BOOLEAN`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/collections/{collection_id}/items",
@@ -6801,44 +6941,45 @@ class Config {
                   "lit": "items"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "skip_invalid_file",
+                    "orig": "skip_invalid_file",
+                    "type": "`$BOOLEAN`",
+                    "kind": "query",
+                    "example": true
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "collection_id",
                   "skip_invalid_file"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "collection_id",
-                    "orig": "collection_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": true,
-                    "kind": "query",
-                    "name": "skip_invalid_file",
-                    "orig": "skip_invalid_file",
-                    "type": "`$BOOLEAN`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/collections/{collection_id}/items/live",
@@ -6856,23 +6997,45 @@ class Config {
                   "lit": "live"
                 }
               ],
+              "parts": [
+                "collections",
+                "{collection_id}",
+                "items",
+                "live"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "collection_id",
+                    "orig": "collection_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "skip_invalid_file",
+                    "orig": "skip_invalid_file",
+                    "type": "`$BOOLEAN`",
+                    "kind": "query",
+                    "example": true
+                  }
+                ]
+              },
               "select": {
                 "$action": "live",
                 "exist": [
                   "collection_id",
                   "skip_invalid_file"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "collections",
-                "{collection_id}",
-                "items",
-                "live"
-              ]
+              }
             }
           ]
         }
@@ -6880,7 +7043,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "collection"
+            "$.main.kit.entity.collection"
           ]
         ]
       }
@@ -6889,34 +7052,40 @@ class Config {
       "fields": [
         {
           "name": "application",
+          "title": "Application",
           "type": "`$OBJECT`"
         },
         {
           "name": "authorization",
-          "short": "The Authorization object",
-          "type": "`$OBJECT`"
+          "title": "Authorization",
+          "type": "`$OBJECT`",
+          "short": "The Authorization object"
         },
         {
-          "format": "email",
           "name": "email",
+          "title": "Email",
+          "type": "`$STRING`",
           "short": "The user's email address",
-          "type": "`$STRING`"
+          "format": "email"
         },
         {
           "name": "firstName",
-          "short": "The user's first name",
-          "type": "`$STRING`"
+          "title": "First Name",
+          "type": "`$STRING`",
+          "short": "The user's first name"
         },
         {
-          "format": "objectid",
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "short": "The unique ID of the user",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
           "name": "lastName",
-          "short": "The user's last name",
-          "type": "`$STRING`"
+          "title": "Last Name",
+          "type": "`$STRING`",
+          "short": "The user's last name"
         }
       ],
       "id": {
@@ -6930,7 +7099,6 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {},
               "kind": "http",
               "method": "GET",
               "orig": "/token/authorized_by",
@@ -6942,18 +7110,19 @@ class Config {
                   "lit": "authorized_by"
                 }
               ],
-              "select": {},
+              "parts": [
+                "token",
+                "authorized_by"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "token",
-                "authorized_by"
-              ]
+              "args": {},
+              "select": {}
             },
             {
-              "args": {},
               "kind": "http",
               "method": "GET",
               "orig": "/token/introspect",
@@ -6965,15 +7134,17 @@ class Config {
                   "lit": "introspect"
                 }
               ],
-              "select": {},
+              "parts": [
+                "token",
+                "introspect"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "token",
-                "introspect"
-              ]
+              "args": {},
+              "select": {}
             }
           ]
         }
@@ -6985,178 +7156,212 @@ class Config {
     "order": {
       "fields": [
         {
-          "format": "date-time",
           "name": "acceptedOn",
+          "title": "Accepted On",
+          "type": "`$STRING`",
           "short": "The ISO8601 timestamp that an Order was placed.",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "allAddresses",
-          "short": "All addresses provided by the customer during the ordering flow.",
-          "type": "`$ARRAY`"
+          "title": "All Addresses",
+          "type": "`$ARRAY`",
+          "short": "All addresses provided by the customer during the ordering flow."
         },
         {
           "name": "applicationFee",
-          "short": "The application fee assessed by the platform",
-          "type": "`$ANY`"
+          "title": "Application Fee",
+          "type": "`$ANY`",
+          "short": "The application fee assessed by the platform"
         },
         {
           "name": "billingAddress",
-          "short": "The billing address",
-          "type": "`$ANY`"
+          "title": "Billing Address",
+          "type": "`$ANY`",
+          "short": "The billing address"
         },
         {
           "name": "comment",
-          "short": "A comment string for this Order, which is editable by API user (not used by Webflow).",
-          "type": "`$STRING`"
+          "title": "Comment",
+          "type": "`$STRING`",
+          "short": "A comment string for this Order, which is editable by API user (not used by Webflow)."
         },
         {
           "name": "customData",
-          "short": "An array of additional inputs for custom order data gathering.",
-          "type": "`$ARRAY`"
+          "title": "Custom Data",
+          "type": "`$ARRAY`",
+          "short": "An array of additional inputs for custom order data gathering."
         },
         {
           "name": "customerInfo",
-          "short": "An object with the keys `fullName` and `email`.",
-          "type": "`$ANY`"
+          "title": "Customer Info",
+          "type": "`$ANY`",
+          "short": "An object with the keys `fullName` and `email`."
         },
         {
           "name": "customerPaid",
-          "short": "The total paid by the customer",
-          "type": "`$ANY`"
+          "title": "Customer Paid",
+          "type": "`$ANY`",
+          "short": "The total paid by the customer"
         },
         {
           "name": "disputeLastStatus",
-          "short": "If an order was disputed by the customer, then this key will be set with the [dispute's status](https://stripe.com/docs/api#dispute_object-status).",
-          "type": "`$STRING`"
+          "title": "Dispute Last Status",
+          "type": "`$STRING`",
+          "short": "If an order was disputed by the customer, then this key will be set with the [dispute's status](https://stripe.com/docs/api#dispute_object-status)."
         },
         {
-          "format": "date-time",
           "name": "disputeUpdatedOn",
+          "title": "Dispute Updated On",
+          "type": "`$STRING`",
           "short": "If an Order has been disputed by the customer, this key will be set to the ISO8601 timestamp of the last update received.",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
-          "format": "date-time",
           "name": "disputedOn",
+          "title": "Disputed On",
+          "type": "`$STRING`",
           "short": "When an Order is marked as 'disputed', this field represents the timestamp of the fulfillment in ISO8601 format.",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "downloadFiles",
-          "short": "An array of downloadable file objects.",
-          "type": "`$ARRAY`"
+          "title": "Download Files",
+          "type": "`$ARRAY`",
+          "short": "An array of downloadable file objects."
         },
         {
-          "format": "date-time",
           "name": "fulfilledOn",
+          "title": "Fulfilled On",
+          "type": "`$STRING`",
           "short": "When an Order is marked as 'fulfilled', this field represents the timestamp of the fulfillment in ISO8601 format.",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "hasDownloads",
-          "short": "A boolean indicating whether the order contains one or more purchased items that are downloadable.",
-          "type": "`$BOOLEAN`"
+          "title": "Has Downloads",
+          "type": "`$BOOLEAN`",
+          "short": "A boolean indicating whether the order contains one or more purchased items that are downloadable."
         },
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         },
         {
           "name": "isCustomerDeleted",
-          "short": "A boolean indicating whether the customer has been deleted from the site.",
-          "type": "`$BOOLEAN`"
+          "title": "Is Customer Deleted",
+          "type": "`$BOOLEAN`",
+          "short": "A boolean indicating whether the customer has been deleted from the site."
         },
         {
           "name": "isShippingRequired",
-          "short": "A boolean indicating whether the order contains one or more purchased items that require shipping.",
-          "type": "`$BOOLEAN`"
+          "title": "Is Shipping Required",
+          "type": "`$BOOLEAN`",
+          "short": "A boolean indicating whether the order contains one or more purchased items that require shipping."
         },
         {
           "name": "metadata",
+          "title": "Metadata",
           "type": "`$OBJECT`"
         },
         {
           "name": "netAmount",
-          "short": "The net amount after application fees",
-          "type": "`$ANY`"
+          "title": "Net Amount",
+          "type": "`$ANY`",
+          "short": "The net amount after application fees"
         },
         {
           "name": "orderComment",
-          "short": "A comment that the customer left when making their Order",
-          "type": "`$STRING`"
+          "title": "Order Comment",
+          "type": "`$STRING`",
+          "short": "A comment that the customer left when making their Order"
         },
         {
           "name": "orderId",
-          "readOnly": true,
+          "title": "Order Id",
+          "type": "`$STRING`",
           "short": "The order ID.",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "paymentProcessor",
-          "short": "A string indicating the payment processor used for this order.",
-          "type": "`$STRING`"
+          "title": "Payment Processor",
+          "type": "`$STRING`",
+          "short": "A string indicating the payment processor used for this order."
         },
         {
           "name": "paypalDetails",
+          "title": "Paypal Details",
           "type": "`$OBJECT`"
         },
         {
           "name": "purchasedItems",
-          "short": "An array of all things that the Customer purchased.",
-          "type": "`$ARRAY`"
+          "title": "Purchased Items",
+          "type": "`$ARRAY`",
+          "short": "An array of all things that the Customer purchased."
         },
         {
           "name": "purchasedItemsCount",
-          "short": "The sum of all 'count' fields in 'purchasedItems'.",
-          "type": "`$NUMBER`"
+          "title": "Purchased Items Count",
+          "type": "`$NUMBER`",
+          "short": "The sum of all 'count' fields in 'purchasedItems'."
         },
         {
-          "format": "date-time",
           "name": "refundedOn",
+          "title": "Refunded On",
+          "type": "`$STRING`",
           "short": "When an Order is marked as 'refunded', this field represents the timestamp of the fulfillment in ISO8601 format.",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "shippingAddress",
-          "short": "The shipping address",
-          "type": "`$ANY`"
+          "title": "Shipping Address",
+          "type": "`$ANY`",
+          "short": "The shipping address"
         },
         {
           "name": "shippingProvider",
-          "short": "A string editable by the API user to note the shipping provider used (not used by Webflow).",
-          "type": "`$STRING`"
+          "title": "Shipping Provider",
+          "type": "`$STRING`",
+          "short": "A string editable by the API user to note the shipping provider used (not used by Webflow)."
         },
         {
           "name": "shippingTracking",
-          "short": "A string editable by the API user to note the shipping tracking number for the order (not used by Webflow).",
-          "type": "`$STRING`"
+          "title": "Shipping Tracking",
+          "type": "`$STRING`",
+          "short": "A string editable by the API user to note the shipping tracking number for the order (not used by Webflow)."
         },
         {
-          "format": "uri",
           "name": "shippingTrackingURL",
+          "title": "Shipping Tracking Url",
+          "type": "`$STRING`",
           "short": "URL to track order shipment",
-          "type": "`$STRING`"
+          "format": "uri"
         },
         {
           "name": "status",
-          "short": "The status of the Order",
-          "type": "`$STRING`"
+          "title": "Status",
+          "type": "`$STRING`",
+          "short": "The status of the Order"
         },
         {
           "name": "stripeCard",
-          "short": "Details on the card used to fulfill this order, if this order was finalized with Stripe.",
-          "type": "`$ANY`"
+          "title": "Stripe Card",
+          "type": "`$ANY`",
+          "short": "Details on the card used to fulfill this order, if this order was finalized with Stripe."
         },
         {
           "name": "stripeDetails",
-          "short": "An object with various Stripe IDs, useful for linking into the stripe dashboard.",
-          "type": "`$ANY`"
+          "title": "Stripe Details",
+          "type": "`$ANY`",
+          "short": "An object with various Stripe IDs, useful for linking into the stripe dashboard."
         },
         {
           "name": "totals",
-          "short": "An object describing various pricing totals",
-          "type": "`$ANY`"
+          "title": "Totals",
+          "type": "`$ANY`",
+          "short": "An object describing various pricing totals"
         }
       ],
       "id": {
@@ -7170,34 +7375,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "order_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/orders/{order_id}/fulfill",
-              "rename": {
-                "param": {
-                  "order_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -7215,54 +7395,54 @@ class Config {
                   "lit": "fulfill"
                 }
               ],
-              "select": {
-                "$action": "fulfill",
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "orders",
                 "{id}",
                 "fulfill"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "order_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "POST",
-              "orig": "/sites/{site_id}/orders/{order_id}/refund",
+              ],
               "rename": {
                 "param": {
                   "order_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "order_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "fulfill",
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "POST",
+              "orig": "/sites/{site_id}/orders/{order_id}/refund",
               "segments": [
                 {
                   "lit": "sites"
@@ -7280,54 +7460,54 @@ class Config {
                   "lit": "refund"
                 }
               ],
-              "select": {
-                "$action": "refund",
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "orders",
                 "{id}",
                 "refund"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "order_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "POST",
-              "orig": "/sites/{site_id}/orders/{order_id}/unfulfill",
+              ],
               "rename": {
                 "param": {
                   "order_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "order_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "refund",
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "POST",
+              "orig": "/sites/{site_id}/orders/{order_id}/unfulfill",
               "segments": [
                 {
                   "lit": "sites"
@@ -7345,24 +7525,49 @@ class Config {
                   "lit": "unfulfill"
                 }
               ],
-              "select": {
-                "$action": "unfulfill",
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "orders",
                 "{id}",
                 "unfulfill"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "order_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "order_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "unfulfill",
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -7371,40 +7576,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "status",
-                    "orig": "status",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/orders",
@@ -7419,6 +7590,50 @@ class Config {
                   "lit": "orders"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "orders"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "status",
+                    "orig": "status",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "limit",
@@ -7426,16 +7641,7 @@ class Config {
                   "site_id",
                   "status"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "orders"
-              ]
+              }
             }
           ]
         },
@@ -7444,34 +7650,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "order_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/orders/{order_id}",
-              "rename": {
-                "param": {
-                  "order_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -7486,22 +7667,47 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "orders",
                 "{id}"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "order_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "order_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -7510,34 +7716,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "order_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/orders/{order_id}",
-              "rename": {
-                "param": {
-                  "order_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -7552,22 +7733,47 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "orders",
                 "{id}"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "order_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "order_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         }
@@ -7575,7 +7781,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -7584,108 +7790,125 @@ class Config {
       "fields": [
         {
           "name": "archived",
-          "readOnly": true,
+          "title": "Archived",
+          "type": "`$BOOLEAN`",
           "short": "Whether the Page has been archived",
-          "type": "`$BOOLEAN`"
+          "readOnly": true
         },
         {
-          "format": "objectid",
           "name": "branchId",
+          "title": "Branch Id",
+          "type": "`$STRING`",
           "short": "If the Page is a Branch of another Page, this is the ID of the Branch",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
           "name": "canBranch",
-          "readOnly": true,
+          "title": "Can Branch",
+          "type": "`$BOOLEAN`",
           "short": "Indicates whether the Page supports [Page Branching](https://university.webflow.com/lesson/page-branching).",
-          "type": "`$BOOLEAN`"
+          "readOnly": true
         },
         {
-          "format": "objectid",
           "name": "collectionId",
-          "readOnly": true,
+          "title": "Collection Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for a linked Collection, value will be null if the Page is not part of a Collection.",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
-          "format": "date-time",
           "name": "createdOn",
-          "readOnly": true,
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "The date the Page was created",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "draft",
-          "readOnly": true,
+          "title": "Draft",
+          "type": "`$BOOLEAN`",
           "short": "Whether the Page is a draft",
-          "type": "`$BOOLEAN`"
+          "readOnly": true
         },
         {
-          "format": "objectid",
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
           "req": true,
           "short": "Unique identifier for the Page",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
           "name": "isBranch",
-          "readOnly": true,
+          "title": "Is Branch",
+          "type": "`$BOOLEAN`",
           "short": "Indicates whether the Page is a Branch of another Page [Page Branching](https://university.webflow.com/lesson/page-branching)",
-          "type": "`$BOOLEAN`"
+          "readOnly": true
         },
         {
-          "format": "date-time",
           "name": "lastUpdated",
-          "readOnly": true,
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "short": "The date the Page was most recently updated",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
-          "format": "objectid",
           "name": "localeId",
-          "readOnly": true,
+          "title": "Locale Id",
+          "type": "`$STRING`",
           "short": "Unique ID of the page locale",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "openGraph",
-          "short": "Open Graph fields for the Page",
-          "type": "`$OBJECT`"
+          "title": "Open Graph",
+          "type": "`$OBJECT`",
+          "short": "Open Graph fields for the Page"
         },
         {
-          "format": "objectid",
           "name": "parentId",
-          "readOnly": true,
+          "title": "Parent Id",
+          "type": "`$STRING`",
           "short": "Identifier of the parent folder",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "publishedPath",
-          "readOnly": true,
+          "title": "Published Path",
+          "type": "`$STRING`",
           "short": "Relative path of the published page URL",
-          "type": "`$STRING`"
+          "readOnly": true
         },
         {
           "name": "seo",
-          "short": "SEO-related fields for the Page",
-          "type": "`$OBJECT`"
+          "title": "Seo",
+          "type": "`$OBJECT`",
+          "short": "SEO-related fields for the Page"
         },
         {
-          "format": "objectid",
           "name": "siteId",
-          "readOnly": true,
+          "title": "Site Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for the Site",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "slug",
-          "short": "slug of the Page (derived from title)",
-          "type": "`$STRING`"
+          "title": "Slug",
+          "type": "`$STRING`",
+          "short": "slug of the Page (derived from title)"
         },
         {
           "name": "title",
-          "short": "Title of the Page",
-          "type": "`$STRING`"
+          "title": "Title",
+          "type": "`$STRING`",
+          "short": "Title of the Page"
         }
       ],
       "id": {
@@ -7699,35 +7922,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "63c720f9347c2139b248e552",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "page_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/pages/{page_id}/dom",
-              "rename": {
-                "param": {
-                  "page_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "pages"
@@ -7739,22 +7936,48 @@ class Config {
                   "lit": "dom"
                 }
               ],
+              "parts": [
+                "pages",
+                "{id}",
+                "dom"
+              ],
+              "rename": {
+                "param": {
+                  "page_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "page_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "63c720f9347c2139b248e552"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "reqd": true
+                  }
+                ]
+              },
               "select": {
                 "$action": "dom",
                 "exist": [
                   "id",
                   "locale_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "pages",
-                "{id}",
-                "dom"
-              ]
+              }
             }
           ]
         },
@@ -7763,56 +7986,9 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "63c720f9347c2139b248e552",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "page_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/pages/{page_id}/dom",
-              "rename": {
-                "param": {
-                  "page_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "pages"
@@ -7824,6 +8000,62 @@ class Config {
                   "lit": "dom"
                 }
               ],
+              "parts": [
+                "pages",
+                "{id}",
+                "dom"
+              ],
+              "rename": {
+                "param": {
+                  "page_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "page_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "63c720f9347c2139b248e552"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "$action": "dom",
                 "exist": [
@@ -7833,53 +8065,9 @@ class Config {
                   "offset",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "pages",
-                "{id}",
-                "dom"
-              ]
+              }
             },
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/pages",
@@ -7894,6 +8082,51 @@ class Config {
                   "lit": "pages"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "pages"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "limit",
@@ -7901,16 +8134,7 @@ class Config {
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "pages"
-              ]
+              }
             }
           ]
         },
@@ -7919,42 +8143,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "63c720f9347c2139b248e552",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "page_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "translatable",
-                    "orig": "translatable",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/pages/{page_id}",
-              "rename": {
-                "param": {
-                  "page_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "pages"
@@ -7963,21 +8154,54 @@ class Config {
                   "var": "id"
                 }
               ],
+              "parts": [
+                "pages",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "page_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "page_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "63c720f9347c2139b248e552"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  },
+                  {
+                    "name": "translatable",
+                    "orig": "translatable",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "id",
                   "locale_id",
                   "translatable"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "pages",
-                "{id}"
-              ]
+              }
             }
           ]
         },
@@ -7986,26 +8210,9 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "63c720f9347c2139b248e552",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "page_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/pages/{page_id}/custom_code",
-              "rename": {
-                "param": {
-                  "page_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "pages"
@@ -8017,21 +8224,38 @@ class Config {
                   "lit": "custom_code"
                 }
               ],
-              "select": {
-                "$action": "custom_code",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "pages",
+                "{id}",
+                "custom_code"
+              ],
+              "rename": {
+                "param": {
+                  "page_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "pages",
-                "{id}",
-                "custom_code"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "page_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "63c720f9347c2139b248e552"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "custom_code",
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -8040,35 +8264,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "63c720f9347c2139b248e552",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "page_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "65427cf400e02b306eaa04a0",
-                    "kind": "query",
-                    "name": "locale_id",
-                    "orig": "locale_id",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PUT",
               "orig": "/pages/{page_id}",
-              "rename": {
-                "param": {
-                  "page_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "pages"
@@ -8077,42 +8275,51 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "locale_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "pages",
                 "{id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "63c720f9347c2139b248e552",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "page_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "PUT",
-              "orig": "/pages/{page_id}/custom_code",
+              ],
               "rename": {
                 "param": {
                   "page_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "page_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "63c720f9347c2139b248e552"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "locale_id",
+                    "orig": "locale_id",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "65427cf400e02b306eaa04a0"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "locale_id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "PUT",
+              "orig": "/pages/{page_id}/custom_code",
               "segments": [
                 {
                   "lit": "pages"
@@ -8124,21 +8331,38 @@ class Config {
                   "lit": "custom_code"
                 }
               ],
-              "select": {
-                "$action": "custom_code",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "pages",
+                "{id}",
+                "custom_code"
+              ],
+              "rename": {
+                "param": {
+                  "page_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "pages",
-                "{id}",
-                "custom_code"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "page_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "63c720f9347c2139b248e552"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "custom_code",
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         }
@@ -8146,7 +8370,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -8155,85 +8379,99 @@ class Config {
       "fields": [
         {
           "name": "category",
-          "short": "The category your product belongs to.",
-          "type": "`$ARRAY`"
+          "title": "Category",
+          "type": "`$ARRAY`",
+          "short": "The category your product belongs to."
         },
         {
-          "format": "objectid",
           "name": "defaultsku",
+          "title": "Defaultsku",
+          "type": "`$STRING`",
           "short": "The default SKU associated with this product.",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
           "name": "description",
-          "short": "A description of your product",
-          "type": "`$STRING`"
+          "title": "Description",
+          "type": "`$STRING`",
+          "short": "A description of your product"
         },
         {
           "name": "ecproducttype",
-          "short": "<a href=\"https://university.webflow.com/lesson/add-and-manage-products-and-categories?topics=ecommerce#how-to-understand-product-types\">Product types.</a> Enums reflect the following values in order: Physical, Digital, Service, Advanced\"",
-          "type": "`$STRING`"
+          "title": "Ecproducttype",
+          "type": "`$STRING`",
+          "short": "<a href=\"https://university.webflow.com/lesson/add-and-manage-products-and-categories?topics=ecommerce#how-to-understand-product-types\">Product types.</a> Enums reflect the following values in order: Physical, Digital, Service, Advanced\""
         },
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         },
         {
           "name": "name",
-          "short": "Name of the Product",
-          "type": "`$STRING`"
+          "title": "Name",
+          "type": "`$STRING`",
+          "short": "Name of the Product"
         },
         {
           "name": "product",
+          "title": "Product",
+          "type": "`$OBJECT`",
           "op": {
             "create": {
               "req": true,
               "type": "`$OBJECT`"
             }
           },
-          "short": "The Product object",
-          "type": "`$OBJECT`"
+          "short": "The Product object"
         },
         {
           "name": "publishStatus",
-          "short": "Indicate whether your Product should be set as \"staging\" or \"live\"",
-          "type": "`$STRING`"
+          "title": "Publish Status",
+          "type": "`$STRING`",
+          "short": "Indicate whether your Product should be set as \"staging\" or \"live\""
         },
         {
           "name": "shippable",
-          "short": "Boolean determining if the Product is shippable",
-          "type": "`$BOOLEAN`"
+          "title": "Shippable",
+          "type": "`$BOOLEAN`",
+          "short": "Boolean determining if the Product is shippable"
         },
         {
           "name": "sku",
+          "title": "Sku",
+          "type": "`$OBJECT`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$OBJECT`"
             }
           },
-          "req": true,
-          "short": "The SKU object",
-          "type": "`$OBJECT`"
+          "short": "The SKU object"
         },
         {
           "name": "skuproperties",
-          "short": "Variant types to include in SKUs",
-          "type": "`$ARRAY`"
+          "title": "Skuproperties",
+          "type": "`$ARRAY`",
+          "short": "Variant types to include in SKUs"
         },
         {
           "name": "skus",
-          "short": "A list of SKU Objects",
-          "type": "`$ARRAY`"
+          "title": "Skus",
+          "type": "`$ARRAY`",
+          "short": "A list of SKU Objects"
         },
         {
           "name": "slug",
-          "short": "URL structure of the Product in your site.",
-          "type": "`$STRING`"
+          "title": "Slug",
+          "type": "`$STRING`",
+          "short": "URL structure of the Product in your site."
         },
         {
           "name": "taxcategory",
-          "short": "Product tax class",
-          "type": "`$STRING`"
+          "title": "Taxcategory",
+          "type": "`$STRING`",
+          "short": "Product tax class"
         }
       ],
       "id": {
@@ -8247,18 +8485,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/products",
@@ -8273,22 +8499,35 @@ class Config {
                   "lit": "products"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
+              "parts": [
+                "sites",
+                "{site_id}",
+                "products"
+              ],
+              "rename": {},
               "transform": {
                 "req": {
                   "product": "`reqdata`"
                 },
                 "res": "`body.product`"
               },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "products"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -8297,34 +8536,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/products",
@@ -8339,22 +8550,51 @@ class Config {
                   "lit": "products"
                 }
               ],
+              "parts": [
+                "sites",
+                "{site_id}",
+                "products"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "limit",
                   "offset",
                   "site_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "products"
-              ]
+              }
             }
           ]
         },
@@ -8363,34 +8603,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "product_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/products/{product_id}",
-              "rename": {
-                "param": {
-                  "product_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -8405,22 +8620,47 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.product`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "products",
                 "{id}"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "product_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.product`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "product_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -8429,34 +8669,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "product_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/products/{product_id}",
-              "rename": {
-                "param": {
-                  "product_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -8471,11 +8686,16 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "site_id"
-                ]
+              "parts": [
+                "sites",
+                "{site_id}",
+                "products",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "product_id": "id"
+                }
               },
               "transform": {
                 "req": {
@@ -8483,12 +8703,32 @@ class Config {
                 },
                 "res": "`body.fieldData`"
               },
-              "parts": [
-                "sites",
-                "{site_id}",
-                "products",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "product_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "site_id"
+                ]
+              }
             }
           ]
         }
@@ -8496,7 +8736,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -8505,77 +8745,90 @@ class Config {
       "fields": [
         {
           "name": "compareatprice",
-          "short": "comparison price of SKU",
-          "type": "`$OBJECT`"
+          "title": "Compareatprice",
+          "type": "`$OBJECT`",
+          "short": "comparison price of SKU"
         },
         {
           "name": "ecskubillingmethod",
-          "short": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU",
-          "type": "`$STRING`"
+          "title": "Ecskubillingmethod",
+          "type": "`$STRING`",
+          "short": "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU"
         },
         {
           "name": "ecskusubscriptionplan",
-          "short": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU",
-          "type": "`$OBJECT`"
+          "title": "Ecskusubscriptionplan",
+          "type": "`$OBJECT`",
+          "short": "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU"
         },
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         },
         {
           "name": "mainimage",
-          "short": "The URL for the main image of the SKU",
-          "type": "`$STRING`"
+          "title": "Mainimage",
+          "type": "`$STRING`",
+          "short": "The URL for the main image of the SKU"
         },
         {
           "name": "name",
+          "title": "Name",
+          "type": "`$STRING`",
           "req": true,
-          "short": "Name of the Product",
-          "type": "`$STRING`"
+          "short": "Name of the Product"
         },
         {
           "name": "price",
+          "title": "Price",
+          "type": "`$OBJECT`",
           "req": true,
-          "short": "price of SKU",
-          "type": "`$OBJECT`"
+          "short": "price of SKU"
         },
         {
           "name": "publishStatus",
-          "short": "Indicate whether your Product should be set as \"staging\" or \"live\"",
-          "type": "`$STRING`"
+          "title": "Publish Status",
+          "type": "`$STRING`",
+          "short": "Indicate whether your Product should be set as \"staging\" or \"live\""
         },
         {
           "name": "sku",
+          "title": "Sku",
+          "type": "`$STRING`",
           "op": {
             "update": {
               "req": true,
               "type": "`$OBJECT`"
             }
           },
-          "short": "A unique identifier for the SKU",
-          "type": "`$STRING`"
+          "short": "A unique identifier for the SKU"
         },
         {
           "name": "skuproperties",
-          "short": "The properties of the SKU",
-          "type": "`$ARRAY`"
+          "title": "Skuproperties",
+          "type": "`$ARRAY`",
+          "short": "The properties of the SKU"
         },
         {
           "name": "skus",
+          "title": "Skus",
+          "type": "`$ARRAY`",
           "req": true,
-          "short": "An array of the SKU data your are adding",
-          "type": "`$ARRAY`"
+          "short": "An array of the SKU data your are adding"
         },
         {
           "name": "skuvalues",
-          "short": "A mapping between SKU properties and their values, represented as key-value pairs.",
-          "type": "`$OBJECT`"
+          "title": "Skuvalues",
+          "type": "`$OBJECT`",
+          "short": "A mapping between SKU properties and their values, represented as key-value pairs."
         },
         {
           "name": "slug",
+          "title": "Slug",
+          "type": "`$STRING`",
           "req": true,
-          "short": "URL structure of the Product in your site.",
-          "type": "`$STRING`"
+          "short": "URL structure of the Product in your site."
         }
       ],
       "id": {
@@ -8589,26 +8842,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "product_id",
-                    "orig": "product_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/products/{product_id}/skus",
@@ -8629,23 +8862,44 @@ class Config {
                   "lit": "skus"
                 }
               ],
-              "select": {
-                "exist": [
-                  "product_id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "products",
                 "{product_id}",
                 "skus"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "product_id",
+                    "orig": "product_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "product_id",
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -8654,42 +8908,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "5e8518516e147040726cc415",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "sku_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63fc8c9a982ac9b8b745",
-                    "kind": "param",
-                    "name": "product_id",
-                    "orig": "product_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/products/{product_id}/skus/{sku_id}",
-              "rename": {
-                "param": {
-                  "sku_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -8710,17 +8931,6 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "product_id",
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.fieldData`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
@@ -8728,7 +8938,51 @@ class Config {
                 "{product_id}",
                 "skus",
                 "{id}"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "sku_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.fieldData`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "sku_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "5e8518516e147040726cc415"
+                  },
+                  {
+                    "name": "product_id",
+                    "orig": "product_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63fc8c9a982ac9b8b745"
+                  },
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "product_id",
+                  "site_id"
+                ]
+              }
             }
           ]
         }
@@ -8736,8 +8990,8 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site",
-            "product"
+            "$.main.kit.entity.site",
+            "$.main.kit.entity.product"
           ]
         ]
       }
@@ -8745,23 +8999,26 @@ class Config {
     "setting": {
       "fields": [
         {
-          "format": "date-time",
           "name": "createdOn",
-          "readOnly": true,
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "Date that the Site was created on",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "defaultCurrency",
-          "short": "The three-letter ISO currency code for the Site",
-          "type": "`$STRING`"
+          "title": "Default Currency",
+          "type": "`$STRING`",
+          "short": "The three-letter ISO currency code for the Site"
         },
         {
-          "format": "objectid",
           "name": "siteId",
-          "readOnly": true,
+          "title": "Site Id",
+          "type": "`$STRING`",
           "short": "The identifier of the Site",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         }
       ],
       "name": "setting",
@@ -8771,18 +9028,6 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/ecommerce/settings",
@@ -8800,21 +9045,34 @@ class Config {
                   "lit": "settings"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "ecommerce",
                 "settings"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         }
@@ -8822,7 +9080,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -8830,112 +9088,130 @@ class Config {
     "site": {
       "fields": [
         {
-          "format": "date-time",
           "name": "createdOn",
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "Date the Site was created",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "customDomains",
+          "title": "Custom Domains",
           "type": "`$ARRAY`"
         },
         {
           "name": "dataCollectionEnabled",
-          "short": "Indicates if data collection is enabled for the site.",
-          "type": "`$BOOLEAN`"
+          "title": "Data Collection Enabled",
+          "type": "`$BOOLEAN`",
+          "short": "Indicates if data collection is enabled for the site."
         },
         {
           "name": "dataCollectionType",
-          "short": "The type of data collection enabled for the site.",
-          "type": "`$STRING`"
+          "title": "Data Collection Type",
+          "type": "`$STRING`",
+          "short": "The type of data collection enabled for the site."
         },
         {
           "name": "displayName",
-          "short": "Name given to Site",
-          "type": "`$STRING`"
+          "title": "Display Name",
+          "type": "`$STRING`",
+          "short": "Name given to Site"
         },
         {
           "name": "fromUrl",
-          "short": "The source URL path that will be redirected.",
-          "type": "`$STRING`"
+          "title": "From Url",
+          "type": "`$STRING`",
+          "short": "The source URL path that will be redirected."
         },
         {
-          "format": "objectid",
           "name": "id",
+          "title": "Id",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$STRING`"
             }
           },
-          "readOnly": true,
-          "req": true,
           "short": "Unique identifier for the Site",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
-          "format": "date-time",
           "name": "lastPublished",
+          "title": "Last Published",
+          "type": "`$STRING`",
           "short": "Date the Site was last published",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
-          "format": "date-time",
           "name": "lastUpdated",
+          "title": "Last Updated",
+          "type": "`$STRING`",
           "short": "Date the Site was last updated",
-          "type": "`$STRING`"
+          "format": "date-time"
         },
         {
           "name": "locales",
+          "title": "Locales",
           "type": "`$OBJECT`"
         },
         {
           "name": "name",
+          "title": "Name",
+          "type": "`$STRING`",
+          "req": true,
           "op": {
             "update": {
               "type": "`$STRING`"
             }
           },
-          "req": true,
-          "short": "The name of the site",
-          "type": "`$STRING`"
+          "short": "The name of the site"
         },
         {
-          "format": "objectid",
           "name": "parentFolderId",
+          "title": "Parent Folder Id",
+          "type": "`$STRING`",
           "short": "The ID of the parent folder the Site exists in",
-          "type": "`$STRING`"
+          "format": "objectid"
         },
         {
-          "format": "uri",
           "name": "previewUrl",
+          "title": "Preview Url",
+          "type": "`$STRING`",
           "short": "URL of a generated image for the given Site",
-          "type": "`$STRING`"
+          "format": "uri"
         },
         {
           "name": "shortName",
-          "short": "Slugified version of name",
-          "type": "`$STRING`"
+          "title": "Short Name",
+          "type": "`$STRING`",
+          "short": "Slugified version of name"
         },
         {
           "name": "templateName",
-          "short": "The workspace or marketplace template to use",
-          "type": "`$STRING`"
+          "title": "Template Name",
+          "type": "`$STRING`",
+          "short": "The workspace or marketplace template to use"
         },
         {
           "name": "timeZone",
-          "short": "Site timezone set under Site Settings",
-          "type": "`$STRING`"
+          "title": "Time Zone",
+          "type": "`$STRING`",
+          "short": "Site timezone set under Site Settings"
         },
         {
           "name": "toUrl",
-          "short": "The target URL path where the user or client will be redirected.",
-          "type": "`$STRING`"
+          "title": "To Url",
+          "type": "`$STRING`",
+          "short": "The target URL path where the user or client will be redirected."
         },
         {
-          "format": "objectid",
           "name": "workspaceId",
+          "title": "Workspace Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for the Workspace",
-          "type": "`$STRING`"
+          "format": "objectid"
         }
       ],
       "id": {
@@ -8949,26 +9225,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/publish",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -8980,43 +9239,43 @@ class Config {
                   "lit": "publish"
                 }
               ],
-              "select": {
-                "$action": "publish",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "publish"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "POST",
-              "orig": "/sites/{site_id}/redirects",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "publish",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "POST",
+              "orig": "/sites/{site_id}/redirects",
               "segments": [
                 {
                   "lit": "sites"
@@ -9028,35 +9287,40 @@ class Config {
                   "lit": "redirects"
                 }
               ],
-              "select": {
-                "$action": "redirect",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "sites",
+                "{id}",
+                "redirects"
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{id}",
-                "redirects"
-              ]
-            },
-            {
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
                     "kind": "param",
-                    "name": "workspace_id",
-                    "orig": "workspace_id",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "$action": "redirect",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "POST",
               "orig": "/workspaces/{workspace_id}/sites",
@@ -9071,20 +9335,33 @@ class Config {
                   "lit": "sites"
                 }
               ],
-              "select": {
-                "exist": [
-                  "workspace_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "workspaces",
                 "{workspace_id}",
                 "sites"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "workspace_id",
+                    "orig": "workspace_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "workspace_id"
+                ]
+              }
             }
           ]
         },
@@ -9093,26 +9370,9 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/custom_domains",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -9124,43 +9384,43 @@ class Config {
                   "lit": "custom_domains"
                 }
               ],
-              "select": {
-                "$action": "custom_domain",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.customDomains`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "custom_domains"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "GET",
-              "orig": "/sites/{site_id}/integrations/google_tags",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.customDomains`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "custom_domain",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/sites/{site_id}/integrations/google_tags",
               "segments": [
                 {
                   "lit": "sites"
@@ -9175,44 +9435,44 @@ class Config {
                   "lit": "google_tags"
                 }
               ],
-              "select": {
-                "$action": "integration_google_tag",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.googleTagIds`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "integrations",
                 "google_tags"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "GET",
-              "orig": "/sites/{site_id}/redirects",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.googleTagIds`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "integration_google_tag",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/sites/{site_id}/redirects",
               "segments": [
                 {
                   "lit": "sites"
@@ -9224,43 +9484,43 @@ class Config {
                   "lit": "redirects"
                 }
               ],
-              "select": {
-                "$action": "redirect",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "redirects"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "GET",
-              "orig": "/sites/{site_id}/robots_txt",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "redirect",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/sites/{site_id}/robots_txt",
               "segments": [
                 {
                   "lit": "sites"
@@ -9272,24 +9532,40 @@ class Config {
                   "lit": "robots_txt"
                 }
               ],
-              "select": {
-                "$action": "robots_txt",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "sites",
+                "{id}",
+                "robots_txt"
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body.rules`"
               },
-              "parts": [
-                "sites",
-                "{id}",
-                "robots_txt"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "robots_txt",
+                "exist": [
+                  "id"
+                ]
+              }
             },
             {
-              "args": {},
               "kind": "http",
               "method": "GET",
               "orig": "/sites",
@@ -9298,14 +9574,16 @@ class Config {
                   "lit": "sites"
                 }
               ],
-              "select": {},
+              "parts": [
+                "sites"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body.sites`"
               },
-              "parts": [
-                "sites"
-              ]
+              "args": {},
+              "select": {}
             }
           ]
         },
@@ -9314,26 +9592,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -9342,41 +9603,41 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "GET",
-              "orig": "/sites/{site_id}/plan",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/sites/{site_id}/plan",
               "segments": [
                 {
                   "lit": "sites"
@@ -9388,21 +9649,38 @@ class Config {
                   "lit": "plan"
                 }
               ],
-              "select": {
-                "$action": "plan",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "sites",
+                "{id}",
+                "plan"
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{id}",
-                "plan"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "plan",
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -9411,34 +9689,9 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "66c4cb9a20cac35ed19500e6",
-                    "kind": "param",
-                    "name": "redirect_id",
-                    "orig": "redirect_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/sites/{site_id}/redirects/{redirect_id}",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -9453,52 +9706,52 @@ class Config {
                   "var": "redirect_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "redirect_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "redirects",
                 "{redirect_id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "G-XXXXXXXXXX",
-                    "kind": "param",
-                    "name": "tag_id",
-                    "orig": "tag_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "DELETE",
-              "orig": "/sites/{site_id}/integrations/google_tags/{tag_id}",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "redirect_id",
+                    "orig": "redirect_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "66c4cb9a20cac35ed19500e6"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "redirect_id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "DELETE",
+              "orig": "/sites/{site_id}/integrations/google_tags/{tag_id}",
               "segments": [
                 {
                   "lit": "sites"
@@ -9516,45 +9769,53 @@ class Config {
                   "var": "tag_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "tag_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "integrations",
                 "google_tags",
                 "{tag_id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "DELETE",
-              "orig": "/sites/{site_id}",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "tag_id",
+                    "orig": "tag_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "G-XXXXXXXXXX"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "tag_id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "DELETE",
+              "orig": "/sites/{site_id}",
               "segments": [
                 {
                   "lit": "sites"
@@ -9563,41 +9824,41 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "DELETE",
-              "orig": "/sites/{site_id}/integrations/google_tags",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "DELETE",
+              "orig": "/sites/{site_id}/integrations/google_tags",
               "segments": [
                 {
                   "lit": "sites"
@@ -9612,44 +9873,44 @@ class Config {
                   "lit": "google_tags"
                 }
               ],
-              "select": {
-                "$action": "integration_google_tag",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "integrations",
                 "google_tags"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "DELETE",
-              "orig": "/sites/{site_id}/robots_txt",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "integration_google_tag",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "DELETE",
+              "orig": "/sites/{site_id}/robots_txt",
               "segments": [
                 {
                   "lit": "sites"
@@ -9661,43 +9922,43 @@ class Config {
                   "lit": "robots_txt"
                 }
               ],
-              "select": {
-                "$action": "robots_txt",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "robots_txt"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "DELETE",
-              "orig": "/sites/{site_id}/well_known",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "robots_txt",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "DELETE",
+              "orig": "/sites/{site_id}/well_known",
               "segments": [
                 {
                   "lit": "sites"
@@ -9709,21 +9970,38 @@ class Config {
                   "lit": "well_known"
                 }
               ],
-              "select": {
-                "$action": "well_known",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "sites",
+                "{id}",
+                "well_known"
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{id}",
-                "well_known"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "well_known",
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -9732,34 +10010,9 @@ class Config {
           "name": "update",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "66c4cb9a20cac35ed19500e6",
-                    "kind": "param",
-                    "name": "redirect_id",
-                    "orig": "redirect_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/redirects/{redirect_id}",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -9774,44 +10027,52 @@ class Config {
                   "var": "redirect_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id",
-                  "redirect_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "redirects",
                 "{redirect_id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "PATCH",
-              "orig": "/sites/{site_id}",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  },
+                  {
+                    "name": "redirect_id",
+                    "orig": "redirect_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "66c4cb9a20cac35ed19500e6"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id",
+                  "redirect_id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "PATCH",
+              "orig": "/sites/{site_id}",
               "segments": [
                 {
                   "lit": "sites"
@@ -9820,41 +10081,41 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "PATCH",
-              "orig": "/sites/{site_id}/integrations/google_tags",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "PATCH",
+              "orig": "/sites/{site_id}/integrations/google_tags",
               "segments": [
                 {
                   "lit": "sites"
@@ -9869,44 +10130,44 @@ class Config {
                   "lit": "google_tags"
                 }
               ],
-              "select": {
-                "$action": "integration_google_tag",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "integrations",
                 "google_tags"
-              ]
-            },
-            {
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "id",
                     "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "$action": "integration_google_tag",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "PATCH",
               "orig": "/sites/{site_id}/robots_txt",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -9918,43 +10179,43 @@ class Config {
                   "lit": "robots_txt"
                 }
               ],
-              "select": {
-                "$action": "robots_txt",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "sites",
+                "{id}",
+                "robots_txt"
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{id}",
-                "robots_txt"
-              ]
-            },
-            {
               "args": {
                 "params": [
                   {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
                     "name": "id",
                     "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
                     "reqd": true,
-                    "type": "`$STRING`"
+                    "example": "580e63e98c9a982ac9b8b741"
                   }
                 ]
               },
+              "select": {
+                "$action": "robots_txt",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
               "kind": "http",
               "method": "PUT",
               "orig": "/sites/{site_id}/robots_txt",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -9966,43 +10227,43 @@ class Config {
                   "lit": "robots_txt"
                 }
               ],
-              "select": {
-                "$action": "robots_txt",
-                "exist": [
-                  "id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{id}",
                 "robots_txt"
-              ]
-            },
-            {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
-              "kind": "http",
-              "method": "PUT",
-              "orig": "/sites/{site_id}/well_known",
+              ],
               "rename": {
                 "param": {
                   "site_id": "id"
                 }
               },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "robots_txt",
+                "exist": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "kind": "http",
+              "method": "PUT",
+              "orig": "/sites/{site_id}/well_known",
               "segments": [
                 {
                   "lit": "sites"
@@ -10014,43 +10275,51 @@ class Config {
                   "lit": "well_known"
                 }
               ],
-              "select": {
-                "$action": "well_known",
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "sites",
+                "{id}",
+                "well_known"
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "sites",
-                "{id}",
-                "well_known"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "well_known",
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         }
       },
       "relations": {
-        "ancestors": [
-          [
-            "google_tag"
-          ],
-          [
-            "redirect"
-          ],
-          [
-            "workspace"
-          ]
-        ]
+        "ancestors": []
       }
     },
     "site_activity": {
       "fields": [
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         }
       ],
@@ -10065,42 +10334,9 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/activity_logs",
-              "rename": {
-                "param": {
-                  "site_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "sites"
@@ -10112,6 +10348,48 @@ class Config {
                   "lit": "activity_logs"
                 }
               ],
+              "parts": [
+                "sites",
+                "{id}",
+                "activity_logs"
+              ],
+              "rename": {
+                "param": {
+                  "site_id": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  }
+                ]
+              },
               "select": {
                 "$action": "activity_logs",
                 "exist": [
@@ -10119,16 +10397,7 @@ class Config {
                   "limit",
                   "offset"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "sites",
-                "{id}",
-                "activity_logs"
-              ]
+              }
             }
           ]
         }
@@ -10140,59 +10409,68 @@ class Config {
     "webhook": {
       "fields": [
         {
-          "format": "date-time",
           "name": "createdOn",
-          "readOnly": true,
+          "title": "Created On",
+          "type": "`$STRING`",
           "short": "Date the Webhook registration was created",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "filter",
-          "short": "Only supported for the `form_submission` trigger type.",
-          "type": "`$OBJECT`"
+          "title": "Filter",
+          "type": "`$OBJECT`",
+          "short": "Only supported for the `form_submission` trigger type."
         },
         {
-          "format": "objectid",
           "name": "id",
-          "readOnly": true,
+          "title": "Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for the Webhook registration",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
-          "format": "date-time",
           "name": "lastTriggered",
-          "readOnly": true,
+          "title": "Last Triggered",
+          "type": "`$STRING`",
           "short": "Date the Webhook instance was last triggered",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "date-time"
         },
         {
           "name": "name",
-          "short": "The name of the form you'd like to recieve notifications for.",
-          "type": "`$STRING`"
+          "title": "Name",
+          "type": "`$STRING`",
+          "short": "The name of the form you'd like to recieve notifications for."
         },
         {
-          "format": "objectid",
           "name": "siteId",
-          "readOnly": true,
+          "title": "Site Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for the Site the Webhook is registered in",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         },
         {
           "name": "triggerType",
-          "short": "The type of event that triggered the request.",
-          "type": "`$STRING`"
+          "title": "Trigger Type",
+          "type": "`$STRING`",
+          "short": "The type of event that triggered the request."
         },
         {
           "name": "url",
-          "short": "URL to send the Webhook payload to",
-          "type": "`$STRING`"
+          "title": "Url",
+          "type": "`$STRING`",
+          "short": "URL to send the Webhook payload to"
         },
         {
-          "format": "objectid",
           "name": "workspaceId",
-          "readOnly": true,
+          "title": "Workspace Id",
+          "type": "`$STRING`",
           "short": "Unique identifier for the Workspace the Webhook is registered in",
-          "type": "`$STRING`"
+          "readOnly": true,
+          "format": "objectid"
         }
       ],
       "id": {
@@ -10206,18 +10484,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/sites/{site_id}/webhooks",
@@ -10232,20 +10498,33 @@ class Config {
                   "lit": "webhooks"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.filter`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "webhooks"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.filter`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -10254,18 +10533,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e63e98c9a982ac9b8b741",
-                    "kind": "param",
-                    "name": "site_id",
-                    "orig": "site_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/sites/{site_id}/webhooks",
@@ -10280,20 +10547,33 @@ class Config {
                   "lit": "webhooks"
                 }
               ],
-              "select": {
-                "exist": [
-                  "site_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "sites",
                 "{site_id}",
                 "webhooks"
-              ]
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "site_id",
+                    "orig": "site_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e63e98c9a982ac9b8b741"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "site_id"
+                ]
+              }
             }
           ]
         },
@@ -10302,26 +10582,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "webhook_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/webhooks/{webhook_id}",
-              "rename": {
-                "param": {
-                  "webhook_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "webhooks"
@@ -10330,19 +10593,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "webhooks",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "webhook_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body.filter`"
               },
-              "parts": [
-                "webhooks",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "webhook_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         },
@@ -10351,26 +10631,9 @@ class Config {
           "name": "remove",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "580e64008c9a982ac9b8b754",
-                    "kind": "param",
-                    "name": "id",
-                    "orig": "webhook_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "DELETE",
               "orig": "/webhooks/{webhook_id}",
-              "rename": {
-                "param": {
-                  "webhook_id": "id"
-                }
-              },
               "segments": [
                 {
                   "lit": "webhooks"
@@ -10379,19 +10642,36 @@ class Config {
                   "var": "id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "id"
-                ]
+              "parts": [
+                "webhooks",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "webhook_id": "id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "webhooks",
-                "{id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "webhook_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "580e64008c9a982ac9b8b754"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              }
             }
           ]
         }
@@ -10399,7 +10679,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "site"
+            "$.main.kit.entity.site"
           ]
         ]
       }
@@ -10408,15 +10688,18 @@ class Config {
       "fields": [
         {
           "name": "actor",
+          "title": "Actor",
           "type": "`$OBJECT`"
         },
         {
-          "format": "date-time",
           "name": "timestamp",
-          "type": "`$STRING`"
+          "title": "Timestamp",
+          "type": "`$STRING`",
+          "format": "date-time"
         },
         {
           "name": "workspace",
+          "title": "Workspace",
           "type": "`$OBJECT`"
         }
       ],
@@ -10427,61 +10710,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "example": "hitchhikers-workspace",
-                    "kind": "param",
-                    "name": "workspace_id_or_slug",
-                    "orig": "workspace_id_or_slug",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ],
-                "query": [
-                  {
-                    "example": "user_access",
-                    "kind": "query",
-                    "name": "event_type",
-                    "orig": "event_type",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2025-06-22T16:00:31Z",
-                    "kind": "query",
-                    "name": "from",
-                    "orig": "from",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": 100,
-                    "kind": "query",
-                    "name": "limit",
-                    "orig": "limit",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "example": 0,
-                    "kind": "query",
-                    "name": "offset",
-                    "orig": "offset",
-                    "type": "`$INTEGER`"
-                  },
-                  {
-                    "kind": "query",
-                    "name": "sort_order",
-                    "orig": "sort_order",
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "example": "2025-07-22T16:00:31Z",
-                    "kind": "query",
-                    "name": "to",
-                    "orig": "to",
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/workspaces/{workspace_id_or_slug}/audit_logs",
@@ -10496,6 +10724,71 @@ class Config {
                   "lit": "audit_logs"
                 }
               ],
+              "parts": [
+                "workspaces",
+                "{workspace_id_or_slug}",
+                "audit_logs"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "workspace_id_or_slug",
+                    "orig": "workspace_id_or_slug",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "hitchhikers-workspace"
+                  }
+                ],
+                "query": [
+                  {
+                    "name": "event_type",
+                    "orig": "event_type",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "user_access"
+                  },
+                  {
+                    "name": "from",
+                    "orig": "from",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "2025-06-22T16:00:31Z"
+                  },
+                  {
+                    "name": "limit",
+                    "orig": "limit",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 100
+                  },
+                  {
+                    "name": "offset",
+                    "orig": "offset",
+                    "type": "`$INTEGER`",
+                    "kind": "query",
+                    "example": 0
+                  },
+                  {
+                    "name": "sort_order",
+                    "orig": "sort_order",
+                    "type": "`$STRING`",
+                    "kind": "query"
+                  },
+                  {
+                    "name": "to",
+                    "orig": "to",
+                    "type": "`$STRING`",
+                    "kind": "query",
+                    "example": "2025-07-22T16:00:31Z"
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "event_type",
@@ -10506,26 +10799,13 @@ class Config {
                   "to",
                   "workspace_id_or_slug"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "parts": [
-                "workspaces",
-                "{workspace_id_or_slug}",
-                "audit_logs"
-              ]
+              }
             }
           ]
         }
       },
       "relations": {
-        "ancestors": [
-          [
-            "workspace"
-          ]
-        ]
+        "ancestors": []
       }
     }
   }

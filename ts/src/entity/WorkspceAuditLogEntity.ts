@@ -19,7 +19,6 @@ import type {
   WorkspceAuditLogListMatch,
 } from '../WebflowTypes'
 
-// TODO: needs Entity superclass
 class WorkspceAuditLogEntity extends WebflowEntityBase<WorkspceAuditLog> {
 
   constructor(client: WebflowSDK, entopts: any) {

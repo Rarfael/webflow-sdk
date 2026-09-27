@@ -1,7 +1,7 @@
 // Typed models for the Webflow SDK.
 //
-// GENERATED from the API model: main.kit.entity.<e>.fields[] and per-op
-// params (op.<name>.points[].args.params[]). Field/param types come from the
+// GENERATED from the API model: main.kit.entity.<e>.fields{} and per-op
+// params (op.<name>.points[].g.params[]). Field/param types come from the
 // canonical type sentinels via @voxgig/sdkgen canonToType (source of truth:
 // @voxgig/apidef VALID_CANON). Do not edit by hand.
 package entity
@@ -14,23 +14,6 @@ import (
 
 // Analyze is the typed data model for the analyze entity.
 type Analyze struct {
-	AttributeKey string `json:"attributeKey"`
-	AverageSeconds float64 `json:"averageSeconds"`
-	CmsContext *[]any `json:"cmsContext,omitempty"`
-	CollectionId *string `json:"collectionId,omitempty"`
-	ComponentContext *[]any `json:"componentContext,omitempty"`
-	Count int `json:"count"`
-	EventId string `json:"eventId"`
-	ItemSlug *string `json:"itemSlug,omitempty"`
-	Name string `json:"name"`
-	PageId string `json:"pageId"`
-	PageName *string `json:"pageName,omitempty"`
-	PageviewCount int `json:"pageviewCount"`
-	SessionCount int `json:"sessionCount"`
-	Timeseries *[]any `json:"timeseries,omitempty"`
-	Timestamp string `json:"timestamp"`
-	Title string `json:"title"`
-	UserCount int `json:"userCount"`
 }
 
 // AnalyzeListMatch is the typed request payload for Analyze.ListTyped.
@@ -58,32 +41,6 @@ type AnalyzeListMatch struct {
 
 // Asset is the typed data model for the asset entity.
 type Asset struct {
-	CacheControl *string `json:"CacheControl,omitempty"`
-	Policy *string `json:"Policy,omitempty"`
-	XAmzAlgorithm *string `json:"XAmzAlgorithm,omitempty"`
-	XAmzCredential *string `json:"XAmzCredential,omitempty"`
-	XAmzDate *string `json:"XAmzDate,omitempty"`
-	XAmzSignature *string `json:"XAmzSignature,omitempty"`
-	Acl *string `json:"acl,omitempty"`
-	AltText string `json:"altText"`
-	Bucket *string `json:"bucket,omitempty"`
-	ContentType string `json:"contentType"`
-	Contenttype *string `json:"contenttype,omitempty"`
-	CreatedOn string `json:"createdOn"`
-	DisplayName string `json:"displayName"`
-	FileHash string `json:"fileHash"`
-	FileName string `json:"fileName"`
-	FolderId *string `json:"folderId,omitempty"`
-	HostedUrl string `json:"hostedUrl"`
-	Id string `json:"id"`
-	Key *string `json:"key,omitempty"`
-	LastUpdated string `json:"lastUpdated"`
-	OriginalFileName string `json:"originalFileName"`
-	ParentFolder *string `json:"parentFolder,omitempty"`
-	SiteId string `json:"siteId"`
-	Size int `json:"size"`
-	SuccessActionStatus *string `json:"success_action_status,omitempty"`
-	Variants []any `json:"variants"`
 }
 
 // AssetLoadMatch is the typed request payload for Asset.LoadTyped.
@@ -170,13 +127,6 @@ type AssetRemoveMatch struct {
 
 // AssetFolder is the typed data model for the asset_folder entity.
 type AssetFolder struct {
-	Assets *[]any `json:"assets,omitempty"`
-	CreatedOn *string `json:"createdOn,omitempty"`
-	DisplayName *string `json:"displayName,omitempty"`
-	Id *string `json:"id,omitempty"`
-	LastUpdated *string `json:"lastUpdated,omitempty"`
-	ParentFolder *string `json:"parentFolder,omitempty"`
-	SiteId *string `json:"siteId,omitempty"`
 }
 
 // AssetFolderLoadMatch is the typed request payload for AssetFolder.LoadTyped.
@@ -203,17 +153,6 @@ type AssetFolderCreateData struct {
 
 // Collection is the typed data model for the collection entity.
 type Collection struct {
-	AdditionalProperties *any `json:"additionalProperties,omitempty"`
-	CreatedOn *string `json:"createdOn,omitempty"`
-	DisplayName string `json:"displayName"`
-	FieldGroups *[]any `json:"fieldGroups,omitempty"`
-	Fields []any `json:"fields"`
-	HelpText *string `json:"helpText,omitempty"`
-	Id string `json:"id"`
-	IsRequired *bool `json:"isRequired,omitempty"`
-	LastUpdated *string `json:"lastUpdated,omitempty"`
-	SingularName string `json:"singularName"`
-	Slug *string `json:"slug,omitempty"`
 }
 
 // CollectionLoadMatch is the typed request payload for Collection.LoadTyped.
@@ -266,20 +205,6 @@ type CollectionRemoveMatch struct {
 
 // Comment is the typed data model for the comment entity.
 type Comment struct {
-	Author map[string]any `json:"author"`
-	Breakpoint string `json:"breakpoint"`
-	Content string `json:"content"`
-	CreatedOn string `json:"createdOn"`
-	Id string `json:"id"`
-	IsResolved bool `json:"isResolved"`
-	ItemId string `json:"itemId"`
-	LastUpdated string `json:"lastUpdated"`
-	LocaleId string `json:"localeId"`
-	MentionedUsers []any `json:"mentionedUsers"`
-	PageId string `json:"pageId"`
-	Resolved bool `json:"resolved"`
-	SiteId string `json:"siteId"`
-	Url string `json:"url"`
 }
 
 // CommentLoadMatch is the typed request payload for Comment.LoadTyped.
@@ -343,11 +268,6 @@ type CommentUpdateData struct {
 
 // Component is the typed data model for the component entity.
 type Component struct {
-	Description *string `json:"description,omitempty"`
-	Group *string `json:"group,omitempty"`
-	Id string `json:"id"`
-	Name *string `json:"name,omitempty"`
-	Readonly *bool `json:"readonly,omitempty"`
 }
 
 // ComponentListMatch is the typed request payload for Component.ListTyped.
@@ -372,18 +292,6 @@ type ComponentCreateData struct {
 
 // CustomCode is the typed data model for the custom_code entity.
 type CustomCode struct {
-	Attributes *map[string]any `json:"attributes,omitempty"`
-	CanCopy *bool `json:"canCopy,omitempty"`
-	CreatedOn *string `json:"createdOn,omitempty"`
-	DisplayName string `json:"displayName"`
-	HostedLocation string `json:"hostedLocation"`
-	Id string `json:"id"`
-	IntegrityHash string `json:"integrityHash"`
-	LastUpdated *string `json:"lastUpdated,omitempty"`
-	Location string `json:"location"`
-	Scripts *[]any `json:"scripts,omitempty"`
-	SourceCode string `json:"sourceCode"`
-	Version string `json:"version"`
 }
 
 // CustomCodeListMatch is the typed request payload for CustomCode.ListTyped.
@@ -432,16 +340,6 @@ type CustomCodeRemoveMatch struct {
 
 // CustomFont is the typed data model for the custom_font entity.
 type CustomFont struct {
-	Axes []any `json:"axes"`
-	FileHash string `json:"fileHash"`
-	FileName string `json:"fileName"`
-	FontDisplay string `json:"fontDisplay"`
-	FontFamily string `json:"fontFamily"`
-	Format string `json:"format"`
-	HostedUrl string `json:"hostedUrl"`
-	Id string `json:"id"`
-	Italic bool `json:"italic"`
-	Weight int `json:"weight"`
 }
 
 // CustomFontLoadMatch is the typed request payload for CustomFont.LoadTyped.
@@ -495,23 +393,6 @@ type CustomFontRemoveMatch struct {
 
 // Form is the typed data model for the form entity.
 type Form struct {
-	CreatedOn *string `json:"createdOn,omitempty"`
-	DateSubmitted *string `json:"dateSubmitted,omitempty"`
-	DisplayName *string `json:"displayName,omitempty"`
-	Fields *map[string]any `json:"fields,omitempty"`
-	FormElementId *string `json:"formElementId,omitempty"`
-	FormId *string `json:"formId,omitempty"`
-	FormResponse *map[string]any `json:"formResponse,omitempty"`
-	FormSubmissionData *map[string]any `json:"formSubmissionData,omitempty"`
-	Id *string `json:"id,omitempty"`
-	LastUpdated *string `json:"lastUpdated,omitempty"`
-	LocaleId *string `json:"localeId,omitempty"`
-	PageId *string `json:"pageId,omitempty"`
-	PageName *string `json:"pageName,omitempty"`
-	ResponseSettings *map[string]any `json:"responseSettings,omitempty"`
-	SiteDomainId *string `json:"siteDomainId,omitempty"`
-	SiteId *string `json:"siteId,omitempty"`
-	WorkspaceId *string `json:"workspaceId,omitempty"`
 }
 
 // FormLoadMatch is the typed request payload for Form.LoadTyped.
@@ -558,10 +439,6 @@ type FormRemoveMatch struct {
 
 // Inventory is the typed data model for the inventory entity.
 type Inventory struct {
-	Id *string `json:"id,omitempty"`
-	InventoryType *string `json:"inventoryType,omitempty"`
-	Quantity *float64 `json:"quantity,omitempty"`
-	UpdateQuantity *float64 `json:"updateQuantity,omitempty"`
 }
 
 // InventoryLoadMatch is the typed request payload for Inventory.LoadTyped.
@@ -582,17 +459,6 @@ type InventoryUpdateData struct {
 
 // Item is the typed data model for the item entity.
 type Item struct {
-	CmsLocaleId *string `json:"cmsLocaleId,omitempty"`
-	CreatedOn *string `json:"createdOn,omitempty"`
-	FieldData *map[string]any `json:"fieldData,omitempty"`
-	Id *string `json:"id,omitempty"`
-	IsArchived *bool `json:"isArchived,omitempty"`
-	IsDraft *bool `json:"isDraft,omitempty"`
-	Items *[]any `json:"items,omitempty"`
-	LastPublished *string `json:"lastPublished,omitempty"`
-	LastUpdated *string `json:"lastUpdated,omitempty"`
-	Name string `json:"name"`
-	Slug string `json:"slug"`
 }
 
 // ItemLoadMatch is the typed request payload for Item.LoadTyped.
@@ -664,12 +530,6 @@ type ItemRemoveMatch struct {
 
 // Meta is the typed data model for the meta entity.
 type Meta struct {
-	Application *map[string]any `json:"application,omitempty"`
-	Authorization *map[string]any `json:"authorization,omitempty"`
-	Email *string `json:"email,omitempty"`
-	FirstName *string `json:"firstName,omitempty"`
-	Id *string `json:"id,omitempty"`
-	LastName *string `json:"lastName,omitempty"`
 }
 
 // MetaLoadMatch is the typed request payload for Meta.LoadTyped.
@@ -684,40 +544,6 @@ type MetaLoadMatch struct {
 
 // Order is the typed data model for the order entity.
 type Order struct {
-	AcceptedOn *string `json:"acceptedOn,omitempty"`
-	AllAddresses *[]any `json:"allAddresses,omitempty"`
-	ApplicationFee *any `json:"applicationFee,omitempty"`
-	BillingAddress *any `json:"billingAddress,omitempty"`
-	Comment *string `json:"comment,omitempty"`
-	CustomData *[]any `json:"customData,omitempty"`
-	CustomerInfo *any `json:"customerInfo,omitempty"`
-	CustomerPaid *any `json:"customerPaid,omitempty"`
-	DisputeLastStatus *string `json:"disputeLastStatus,omitempty"`
-	DisputeUpdatedOn *string `json:"disputeUpdatedOn,omitempty"`
-	DisputedOn *string `json:"disputedOn,omitempty"`
-	DownloadFiles *[]any `json:"downloadFiles,omitempty"`
-	FulfilledOn *string `json:"fulfilledOn,omitempty"`
-	HasDownloads *bool `json:"hasDownloads,omitempty"`
-	Id *string `json:"id,omitempty"`
-	IsCustomerDeleted *bool `json:"isCustomerDeleted,omitempty"`
-	IsShippingRequired *bool `json:"isShippingRequired,omitempty"`
-	Metadata *map[string]any `json:"metadata,omitempty"`
-	NetAmount *any `json:"netAmount,omitempty"`
-	OrderComment *string `json:"orderComment,omitempty"`
-	OrderId *string `json:"orderId,omitempty"`
-	PaymentProcessor *string `json:"paymentProcessor,omitempty"`
-	PaypalDetails *map[string]any `json:"paypalDetails,omitempty"`
-	PurchasedItems *[]any `json:"purchasedItems,omitempty"`
-	PurchasedItemsCount *float64 `json:"purchasedItemsCount,omitempty"`
-	RefundedOn *string `json:"refundedOn,omitempty"`
-	ShippingAddress *any `json:"shippingAddress,omitempty"`
-	ShippingProvider *string `json:"shippingProvider,omitempty"`
-	ShippingTracking *string `json:"shippingTracking,omitempty"`
-	ShippingTrackingURL *string `json:"shippingTrackingURL,omitempty"`
-	Status *string `json:"status,omitempty"`
-	StripeCard *any `json:"stripeCard,omitempty"`
-	StripeDetails *any `json:"stripeDetails,omitempty"`
-	Totals *any `json:"totals,omitempty"`
 }
 
 // OrderLoadMatch is the typed request payload for Order.LoadTyped.
@@ -814,23 +640,6 @@ type OrderUpdateData struct {
 
 // Page is the typed data model for the page entity.
 type Page struct {
-	Archived *bool `json:"archived,omitempty"`
-	BranchId *string `json:"branchId,omitempty"`
-	CanBranch *bool `json:"canBranch,omitempty"`
-	CollectionId *string `json:"collectionId,omitempty"`
-	CreatedOn *string `json:"createdOn,omitempty"`
-	Draft *bool `json:"draft,omitempty"`
-	Id string `json:"id"`
-	IsBranch *bool `json:"isBranch,omitempty"`
-	LastUpdated *string `json:"lastUpdated,omitempty"`
-	LocaleId *string `json:"localeId,omitempty"`
-	OpenGraph *map[string]any `json:"openGraph,omitempty"`
-	ParentId *string `json:"parentId,omitempty"`
-	PublishedPath *string `json:"publishedPath,omitempty"`
-	Seo *map[string]any `json:"seo,omitempty"`
-	SiteId *string `json:"siteId,omitempty"`
-	Slug *string `json:"slug,omitempty"`
-	Title *string `json:"title,omitempty"`
 }
 
 // PageLoadMatch is the typed request payload for Page.LoadTyped.
@@ -899,20 +708,6 @@ type PageRemoveMatch struct {
 
 // Product is the typed data model for the product entity.
 type Product struct {
-	Category *[]any `json:"category,omitempty"`
-	Defaultsku *string `json:"defaultsku,omitempty"`
-	Description *string `json:"description,omitempty"`
-	Ecproducttype *string `json:"ecproducttype,omitempty"`
-	Id *string `json:"id,omitempty"`
-	Name *string `json:"name,omitempty"`
-	Product *map[string]any `json:"product,omitempty"`
-	PublishStatus *string `json:"publishStatus,omitempty"`
-	Shippable *bool `json:"shippable,omitempty"`
-	Sku map[string]any `json:"sku"`
-	Skuproperties *[]any `json:"skuproperties,omitempty"`
-	Skus *[]any `json:"skus,omitempty"`
-	Slug *string `json:"slug,omitempty"`
-	Taxcategory *string `json:"taxcategory,omitempty"`
 }
 
 // ProductLoadMatch is the typed request payload for Product.LoadTyped.
@@ -968,19 +763,6 @@ type ProductUpdateData struct {
 
 // ProductsSkus is the typed data model for the products__skus entity.
 type ProductsSkus struct {
-	Compareatprice *map[string]any `json:"compareatprice,omitempty"`
-	Ecskubillingmethod *string `json:"ecskubillingmethod,omitempty"`
-	Ecskusubscriptionplan *map[string]any `json:"ecskusubscriptionplan,omitempty"`
-	Id *string `json:"id,omitempty"`
-	Mainimage *string `json:"mainimage,omitempty"`
-	Name string `json:"name"`
-	Price map[string]any `json:"price"`
-	PublishStatus *string `json:"publishStatus,omitempty"`
-	Sku *string `json:"sku,omitempty"`
-	Skuproperties *[]any `json:"skuproperties,omitempty"`
-	Skus []any `json:"skus"`
-	Skuvalues *map[string]any `json:"skuvalues,omitempty"`
-	Slug string `json:"slug"`
 }
 
 // ProductsSkusCreateData is the typed request payload for ProductsSkus.CreateTyped.
@@ -1023,9 +805,6 @@ type ProductsSkusUpdateData struct {
 
 // Setting is the typed data model for the setting entity.
 type Setting struct {
-	CreatedOn *string `json:"createdOn,omitempty"`
-	DefaultCurrency *string `json:"defaultCurrency,omitempty"`
-	SiteId *string `json:"siteId,omitempty"`
 }
 
 // SettingLoadMatch is the typed request payload for Setting.LoadTyped.
@@ -1035,24 +814,6 @@ type SettingLoadMatch struct {
 
 // Site is the typed data model for the site entity.
 type Site struct {
-	CreatedOn *string `json:"createdOn,omitempty"`
-	CustomDomains *[]any `json:"customDomains,omitempty"`
-	DataCollectionEnabled *bool `json:"dataCollectionEnabled,omitempty"`
-	DataCollectionType *string `json:"dataCollectionType,omitempty"`
-	DisplayName *string `json:"displayName,omitempty"`
-	FromUrl *string `json:"fromUrl,omitempty"`
-	Id string `json:"id"`
-	LastPublished *string `json:"lastPublished,omitempty"`
-	LastUpdated *string `json:"lastUpdated,omitempty"`
-	Locales *map[string]any `json:"locales,omitempty"`
-	Name string `json:"name"`
-	ParentFolderId *string `json:"parentFolderId,omitempty"`
-	PreviewUrl *string `json:"previewUrl,omitempty"`
-	ShortName *string `json:"shortName,omitempty"`
-	TemplateName *string `json:"templateName,omitempty"`
-	TimeZone *string `json:"timeZone,omitempty"`
-	ToUrl *string `json:"toUrl,omitempty"`
-	WorkspaceId *string `json:"workspaceId,omitempty"`
 }
 
 // SiteLoadMatch is the typed request payload for Site.LoadTyped.
@@ -1137,7 +898,6 @@ type SiteRemoveMatch struct {
 
 // SiteActivity is the typed data model for the site_activity entity.
 type SiteActivity struct {
-	Id *string `json:"id,omitempty"`
 }
 
 // SiteActivityListMatch is the typed request payload for SiteActivity.ListTyped.
@@ -1149,15 +909,6 @@ type SiteActivityListMatch struct {
 
 // Webhook is the typed data model for the webhook entity.
 type Webhook struct {
-	CreatedOn *string `json:"createdOn,omitempty"`
-	Filter *map[string]any `json:"filter,omitempty"`
-	Id *string `json:"id,omitempty"`
-	LastTriggered *string `json:"lastTriggered,omitempty"`
-	Name *string `json:"name,omitempty"`
-	SiteId *string `json:"siteId,omitempty"`
-	TriggerType *string `json:"triggerType,omitempty"`
-	Url *string `json:"url,omitempty"`
-	WorkspaceId *string `json:"workspaceId,omitempty"`
 }
 
 // WebhookLoadMatch is the typed request payload for Webhook.LoadTyped.
@@ -1191,9 +942,6 @@ type WebhookRemoveMatch struct {
 
 // WorkspceAuditLog is the typed data model for the workspce_audit_log entity.
 type WorkspceAuditLog struct {
-	Actor *map[string]any `json:"actor,omitempty"`
-	Timestamp *string `json:"timestamp,omitempty"`
-	Workspace *map[string]any `json:"workspace,omitempty"`
 }
 
 // WorkspceAuditLogListMatch is the typed request payload for WorkspceAuditLog.ListTyped.

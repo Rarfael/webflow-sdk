@@ -19,7 +19,6 @@ import type {
   AnalyzeListMatch,
 } from '../WebflowTypes'
 
-// TODO: needs Entity superclass
 class AnalyzeEntity extends WebflowEntityBase<Analyze> {
 
   constructor(client: WebflowSDK, entopts: any) {

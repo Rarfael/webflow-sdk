@@ -1,0 +1,60 @@
+# BasicAssetFolderFlow
+
+main: kit: flow: BasicAssetFolderFlow:
+{
+  entity: "asset_folder",
+  kind: "basic",
+  name: "BasicAssetFolderFlow",
+  step: [
+    {
+      i: {
+        ref: "asset_folder_ref01"
+      }
+
+      m: {
+        site_id: "site01"
+      }
+
+      o: "create"
+    }
+
+    {
+      m: {
+        site_id: "site01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "asset_folder_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "asset_folder_ref01",
+        srcdatavar: "asset_folder_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "asset_folder01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-asset_folder_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicAssetFolderFlow"
+}

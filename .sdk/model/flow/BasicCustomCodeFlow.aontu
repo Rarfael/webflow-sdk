@@ -1,0 +1,91 @@
+# BasicCustomCodeFlow
+
+main: kit: flow: BasicCustomCodeFlow:
+{
+  entity: "custom_code",
+  kind: "basic",
+  name: "BasicCustomCodeFlow",
+  step: [
+    {
+      i: {
+        ref: "custom_code_ref01"
+      }
+
+      m: {
+        page_id: "page01",
+        site_id: "site01"
+      }
+
+      o: "create"
+    }
+
+    {
+      m: {
+        site_id: "site01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "custom_code_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "custom_code_ref01",
+        srcdatavar: "custom_code_ref01_data",
+        suffix: "_up0",
+        textfield: "displayName"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-custom_code_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "custom_code_ref01",
+        suffix: "_rm0"
+      }
+
+      m: {
+        id: "custom_code01"
+      }
+
+      o: "remove"
+    }
+
+    {
+      i: {
+        suffix: "_rt0"
+      }
+
+      m: {
+        site_id: "site01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemNotExists",
+          def: {
+            ref: "custom_code_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicCustomCodeFlow"
+}

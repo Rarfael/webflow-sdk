@@ -1,0 +1,540 @@
+# Entity: collection
+
+main: kit: entity: collection: {
+
+  alias: field: {}
+
+  fields: {
+    additionalProperties: {
+      h: "Additional Properties"
+      n: "additionalProperties"
+      r: false
+      t: "`$ANY`"
+      union: {
+        branches: 5
+        count: 1
+        depth: 0
+      }
+    }
+    createdOn: {
+      fo: "date-time"
+      h: "Created On"
+      n: "createdOn"
+      r: false
+      ro: true
+      sh: "The date the collection was created"
+      t: "`$STRING`"
+    }
+    displayName: {
+      h: "Display Name"
+      n: "displayName"
+      op: {
+        list: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "Name given to the Collection"
+      t: "`$STRING`"
+    }
+    fieldGroups: {
+      h: "Field Groups"
+      n: "fieldGroups"
+      r: false
+      sh: "The list of field groups in the Collection"
+      t: "`$ARRAY`"
+    }
+    fields: {
+      h: "Fields"
+      n: "fields"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
+      r: true
+      sh: "The list of fields in the Collection"
+      t: "`$ARRAY`"
+      union: {
+        branches: 5
+        count: 1
+        depth: 5
+      }
+    }
+    helpText: {
+      h: "Help Text"
+      n: "helpText"
+      r: false
+      sh: "Additional text to help anyone filling out this field"
+      t: "`$STRING`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "Unique identifier for a Collection"
+      t: "`$STRING`"
+    }
+    isRequired: {
+      h: "Is Required"
+      n: "isRequired"
+      r: false
+      sh: "Define whether a field is required in a collection"
+      t: "`$BOOLEAN`"
+    }
+    lastUpdated: {
+      fo: "date-time"
+      h: "Last Updated"
+      n: "lastUpdated"
+      r: false
+      ro: true
+      sh: "The date the collection was last updated"
+      t: "`$STRING`"
+    }
+    singularName: {
+      h: "Singular Name"
+      n: "singularName"
+      op: {
+        list: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "The name of one Item in Collection (e.g."
+      t: "`$STRING`"
+    }
+    slug: {
+      h: "Slug"
+      n: "slug"
+      r: false
+      sh: "Slug of Collection in Site URL structure"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "collection"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /collections/{collection_id}/fields"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/collections/{collection_id}/fields"
+          q: {
+            "$action": "field"
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              collection_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "fields"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /sites/{site_id}/collections"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/collections"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "collections"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/collections"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/collections"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "collections"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.collections`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /collections/{collection_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/collections/{collection_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              collection_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /collections/{collection_id}/fields/{field_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "field_id"
+                or: "field_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/collections/{collection_id}/fields/{field_id}"
+          q: {
+            exist: [
+              "field_id"
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              collection_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "fields"
+            }
+            {
+              var: "field_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /collections/{collection_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/collections/{collection_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              collection_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /collections/{collection_id}/fields/{field_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "field_id"
+                or: "field_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/collections/{collection_id}/fields/{field_id}"
+          q: {
+            exist: [
+              "field_id"
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              collection_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "fields"
+            }
+            {
+              var: "field_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.validations`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /collections/{collection_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "id"
+                or: "collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/collections/{collection_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              collection_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

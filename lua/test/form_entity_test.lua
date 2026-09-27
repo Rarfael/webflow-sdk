@@ -142,7 +142,7 @@ function form_basic_setup(extra)
 
   -- Generate idmap via transform.
   local idmap = vs.transform(
-    { "form01", "form02", "form03", "site01", "site02", "site03", "form_submission01", "form_submission02", "form_submission03" },
+    { "form01", "form02", "form03", "site01", "site02", "site03" },
     {
       ["`$PACK`"] = { "", {
         ["`$KEY`"] = "`$COPY`",

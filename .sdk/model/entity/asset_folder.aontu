@@ -1,0 +1,223 @@
+# Entity: asset_folder
+
+main: kit: entity: asset_folder: {
+
+  alias: field: {}
+
+  fields: {
+    assets: {
+      h: "Assets"
+      n: "assets"
+      r: false
+      sh: "Array of Asset instances in the folder"
+      t: "`$ARRAY`"
+    }
+    createdOn: {
+      fo: "date-time"
+      h: "Created On"
+      n: "createdOn"
+      r: false
+      sh: "Date that the Asset Folder was created on"
+      t: "`$STRING`"
+    }
+    displayName: {
+      h: "Display Name"
+      n: "displayName"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "User visible name for the Asset Folder"
+      t: "`$STRING`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: false
+      sh: "Unique identifier for the Asset Folder"
+      t: "`$STRING`"
+    }
+    lastUpdated: {
+      fo: "date-time"
+      h: "Last Updated"
+      n: "lastUpdated"
+      r: false
+      sh: "Date that the Asset Folder was last updated on"
+      t: "`$STRING`"
+    }
+    parentFolder: {
+      h: "Parent Folder"
+      n: "parentFolder"
+      r: false
+      sh: "Pointer to parent Asset Folder (or null if root)"
+      t: "`$STRING`"
+    }
+    siteId: {
+      fo: "objectid"
+      h: "Site Id"
+      n: "siteId"
+      r: false
+      sh: "The unique ID of the site the Asset Folder belongs to"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "asset_folder"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/asset_folders"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/asset_folders"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "asset_folders"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/asset_folders"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/asset_folders"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "asset_folders"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /asset_folders/{asset_folder_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "6390c49774a71f0e3c1a08ee"
+                k: "param"
+                n: "id"
+                or: "asset_folder_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/asset_folders/{asset_folder_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              asset_folder_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "asset_folders"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

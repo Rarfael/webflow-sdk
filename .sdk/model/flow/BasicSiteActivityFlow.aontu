@@ -1,0 +1,26 @@
+# BasicSiteActivityFlow
+
+main: kit: flow: BasicSiteActivityFlow:
+{
+  entity: "site_activity",
+  kind: "basic",
+  name: "BasicSiteActivityFlow",
+  step: [
+    {
+      m: {
+        site_id: "site01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "site_activity_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicSiteActivityFlow"
+}

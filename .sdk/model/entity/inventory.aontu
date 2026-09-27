@@ -1,0 +1,194 @@
+# Entity: inventory
+
+main: kit: entity: inventory: {
+
+  alias: field: {}
+
+  fields: {
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: false
+      ro: true
+      sh: "Unique identifier for a SKU item"
+      t: "`$STRING`"
+    }
+    inventoryType: {
+      h: "Inventory Type"
+      n: "inventoryType"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "infinite or finite"
+      t: "`$STRING`"
+    }
+    quantity: {
+      h: "Quantity"
+      n: "quantity"
+      r: false
+      sh: "Total quantity of items remaining in inventory (if inventoryType is finite)"
+      t: "`$NUMBER`"
+    }
+    updateQuantity: {
+      h: "Update Quantity"
+      n: "updateQuantity"
+      r: false
+      sh: "Adds this quantity to currently store quantity."
+      t: "`$NUMBER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "inventory"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /collections/{sku_collection_id}/items/{sku_id}/inventory"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "6377a7c4b7a79608c34a46f7"
+                k: "param"
+                n: "collection_id"
+                or: "sku_collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "item_id"
+                or: "sku_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/collections/{sku_collection_id}/items/{sku_id}/inventory"
+          q: {
+            exist: [
+              "collection_id"
+              "item_id"
+            ]
+          }
+          r: {
+            param: {
+              sku_collection_id: "collection_id"
+              sku_id: "item_id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "item_id"
+            }
+            {
+              lit: "inventory"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /collections/{sku_collection_id}/items/{sku_id}/inventory"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "6377a7c4b7a79608c34a46f7"
+                k: "param"
+                n: "collection_id"
+                or: "sku_collection_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "item_id"
+                or: "sku_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/collections/{sku_collection_id}/items/{sku_id}/inventory"
+          q: {
+            exist: [
+              "collection_id"
+              "item_id"
+            ]
+          }
+          r: {
+            param: {
+              sku_collection_id: "collection_id"
+              sku_id: "item_id"
+            }
+          }
+          s: [
+            {
+              lit: "collections"
+            }
+            {
+              var: "collection_id"
+            }
+            {
+              lit: "items"
+            }
+            {
+              var: "item_id"
+            }
+            {
+              lit: "inventory"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.collection") path("$.main.kit.entity.item")]
+  ]
+
+}

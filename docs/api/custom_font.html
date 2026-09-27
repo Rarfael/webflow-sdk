@@ -46,14 +46,14 @@
 <a href="../sdks/ts.html">TypeScript</a></details>
 <details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
 <a href="../tools/go-mcp.html">Go MCP server</a></details>
-<details><summary>Features</summary><a href="../features/debug.html">Request/response capture ring buffer for debugging</a>
-<a href="../features/idempotency.html">Idempotency keys for safe retries of mutating operations</a>
-<a href="../features/metrics.html">Statistics capture: per-operation counters and latency</a>
-<a href="../features/paging.html">Pagination signals for list operations</a>
-<a href="../features/ratelimit.html">Client-side rate limiting via a token bucket</a>
-<a href="../features/retry.html">Automatic retry of transient failures with exponential backoff</a>
-<a href="../features/test.html">In-memory mock transport for testing without a live server</a>
-<a href="../features/timeout.html">Per-request timeout with transport abort</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="customfont">CustomFont</h1>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="customfont">CustomFont</h1>
 <h2 id="operations">Operations</h2>
 <p>Every route this entity exposes. Each route links to its own reference on this page.</p>
 <table>
@@ -116,6 +116,76 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="golang">Golang</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Golang setup</a>, then call the operations:</p>
+<pre><code class="language-go">custom_fonts, err := client.CustomFont(nil).List(map[string]any{&quot;site_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(custom_fonts)
+custom_font, err := client.CustomFont(nil).Load(map[string]any{&quot;id&quot;: &quot;example_id&quot;, &quot;site_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(custom_font)
+created, err := client.CustomFont(nil).Create(map[string]any{&quot;site_id&quot;: &quot;example&quot;, &quot;axes&quot;: []any{}, &quot;fileHash&quot;: &quot;example&quot;, &quot;fileName&quot;: &quot;example&quot;, &quot;fontDisplay&quot;: &quot;example&quot;, &quot;fontFamily&quot;: &quot;example&quot;, &quot;format&quot;: &quot;example&quot;, &quot;hostedUrl&quot;: &quot;example&quot;, &quot;id&quot;: &quot;example&quot;, &quot;italic&quot;: true, &quot;weight&quot;: 1}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(created)
+updated, err := client.CustomFont(nil).Update(map[string]any{&quot;id&quot;: &quot;example_id&quot;, &quot;site_id&quot;: &quot;example&quot;, &quot;axes&quot;: []any{}}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(updated)
+removed, err := client.CustomFont(nil).Remove(map[string]any{&quot;id&quot;: &quot;example_id&quot;, &quot;site_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(removed)
+</code></pre>
+<h3 id="javascript">JavaScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/js.html#set-up-the-client">JavaScript setup</a>, then call the operations:</p>
+<pre><code class="language-js">const custom_fonts = await client.CustomFont().list({ site_id: &quot;example&quot; })
+const custom_font = await client.CustomFont().load({ id: &quot;example_id&quot;, site_id: &quot;example&quot; })
+const created = await client.CustomFont().create({ site_id: &quot;example&quot;, axes: [], fileHash: &quot;example&quot;, fileName: &quot;example&quot;, fontDisplay: &quot;example&quot;, fontFamily: &quot;example&quot;, format: &quot;example&quot;, hostedUrl: &quot;example&quot;, id: &quot;example&quot;, italic: true, weight: 1 })
+const updated = await client.CustomFont().update({ id: &quot;example_id&quot;, site_id: &quot;example&quot;, axes: [] })
+await client.CustomFont().remove({ id: &quot;example_id&quot;, site_id: &quot;example&quot; })
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local custom_fonts, err = client:CustomFont():list({ site_id = &quot;example&quot; })
+local custom_font, err = client:CustomFont():load({ id = &quot;example_id&quot;, site_id = &quot;example&quot; })
+local created, err = client:CustomFont():create({ site_id = &quot;example&quot;, axes = {}, fileHash = &quot;example&quot;, fileName = &quot;example&quot;, fontDisplay = &quot;example&quot;, fontFamily = &quot;example&quot;, format = &quot;example&quot;, hostedUrl = &quot;example&quot;, id = &quot;example&quot;, italic = true, weight = 1 })
+local updated, err = client:CustomFont():update({ id = &quot;example_id&quot;, site_id = &quot;example&quot;, axes = {} })
+local removed, err = client:CustomFont():remove({ id = &quot;example_id&quot;, site_id = &quot;example&quot; })
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$custom_fonts = $client-&gt;CustomFont()-&gt;list([&quot;site_id&quot; =&gt; &quot;example&quot;]);
+$custom_font = $client-&gt;CustomFont()-&gt;load([&quot;id&quot; =&gt; &quot;example_id&quot;, &quot;site_id&quot; =&gt; &quot;example&quot;]);
+$created = $client-&gt;CustomFont()-&gt;create([&quot;site_id&quot; =&gt; &quot;example&quot;, &quot;axes&quot; =&gt; [], &quot;fileHash&quot; =&gt; &quot;example&quot;, &quot;fileName&quot; =&gt; &quot;example&quot;, &quot;fontDisplay&quot; =&gt; &quot;example&quot;, &quot;fontFamily&quot; =&gt; &quot;example&quot;, &quot;format&quot; =&gt; &quot;example&quot;, &quot;hostedUrl&quot; =&gt; &quot;example&quot;, &quot;id&quot; =&gt; &quot;example&quot;, &quot;italic&quot; =&gt; true, &quot;weight&quot; =&gt; 1]);
+$updated = $client-&gt;CustomFont()-&gt;update([&quot;id&quot; =&gt; &quot;example_id&quot;, &quot;site_id&quot; =&gt; &quot;example&quot;, &quot;axes&quot; =&gt; []]);
+$client-&gt;CustomFont()-&gt;remove([&quot;id&quot; =&gt; &quot;example_id&quot;, &quot;site_id&quot; =&gt; &quot;example&quot;]);
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">custom_fonts = client.CustomFont().list({&quot;site_id&quot;: &quot;example&quot;})
+custom_font = client.CustomFont().load({&quot;id&quot;: &quot;example_id&quot;, &quot;site_id&quot;: &quot;example&quot;})
+created = client.CustomFont().create({ &quot;site_id&quot;: &quot;example&quot;, &quot;axes&quot;: [], &quot;fileHash&quot;: &quot;example&quot;, &quot;fileName&quot;: &quot;example&quot;, &quot;fontDisplay&quot;: &quot;example&quot;, &quot;fontFamily&quot;: &quot;example&quot;, &quot;format&quot;: &quot;example&quot;, &quot;hostedUrl&quot;: &quot;example&quot;, &quot;id&quot;: &quot;example&quot;, &quot;italic&quot;: True, &quot;weight&quot;: 1 })
+updated = client.CustomFont().update({&quot;id&quot;: &quot;example_id&quot;, &quot;site_id&quot;: &quot;example&quot;, &quot;axes&quot;: []})
+client.CustomFont().remove({&quot;id&quot;: &quot;example_id&quot;, &quot;site_id&quot;: &quot;example&quot;})
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const custom_fonts = await client.CustomFont().list({ site_id: &quot;example&quot; })
+const custom_font = await client.CustomFont().load({ id: &quot;example_id&quot;, site_id: &quot;example&quot; })
+const created = await client.CustomFont().create({ site_id: &quot;example&quot;, axes: [], fileHash: &quot;example&quot;, fileName: &quot;example&quot;, fontDisplay: &quot;example&quot;, fontFamily: &quot;example&quot;, format: &quot;example&quot;, hostedUrl: &quot;example&quot;, id: &quot;example&quot;, italic: true, weight: 1 })
+const updated = await client.CustomFont().update({ id: &quot;example_id&quot;, site_id: &quot;example&quot;, axes: [] })
+await client.CustomFont().remove({ id: &quot;example_id&quot;, site_id: &quot;example&quot; })
+</code></pre>
 <h2 id="fields">Fields</h2>
 <table>
 <thead>

@@ -1,0 +1,136 @@
+# Entity: workspce_audit_log
+
+main: kit: entity: workspce_audit_log: {
+
+  alias: field: {}
+
+  fields: {
+    actor: {
+      h: "Actor"
+      n: "actor"
+      r: false
+      t: "`$OBJECT`"
+    }
+    timestamp: {
+      fo: "date-time"
+      h: "Timestamp"
+      n: "timestamp"
+      r: false
+      t: "`$STRING`"
+    }
+    workspace: {
+      h: "Workspace"
+      n: "workspace"
+      r: false
+      t: "`$OBJECT`"
+    }
+  }
+
+  name: "workspce_audit_log"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /workspaces/{workspace_id_or_slug}/audit_logs"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "hitchhikers-workspace"
+                k: "param"
+                n: "workspace_id_or_slug"
+                or: "workspace_id_or_slug"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "user_access"
+                k: "query"
+                n: "event_type"
+                or: "event_type"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2025-06-22T16:00:31Z"
+                k: "query"
+                n: "from"
+                or: "from"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "sort_order"
+                or: "sort_order"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "2025-07-22T16:00:31Z"
+                k: "query"
+                n: "to"
+                or: "to"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/workspaces/{workspace_id_or_slug}/audit_logs"
+          q: {
+            exist: [
+              "event_type"
+              "from"
+              "limit"
+              "offset"
+              "sort_order"
+              "to"
+              "workspace_id_or_slug"
+            ]
+          }
+          s: [
+            {
+              lit: "workspaces"
+            }
+            {
+              var: "workspace_id_or_slug"
+            }
+            {
+              lit: "audit_logs"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

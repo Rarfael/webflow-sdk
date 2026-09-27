@@ -1,0 +1,768 @@
+# Entity: form
+
+main: kit: entity: form: {
+
+  alias: field: {}
+
+  fields: {
+    createdOn: {
+      fo: "date-time"
+      h: "Created On"
+      n: "createdOn"
+      r: false
+      sh: "Date that the Form was created on"
+      t: "`$STRING`"
+    }
+    dateSubmitted: {
+      fo: "date-time"
+      h: "Date Submitted"
+      n: "dateSubmitted"
+      r: false
+      sh: "Date that the Form was submitted on"
+      t: "`$STRING`"
+    }
+    displayName: {
+      h: "Display Name"
+      n: "displayName"
+      r: false
+      sh: "The Form name displayed on the site"
+      t: "`$STRING`"
+    }
+    fields: {
+      h: "Fields"
+      n: "fields"
+      r: false
+      sh: "A collection of form field objects"
+      t: "`$OBJECT`"
+    }
+    formElementId: {
+      h: "Form Element Id"
+      n: "formElementId"
+      r: false
+      sh: "The unique ID of the Form element"
+      t: "`$STRING`"
+    }
+    formId: {
+      h: "Form Id"
+      n: "formId"
+      r: false
+      t: "`$STRING`"
+    }
+    formResponse: {
+      h: "Form Response"
+      n: "formResponse"
+      r: false
+      sh: "The data submitted in the Form"
+      t: "`$OBJECT`"
+    }
+    formSubmissionData: {
+      h: "Form Submission Data"
+      n: "formSubmissionData"
+      r: false
+      sh: "An existing **hidden field** defined on the form schema, and the corresponding value to set"
+      t: "`$OBJECT`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: false
+      sh: "The unique ID for the Form"
+      t: "`$STRING`"
+    }
+    lastUpdated: {
+      fo: "date-time"
+      h: "Last Updated"
+      n: "lastUpdated"
+      r: false
+      sh: "Date that the Form was last updated on"
+      t: "`$STRING`"
+    }
+    localeId: {
+      fo: "objectid"
+      h: "Locale Id"
+      n: "localeId"
+      r: false
+      sh: "The ID of the locale the form was submitted from."
+      t: "`$STRING`"
+    }
+    pageId: {
+      fo: "objectid"
+      h: "Page Id"
+      n: "pageId"
+      r: false
+      sh: "The unique ID for the Page on which the Form is placed"
+      t: "`$STRING`"
+    }
+    pageName: {
+      h: "Page Name"
+      n: "pageName"
+      r: false
+      sh: "The user-visible name of the Page where the Form is placed"
+      t: "`$STRING`"
+    }
+    responseSettings: {
+      h: "Response Settings"
+      n: "responseSettings"
+      r: false
+      sh: "Settings for form responses"
+      t: "`$OBJECT`"
+    }
+    siteDomainId: {
+      fo: "objectid"
+      h: "Site Domain Id"
+      n: "siteDomainId"
+      r: false
+      sh: "The unique ID corresponding to the site's Domain name"
+      t: "`$STRING`"
+    }
+    siteId: {
+      fo: "objectid"
+      h: "Site Id"
+      n: "siteId"
+      r: false
+      sh: "The unique ID of the Site the Form belongs to"
+      t: "`$STRING`"
+    }
+    workspaceId: {
+      fo: "objectid"
+      h: "Workspace Id"
+      n: "workspaceId"
+      r: false
+      sh: "The unique ID of the Workspace the Site belongs to"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "form"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/form_submissions"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "18259716-3e5a-646a-5f41-5dc4b9405aa0"
+                k: "query"
+                n: "element_id"
+                or: "element_id"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/form_submissions"
+          q: {
+            exist: [
+              "element_id"
+              "limit"
+              "offset"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "form_submissions"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/forms/{form_id}/submissions"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "form_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/forms/{form_id}/submissions"
+          q: {
+            "$action": "submission"
+            exist: [
+              "id"
+              "limit"
+              "offset"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              form_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "forms"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "submissions"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /forms/{form_id}/submissions"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "form_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/forms/{form_id}/submissions"
+          q: {
+            "$action": "submission"
+            exist: [
+              "id"
+              "limit"
+              "offset"
+            ]
+          }
+          r: {
+            param: {
+              form_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "forms"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "submissions"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /sites/{site_id}/forms"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/forms"
+          q: {
+            exist: [
+              "limit"
+              "offset"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "forms"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/form_submissions/{form_submission_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "form_submission_id"
+                or: "form_submission_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/form_submissions/{form_submission_id}"
+          q: {
+            exist: [
+              "form_submission_id"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "form_submissions"
+            }
+            {
+              var: "form_submission_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.formResponse`"
+          }
+        }
+        {
+          co: {
+            id: "GET /form_submissions/{form_submission_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "form_submission_id"
+                or: "form_submission_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/form_submissions/{form_submission_id}"
+          q: {
+            exist: [
+              "form_submission_id"
+            ]
+          }
+          s: [
+            {
+              lit: "form_submissions"
+            }
+            {
+              var: "form_submission_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.formResponse`"
+          }
+        }
+        {
+          co: {
+            id: "GET /forms/{form_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "id"
+                or: "form_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/forms/{form_id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              form_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "forms"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /sites/{site_id}/form_submissions/{form_submission_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "form_submission_id"
+                or: "form_submission_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}/form_submissions/{form_submission_id}"
+          q: {
+            exist: [
+              "form_submission_id"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "form_submissions"
+            }
+            {
+              var: "form_submission_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /form_submissions/{form_submission_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "form_submission_id"
+                or: "form_submission_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/form_submissions/{form_submission_id}"
+          q: {
+            exist: [
+              "form_submission_id"
+            ]
+          }
+          s: [
+            {
+              lit: "form_submissions"
+            }
+            {
+              var: "form_submission_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/form_submissions/{form_submission_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "form_submission_id"
+                or: "form_submission_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/form_submissions/{form_submission_id}"
+          q: {
+            exist: [
+              "form_submission_id"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "form_submissions"
+            }
+            {
+              var: "form_submission_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.formResponse`"
+          }
+        }
+        {
+          co: {
+            id: "PATCH /form_submissions/{form_submission_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "form_submission_id"
+                or: "form_submission_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/form_submissions/{form_submission_id}"
+          q: {
+            exist: [
+              "form_submission_id"
+            ]
+          }
+          s: [
+            {
+              lit: "form_submissions"
+            }
+            {
+              var: "form_submission_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.formResponse`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

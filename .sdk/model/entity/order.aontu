@@ -1,0 +1,657 @@
+# Entity: order
+
+main: kit: entity: order: {
+
+  alias: field: {}
+
+  fields: {
+    acceptedOn: {
+      fo: "date-time"
+      h: "Accepted On"
+      n: "acceptedOn"
+      r: false
+      sh: "The ISO8601 timestamp that an Order was placed."
+      t: "`$STRING`"
+    }
+    allAddresses: {
+      h: "All Addresses"
+      n: "allAddresses"
+      r: false
+      sh: "All addresses provided by the customer during the ordering flow."
+      t: "`$ARRAY`"
+    }
+    applicationFee: {
+      h: "Application Fee"
+      n: "applicationFee"
+      r: false
+      sh: "The application fee assessed by the platform"
+      t: "`$ANY`"
+    }
+    billingAddress: {
+      h: "Billing Address"
+      n: "billingAddress"
+      r: false
+      sh: "The billing address"
+      t: "`$ANY`"
+    }
+    comment: {
+      h: "Comment"
+      n: "comment"
+      r: false
+      sh: "A comment string for this Order, which is editable by API user (not used by Webflow)."
+      t: "`$STRING`"
+    }
+    customData: {
+      h: "Custom Data"
+      n: "customData"
+      r: false
+      sh: "An array of additional inputs for custom order data gathering."
+      t: "`$ARRAY`"
+    }
+    customerInfo: {
+      h: "Customer Info"
+      n: "customerInfo"
+      r: false
+      sh: "An object with the keys `fullName` and `email`."
+      t: "`$ANY`"
+    }
+    customerPaid: {
+      h: "Customer Paid"
+      n: "customerPaid"
+      r: false
+      sh: "The total paid by the customer"
+      t: "`$ANY`"
+    }
+    disputeLastStatus: {
+      h: "Dispute Last Status"
+      n: "disputeLastStatus"
+      r: false
+      sh: "If an order was disputed by the customer, then this key will be set with the [dispute's status](https://stripe.com/docs/api#dispute_object-status)."
+      t: "`$STRING`"
+    }
+    disputeUpdatedOn: {
+      fo: "date-time"
+      h: "Dispute Updated On"
+      n: "disputeUpdatedOn"
+      r: false
+      sh: "If an Order has been disputed by the customer, this key will be set to the ISO8601 timestamp of the last update received."
+      t: "`$STRING`"
+    }
+    disputedOn: {
+      fo: "date-time"
+      h: "Disputed On"
+      n: "disputedOn"
+      r: false
+      sh: "When an Order is marked as 'disputed', this field represents the timestamp of the fulfillment in ISO8601 format."
+      t: "`$STRING`"
+    }
+    downloadFiles: {
+      h: "Download Files"
+      n: "downloadFiles"
+      r: false
+      sh: "An array of downloadable file objects."
+      t: "`$ARRAY`"
+    }
+    fulfilledOn: {
+      fo: "date-time"
+      h: "Fulfilled On"
+      n: "fulfilledOn"
+      r: false
+      sh: "When an Order is marked as 'fulfilled', this field represents the timestamp of the fulfillment in ISO8601 format."
+      t: "`$STRING`"
+    }
+    hasDownloads: {
+      h: "Has Downloads"
+      n: "hasDownloads"
+      r: false
+      sh: "A boolean indicating whether the order contains one or more purchased items that are downloadable."
+      t: "`$BOOLEAN`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+    isCustomerDeleted: {
+      h: "Is Customer Deleted"
+      n: "isCustomerDeleted"
+      r: false
+      sh: "A boolean indicating whether the customer has been deleted from the site."
+      t: "`$BOOLEAN`"
+    }
+    isShippingRequired: {
+      h: "Is Shipping Required"
+      n: "isShippingRequired"
+      r: false
+      sh: "A boolean indicating whether the order contains one or more purchased items that require shipping."
+      t: "`$BOOLEAN`"
+    }
+    metadata: {
+      h: "Metadata"
+      n: "metadata"
+      r: false
+      t: "`$OBJECT`"
+    }
+    netAmount: {
+      h: "Net Amount"
+      n: "netAmount"
+      r: false
+      sh: "The net amount after application fees"
+      t: "`$ANY`"
+    }
+    orderComment: {
+      h: "Order Comment"
+      n: "orderComment"
+      r: false
+      sh: "A comment that the customer left when making their Order"
+      t: "`$STRING`"
+    }
+    orderId: {
+      h: "Order Id"
+      n: "orderId"
+      r: false
+      ro: true
+      sh: "The order ID."
+      t: "`$STRING`"
+    }
+    paymentProcessor: {
+      h: "Payment Processor"
+      n: "paymentProcessor"
+      r: false
+      sh: "A string indicating the payment processor used for this order."
+      t: "`$STRING`"
+    }
+    paypalDetails: {
+      h: "Paypal Details"
+      n: "paypalDetails"
+      r: false
+      t: "`$OBJECT`"
+    }
+    purchasedItems: {
+      h: "Purchased Items"
+      n: "purchasedItems"
+      r: false
+      sh: "An array of all things that the Customer purchased."
+      t: "`$ARRAY`"
+    }
+    purchasedItemsCount: {
+      h: "Purchased Items Count"
+      n: "purchasedItemsCount"
+      r: false
+      sh: "The sum of all 'count' fields in 'purchasedItems'."
+      t: "`$NUMBER`"
+    }
+    refundedOn: {
+      fo: "date-time"
+      h: "Refunded On"
+      n: "refundedOn"
+      r: false
+      sh: "When an Order is marked as 'refunded', this field represents the timestamp of the fulfillment in ISO8601 format."
+      t: "`$STRING`"
+    }
+    shippingAddress: {
+      h: "Shipping Address"
+      n: "shippingAddress"
+      r: false
+      sh: "The shipping address"
+      t: "`$ANY`"
+    }
+    shippingProvider: {
+      h: "Shipping Provider"
+      n: "shippingProvider"
+      r: false
+      sh: "A string editable by the API user to note the shipping provider used (not used by Webflow)."
+      t: "`$STRING`"
+    }
+    shippingTracking: {
+      h: "Shipping Tracking"
+      n: "shippingTracking"
+      r: false
+      sh: "A string editable by the API user to note the shipping tracking number for the order (not used by Webflow)."
+      t: "`$STRING`"
+    }
+    shippingTrackingURL: {
+      fo: "uri"
+      h: "Shipping Tracking Url"
+      n: "shippingTrackingURL"
+      r: false
+      sh: "URL to track order shipment"
+      t: "`$STRING`"
+    }
+    status: {
+      h: "Status"
+      n: "status"
+      r: false
+      sh: "The status of the Order"
+      t: "`$STRING`"
+    }
+    stripeCard: {
+      h: "Stripe Card"
+      n: "stripeCard"
+      r: false
+      sh: "Details on the card used to fulfill this order, if this order was finalized with Stripe."
+      t: "`$ANY`"
+    }
+    stripeDetails: {
+      h: "Stripe Details"
+      n: "stripeDetails"
+      r: false
+      sh: "An object with various Stripe IDs, useful for linking into the stripe dashboard."
+      t: "`$ANY`"
+    }
+    totals: {
+      h: "Totals"
+      n: "totals"
+      r: false
+      sh: "An object describing various pricing totals"
+      t: "`$ANY`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "order"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/orders/{order_id}/fulfill"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "id"
+                or: "order_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/orders/{order_id}/fulfill"
+          q: {
+            "$action": "fulfill"
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              order_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "orders"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "fulfill"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /sites/{site_id}/orders/{order_id}/refund"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "id"
+                or: "order_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/orders/{order_id}/refund"
+          q: {
+            "$action": "refund"
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              order_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "orders"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "refund"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /sites/{site_id}/orders/{order_id}/unfulfill"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "id"
+                or: "order_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/orders/{order_id}/unfulfill"
+          q: {
+            "$action": "unfulfill"
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              order_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "orders"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "unfulfill"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/orders"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "status"
+                or: "status"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/orders"
+          q: {
+            exist: [
+              "limit"
+              "offset"
+              "site_id"
+              "status"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "orders"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/orders/{order_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "id"
+                or: "order_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/orders/{order_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              order_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "orders"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/orders/{order_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "id"
+                or: "order_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/orders/{order_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              order_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "orders"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

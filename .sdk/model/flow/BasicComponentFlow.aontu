@@ -1,0 +1,39 @@
+# BasicComponentFlow
+
+main: kit: flow: BasicComponentFlow:
+{
+  entity: "component",
+  kind: "basic",
+  name: "BasicComponentFlow",
+  step: [
+    {
+      i: {
+        ref: "component_ref01"
+      }
+
+      m: {
+        component_id: "component01",
+        site_id: "site01"
+      }
+
+      o: "create"
+    }
+
+    {
+      m: {
+        site_id: "site01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "component_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicComponentFlow"
+}

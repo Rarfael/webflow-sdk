@@ -158,7 +158,7 @@ function site_basic_setup($extra)
 
     // Generate idmap.
     $idmap = [];
-    foreach (["site01", "site02", "site03", "google_tag01", "google_tag02", "google_tag03", "redirect01", "redirect02", "redirect03", "workspace01", "workspace02", "workspace03"] as $k) {
+    foreach (["site01", "site02", "site03", "workspace01"] as $k) {
         $idmap[$k] = strtoupper($k);
     }
 

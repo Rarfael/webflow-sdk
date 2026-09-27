@@ -219,7 +219,7 @@ Key fields to recognise:
 - `defaultsku`: The default SKU associated with this product.
 - `description`: A description of your product
 - `ecproducttype`: &lt;a href=&quot;https://university.webflow.com/lesson/add-and-manage-products-and-categories?topics=ecommerce#how-to-understand-product-types&quot;&gt;Product types.&lt;/a&gt; Enums reflect the following values in order: Physical, Digital, Service, Advanced&quot;
-- `name`: Name of the Product
+- `id`: Unique identifier for the Product
 
 ### [ProductsSkus](docs/api/products__skus.html)
 
@@ -232,8 +232,8 @@ Key fields to recognise:
 - `compareatprice`: comparison price of SKU
 - `ecskubillingmethod`: [Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU
 - `ecskusubscriptionplan`: [Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU
+- `id`: Unique identifier for the Product
 - `mainimage`: The URL for the main image of the SKU
-- `name`: Name of the Product
 
 ### [Setting](docs/api/setting.html)
 
@@ -256,10 +256,10 @@ SDK operations: `create`, `list`, `load`, `remove`, `update`.
 Key fields to recognise:
 
 - `createdOn`: Date the Site was created
+- `customDomains`: Array of domains objects
 - `dataCollectionEnabled`: Indicates if data collection is enabled for the site.
 - `dataCollectionType`: The type of data collection enabled for the site.
 - `displayName`: Name given to Site
-- `fromUrl`: The source URL path that will be redirected.
 
 ### [SiteActivity](docs/api/site_activity.html)
 

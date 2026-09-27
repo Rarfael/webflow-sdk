@@ -1,0 +1,111 @@
+# Entity: meta
+
+main: kit: entity: meta: {
+
+  alias: field: {}
+
+  fields: {
+    application: {
+      h: "Application"
+      n: "application"
+      r: false
+      t: "`$OBJECT`"
+    }
+    authorization: {
+      h: "Authorization"
+      n: "authorization"
+      r: false
+      sh: "The Authorization object"
+      t: "`$OBJECT`"
+    }
+    email: {
+      fo: "email"
+      h: "Email"
+      n: "email"
+      r: false
+      sh: "The user's email address"
+      t: "`$STRING`"
+    }
+    firstName: {
+      h: "First Name"
+      n: "firstName"
+      r: false
+      sh: "The user's first name"
+      t: "`$STRING`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: false
+      sh: "The unique ID of the user"
+      t: "`$STRING`"
+    }
+    lastName: {
+      h: "Last Name"
+      n: "lastName"
+      r: false
+      sh: "The user's last name"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "meta"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /token/authorized_by"
+            source: "openapi3"
+            version: 2
+          }
+          m: "GET"
+          o: "/token/authorized_by"
+          s: [
+            {
+              lit: "token"
+            }
+            {
+              lit: "authorized_by"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /token/introspect"
+            source: "openapi3"
+            version: 2
+          }
+          m: "GET"
+          o: "/token/introspect"
+          s: [
+            {
+              lit: "token"
+            }
+            {
+              lit: "introspect"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

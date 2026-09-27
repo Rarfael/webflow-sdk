@@ -191,7 +191,7 @@ func formBasicSetup(extra map[string]any) *entityTestSetup {
 
 	// Generate idmap via transform, matching TS pattern.
 	idmap, _ := vs.Transform(
-		[]any{"form01", "form02", "form03", "site01", "site02", "site03", "form_submission01", "form_submission02", "form_submission03"},
+		[]any{"form01", "form02", "form03", "site01", "site02", "site03"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
 				"`$KEY`": "`$COPY`",

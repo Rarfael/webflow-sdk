@@ -43,14 +43,14 @@
 <a href="../sdks/ts.html">TypeScript</a></details>
 <details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
 <a href="../tools/go-mcp.html">Go MCP server</a></details>
-<details><summary>Features</summary><a href="../features/debug.html">Request/response capture ring buffer for debugging</a>
-<a href="../features/idempotency.html">Idempotency keys for safe retries of mutating operations</a>
-<a href="../features/metrics.html">Statistics capture: per-operation counters and latency</a>
-<a href="../features/paging.html">Pagination signals for list operations</a>
-<a href="../features/ratelimit.html">Client-side rate limiting via a token bucket</a>
-<a href="../features/retry.html">Automatic retry of transient failures with exponential backoff</a>
-<a href="../features/test.html">In-memory mock transport for testing without a live server</a>
-<a href="../features/timeout.html">Per-request timeout with transport abort</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="analyze">Analyze</h1>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="analyze">Analyze</h1>
 <h2 id="operations">Operations</h2>
 <p>Every route this entity exposes. Each route links to its own reference on this page.</p>
 <table>
@@ -95,6 +95,36 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="golang">Golang</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Golang setup</a>, then call the operations:</p>
+<pre><code class="language-go">analyzes, err := client.Analyze(nil).List(map[string]any{&quot;site_id&quot;: &quot;example&quot;, &quot;end_time&quot;: &quot;example&quot;, &quot;start_time&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(analyzes)
+</code></pre>
+<h3 id="javascript">JavaScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/js.html#set-up-the-client">JavaScript setup</a>, then call the operations:</p>
+<pre><code class="language-js">const analyzes = await client.Analyze().list({ site_id: &quot;example&quot;, end_time: &quot;example&quot;, start_time: &quot;example&quot; })
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local analyzes, err = client:Analyze():list({ site_id = &quot;example&quot;, end_time = &quot;example&quot;, start_time = &quot;example&quot; })
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$analyzes = $client-&gt;Analyze()-&gt;list([&quot;site_id&quot; =&gt; &quot;example&quot;, &quot;end_time&quot; =&gt; &quot;example&quot;, &quot;start_time&quot; =&gt; &quot;example&quot;]);
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">analyzes = client.Analyze().list({&quot;site_id&quot;: &quot;example&quot;, &quot;end_time&quot;: &quot;example&quot;, &quot;start_time&quot;: &quot;example&quot;})
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const analyzes = await client.Analyze().list({ site_id: &quot;example&quot;, end_time: &quot;example&quot;, start_time: &quot;example&quot; })
+</code></pre>
 <h2 id="fields">Fields</h2>
 <table>
 <thead>
@@ -1555,7 +1585,7 @@
 <td><code>bucketing.bucketTimeZone</code></td>
 <td><code>string</code></td>
 <td>Yes</td>
-<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/New_York</code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, <code>America/New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
+<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/</code>New_York<code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, `America/`New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
 </tr>
 <tr>
 <td><code>bucketing.granularityPeriod</code></td>
@@ -2907,7 +2937,7 @@
 <td><code>bucketing.bucketTimeZone</code></td>
 <td><code>string</code></td>
 <td>Yes</td>
-<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/New_York</code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, <code>America/New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
+<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/</code>New_York<code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, `America/`New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
 </tr>
 <tr>
 <td><code>bucketing.granularityPeriod</code></td>
@@ -4205,7 +4235,7 @@
 <td><code>bucketing.bucketTimeZone</code></td>
 <td><code>string</code></td>
 <td>Yes</td>
-<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/New_York</code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, <code>America/New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
+<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/</code>New_York<code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, `America/`New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
 </tr>
 <tr>
 <td><code>bucketing.granularityPeriod</code></td>
@@ -5502,7 +5532,7 @@
 <td><code>bucketing.bucketTimeZone</code></td>
 <td><code>string</code></td>
 <td>Yes</td>
-<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/New_York</code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, <code>America/New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
+<td>Valid IANA time zone used to align time bucket boundaries. Use canonical names such as <code>UTC</code> or <code>America/</code>New_York<code>. Bucket timestamps are returned as UTC instants for local bucket starts in this time zone; for example, `America/`New_York</code> local midnight on April 1, 2026 is returned as <code>2026-04-01T04:00:00.000Z</code>.</td>
 </tr>
 <tr>
 <td><code>bucketing.granularityPeriod</code></td>

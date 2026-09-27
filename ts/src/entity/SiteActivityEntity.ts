@@ -19,7 +19,6 @@ import type {
   SiteActivityListMatch,
 } from '../WebflowTypes'
 
-// TODO: needs Entity superclass
 class SiteActivityEntity extends WebflowEntityBase<SiteActivity> {
 
   constructor(client: WebflowSDK, entopts: any) {

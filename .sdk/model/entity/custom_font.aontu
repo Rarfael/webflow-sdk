@@ -1,0 +1,604 @@
+# Entity: custom_font
+
+main: kit: entity: custom_font: {
+
+  alias: field: {}
+
+  fields: {
+    axes: {
+      h: "Axes"
+      n: "axes"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
+      r: true
+      sh: "Variable font axes."
+      t: "`$ARRAY`"
+    }
+    fileHash: {
+      h: "File Hash"
+      n: "fileHash"
+      r: true
+      sh: "Lowercase hex MD5 hash of the font binary (exactly 32 characters)"
+      t: "`$STRING`"
+    }
+    fileName: {
+      h: "File Name"
+      n: "fileName"
+      r: true
+      ro: true
+      sh: "The file name supplied at upload time"
+      t: "`$STRING`"
+    }
+    fontDisplay: {
+      h: "Font Display"
+      n: "fontDisplay"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "The CSS font-display value"
+      t: "`$STRING`"
+    }
+    fontFamily: {
+      h: "Font Family"
+      n: "fontFamily"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "The CSS font-family name."
+      t: "`$STRING`"
+    }
+    format: {
+      h: "Format"
+      n: "format"
+      r: true
+      ro: true
+      sh: "The font file format, derived from the file extension."
+      t: "`$STRING`"
+    }
+    hostedUrl: {
+      fo: "uri"
+      h: "Hosted Url"
+      n: "hostedUrl"
+      r: true
+      ro: true
+      sh: "CDN URL for the font binary"
+      t: "`$STRING`"
+    }
+    id: {
+      fo: "objectid"
+      h: "Id"
+      n: "id"
+      r: true
+      ro: true
+      sh: "Unique identifier for the custom font"
+      t: "`$STRING`"
+    }
+    italic: {
+      h: "Italic"
+      n: "italic"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
+      r: true
+      sh: "Whether the font is italic"
+      t: "`$BOOLEAN`"
+    }
+    weight: {
+      h: "Weight"
+      n: "weight"
+      op: {
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
+      r: true
+      sh: "The CSS font-weight value (1–1000)"
+      t: "`$INTEGER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "custom_font"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/custom_fonts"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/custom_fonts"
+          q: {
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+          ]
+          t: {
+            req: {
+              axes: "`reqdata.axis`"
+              fileHash: "`reqdata.file_hash`"
+              fileName: "`reqdata.file_name`"
+              fontDisplay: "`reqdata.font_display`"
+              fontFamily: "`reqdata.font_family`"
+              italic: "`reqdata.italic`"
+              weight: "`reqdata.weight`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /sites/{site_id}/custom_fonts/batchCreate"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/custom_fonts/batchCreate"
+          q: {
+            "$action": "batch_create"
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+            {
+              lit: "batchCreate"
+            }
+          ]
+          t: {
+            req: {
+              items: "`reqdata.item`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /sites/{site_id}/custom_fonts/batchDelete"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/custom_fonts/batchDelete"
+          q: {
+            "$action": "batch_delete"
+            exist: [
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+            {
+              lit: "batchDelete"
+            }
+          ]
+          t: {
+            req: {
+              items: "`reqdata.item`"
+            }
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/custom_fonts"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 100
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 0
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/custom_fonts"
+          q: {
+            exist: [
+              "limit"
+              "offset"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /sites/{site_id}/custom_fonts/{font_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "66f3a1b2c4d5e6f7a8b9c0d1"
+                k: "param"
+                n: "id"
+                or: "font_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/sites/{site_id}/custom_fonts/{font_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              font_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.customFont`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /sites/{site_id}/custom_fonts/{font_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "66f3a1b2c4d5e6f7a8b9c0d1"
+                k: "param"
+                n: "id"
+                or: "font_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/sites/{site_id}/custom_fonts/{font_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              font_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/custom_fonts/{font_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "66f3a1b2c4d5e6f7a8b9c0d1"
+                k: "param"
+                n: "id"
+                or: "font_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/custom_fonts/{font_id}"
+          q: {
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              font_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: {
+              fontDisplay: "`reqdata.font_display`"
+              fontFamily: "`reqdata.font_family`"
+              italic: "`reqdata.italic`"
+              weight: "`reqdata.weight`"
+            }
+            res: "`body.customFont`"
+          }
+        }
+        {
+          co: {
+            id: "PUT /sites/{site_id}/custom_fonts/{font_id}/file"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "66f3a1b2c4d5e6f7a8b9c0d1"
+                k: "param"
+                n: "id"
+                or: "font_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/sites/{site_id}/custom_fonts/{font_id}/file"
+          q: {
+            "$action": "file"
+            exist: [
+              "id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              font_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "custom_fonts"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "file"
+            }
+          ]
+          t: {
+            req: {
+              axes: "`reqdata.axis`"
+              fileHash: "`reqdata.file_hash`"
+              fileName: "`reqdata.file_name`"
+            }
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site")]
+  ]
+
+}

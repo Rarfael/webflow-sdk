@@ -150,7 +150,7 @@ func workspce_audit_logBasicSetup(extra map[string]any) *entityTestSetup {
 
 	// Generate idmap via transform, matching TS pattern.
 	idmap, _ := vs.Transform(
-		[]any{"workspce_audit_log01", "workspce_audit_log02", "workspce_audit_log03", "workspace01", "workspace02", "workspace03", "workspace_or_slug01"},
+		[]any{"workspce_audit_log01", "workspce_audit_log02", "workspce_audit_log03", "workspace_or_slug01"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
 				"`$KEY`": "`$COPY`",

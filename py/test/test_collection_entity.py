@@ -156,7 +156,7 @@ def _collection_basic_setup(extra):
 
     # Generate idmap via transform.
     idmap = vs.transform(
-        ["collection01", "collection02", "collection03", "field01", "field02", "field03", "site01", "site02", "site03"],
+        ["collection01", "collection02", "collection03", "site01", "site02", "site03"],
         {
             "`$PACK`": ["", {
                 "`$KEY`": "`$COPY`",

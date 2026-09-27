@@ -1,0 +1,26 @@
+# BasicAnalyzeFlow
+
+main: kit: flow: BasicAnalyzeFlow:
+{
+  entity: "analyze",
+  kind: "basic",
+  name: "BasicAnalyzeFlow",
+  step: [
+    {
+      m: {
+        site_id: "site01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "analyze_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicAnalyzeFlow"
+}

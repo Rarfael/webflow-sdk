@@ -1,0 +1,26 @@
+# BasicWorkspceAuditLogFlow
+
+main: kit: flow: BasicWorkspceAuditLogFlow:
+{
+  entity: "workspce_audit_log",
+  kind: "basic",
+  name: "BasicWorkspceAuditLogFlow",
+  step: [
+    {
+      m: {
+        workspace_id_or_slug: "workspace_or_slug01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "workspce_audit_log_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicWorkspceAuditLogFlow"
+}

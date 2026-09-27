@@ -1,0 +1,259 @@
+# Entity: products__skus
+
+main: kit: entity: products__skus: {
+
+  alias: field: {}
+
+  fields: {
+    compareatprice: {
+      h: "Compareatprice"
+      n: "compareatprice"
+      r: false
+      sh: "comparison price of SKU"
+      t: "`$OBJECT`"
+    }
+    ecskubillingmethod: {
+      h: "Ecskubillingmethod"
+      n: "ecskubillingmethod"
+      r: false
+      sh: "[Billing method](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#billing-methods)for the SKU"
+      t: "`$STRING`"
+    }
+    ecskusubscriptionplan: {
+      h: "Ecskusubscriptionplan"
+      n: "ecskusubscriptionplan"
+      r: false
+      sh: "[Subscription plan](https://help.webflow.com/hc/en-us/articles/33961432087955-Add-and-manage-products-and-categories#subscription) for the SKU"
+      t: "`$OBJECT`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+    mainimage: {
+      h: "Mainimage"
+      n: "mainimage"
+      r: false
+      sh: "The URL for the main image of the SKU"
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      sh: "Name of the Product"
+      t: "`$STRING`"
+    }
+    price: {
+      h: "Price"
+      n: "price"
+      r: true
+      sh: "price of SKU"
+      t: "`$OBJECT`"
+    }
+    publishStatus: {
+      h: "Publish Status"
+      n: "publishStatus"
+      r: false
+      sh: "Indicate whether your Product should be set as \"staging\" or \"live\""
+      t: "`$STRING`"
+    }
+    sku: {
+      h: "Sku"
+      n: "sku"
+      op: {
+        update: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
+      sh: "A unique identifier for the SKU"
+      t: "`$STRING`"
+    }
+    skuproperties: {
+      h: "Skuproperties"
+      n: "skuproperties"
+      r: false
+      sh: "The properties of the SKU"
+      t: "`$ARRAY`"
+    }
+    skus: {
+      h: "Skus"
+      n: "skus"
+      r: true
+      sh: "An array of the SKU data your are adding"
+      t: "`$ARRAY`"
+    }
+    skuvalues: {
+      h: "Skuvalues"
+      n: "skuvalues"
+      r: false
+      sh: "A mapping between SKU properties and their values, represented as key-value pairs."
+      t: "`$OBJECT`"
+    }
+    slug: {
+      h: "Slug"
+      n: "slug"
+      r: true
+      sh: "URL structure of the Product in your site."
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "products__skus"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /sites/{site_id}/products/{product_id}/skus"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "product_id"
+                or: "product_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/sites/{site_id}/products/{product_id}/skus"
+          q: {
+            exist: [
+              "product_id"
+              "site_id"
+            ]
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "products"
+            }
+            {
+              var: "product_id"
+            }
+            {
+              lit: "skus"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "PATCH /sites/{site_id}/products/{product_id}/skus/{sku_id}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "5e8518516e147040726cc415"
+                k: "param"
+                n: "id"
+                or: "sku_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63fc8c9a982ac9b8b745"
+                k: "param"
+                n: "product_id"
+                or: "product_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "580e63e98c9a982ac9b8b741"
+                k: "param"
+                n: "site_id"
+                or: "site_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/sites/{site_id}/products/{product_id}/skus/{sku_id}"
+          q: {
+            exist: [
+              "id"
+              "product_id"
+              "site_id"
+            ]
+          }
+          r: {
+            param: {
+              sku_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "sites"
+            }
+            {
+              var: "site_id"
+            }
+            {
+              lit: "products"
+            }
+            {
+              var: "product_id"
+            }
+            {
+              lit: "skus"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.fieldData`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.site") path("$.main.kit.entity.product")]
+  ]
+
+}
